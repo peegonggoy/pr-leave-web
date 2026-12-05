@@ -625,7 +625,7 @@
           </li>
           <!-- แท็บที่ 6: บุคลากร (ซ่อนเป็นค่าเริ่มต้น จะแสดงเมื่อตรวจพบว่ามีสิทธิ์ ADMIN ใน JS) -->
           <li class="nav-item" id="tab-people-item" style="display: none;">
-            <button type="button" class="nav-link" data-tab="people" data-perm="admin.only">
+            <button type="button" class="nav-link" data-tab="people" data-perm="people.manage">
               <span class="tab-icon-box"><i class="bi bi-people-fill"></i></span>
               <span class="tab-label">บุคลากร</span>
             </button>
@@ -778,6 +778,10 @@
               <select id="personUnitFilter" class="form-select form-select-sm" style="max-width: 180px;">
                 <option value="">ทุกแผนก</option>
               </select>
+              <div class="form-check form-switch d-flex align-items-center mb-0 text-nowrap">
+                <input class="form-check-input me-1" type="checkbox" id="personShowInactive">
+                <label class="form-check-label small" for="personShowInactive">แสดงผู้ที่ปิดใช้งาน</label>
+              </div>
               <button id="personAddBtn" class="btn btn-success btn-sm px-3 text-nowrap">
                 <i class="bi bi-person-plus-fill me-1"></i> เพิ่มบุคลากร
               </button>
@@ -870,11 +874,9 @@
           <h6 class="fw-bold text-primary border-bottom pb-1 mb-3 mt-4"><i class="bi bi-shield-lock me-1"></i> 3. บทบาทและวันลาสะสม</h6>
           <div class="mb-3">
             <label class="form-label small fw-bold text-secondary d-block mb-2">บทบาทและสิทธิ์พิเศษ</label>
+            <div id="pFormRoleNote" class="small text-muted mb-2">หัวหน้าแผนกกำหนดที่ช่อง head_pid ในชีต Units (สายอนุมัติอ่านจากช่องนั้น) · ถอดหรือปิดใช้งานผู้ดูแลระบบคนสุดท้ายไม่ได้</div>
+            <div id="pFormRoleLocked" class="small text-warning-emphasis mb-2 d-none">บทบาทกำหนดได้เฉพาะผู้ดูแลระบบ (ADMIN)</div>
             <div class="d-flex flex-wrap gap-3">
-              <div class="form-check">
-                <input class="form-check-input role-check" type="checkbox" value="HEAD" id="roleHead">
-                <label class="form-check-label small" for="roleHead">หัวหน้าแผนก (HEAD)</label>
-              </div>
               <div class="form-check">
                 <input class="form-check-input role-check" type="checkbox" value="DEPUTY" id="roleDeputy">
                 <label class="form-check-label small" for="roleDeputy">รอง ผอ.กอง (DEPUTY)</label>
@@ -1100,7 +1102,7 @@
     // ตรวจสอบสิทธิ์ สำหรับแท็บ 'admin.only' จะอนุญาตเฉพาะผู้ที่เป็น ADMIN เท่านั้น
     const isAdminUser = () => {
       if (!ME) return false;
-      if (Array.isArray(ME.roles) && ME.roles.includes('ADMIN')) return true;
+      if (Array.isArray(ME.roles) && ME.roles.some(r => (r && r.code ? r.code : r) === 'ADMIN')) return true;
       if (Array.isArray(ME.permissions) && ME.permissions.includes('*')) return true;
       return false;
     };
@@ -1112,17 +1114,44 @@
       return perms.includes('*') || perms.includes(k);
     };
 
+    // M18: เมื่อ ID Token หมดอายุ ให้เข้าสู่ระบบใหม่อัตโนมัติ (กันวนซ้ำด้วยการจำเวลาไว้ 1 นาที)
+    function relogin() {
+      try {
+        const last = Number(sessionStorage.getItem('pr_relogin') || 0);
+        if (Date.now() - last < 60000) return false;
+        sessionStorage.setItem('pr_relogin', String(Date.now()));
+      } catch (_) {}
+      if (liff.isInClient()) location.reload();   // ในแอป LINE ใช้ liff.login ไม่ได้ การโหลดหน้าใหม่จะได้ token ใหม่
+      else { try { liff.logout(); } catch (_) {} liff.login({ redirectUri: location.href }); }
+      return true;
+    }
+    function idTokenOrRelogin() {
+      try {
+        const d = liff.getDecodedIDToken && liff.getDecodedIDToken();
+        if (d && d.exp && d.exp * 1000 < Date.now() + 30000 && relogin()) {
+          throw Object.assign(new Error('การยืนยันตัวตนหมดอายุ กำลังเข้าสู่ระบบใหม่...'), { code: 'RELOGIN' });
+        }
+      } catch (e) { if (e.code === 'RELOGIN') throw e; }
+      return liff.getIDToken();
+    }
+
     async function api(action, payload) {
       let res, j;
+      const idToken = idTokenOrRelogin();
       try {
         res = await fetch(API_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action, payload: payload || {}, idToken: liff.getIDToken() })
+          body: JSON.stringify({ action, payload: payload || {}, idToken })
         });
       } catch (e) { throw new Error('ติดต่อเซิร์ฟเวอร์ไม่ได้'); }
       try { j = await res.json(); } catch (e) { throw new Error('รูปแบบข้อมูลตอบกลับไม่ถูกต้อง'); }
-      if (!j.ok) { const e = new Error(j.error.message); e.code = j.error.code; throw e; }
+      if (!j.ok) {
+        if (j.error && j.error.code === 'UNAUTHENTICATED' && relogin()) {
+          throw Object.assign(new Error('การยืนยันตัวตนหมดอายุ กำลังเข้าสู่ระบบใหม่...'), { code: 'RELOGIN' });
+        }
+        const e = new Error(j.error.message); e.code = j.error.code; throw e;
+      }
       return j.data;
     }
 
@@ -1307,7 +1336,7 @@
           } else if (!day.workday) {
             html += `<td><span class="text-muted" style="font-size:0.75rem;">-</span></td>`;
           } else {
-            html += `<td><button type="button" class="btn btn-sm cell-btn ${isWfhNow ? 'is-wfh' : 'is-off'} ${isChanged ? 'is-changed' : ''}" onclick="toggleWfh('${p.pid}', '${day.date}')" title="คลิกเพื่อสลับ WFH"><i class="bi ${isWfhNow ? 'bi-house-fill' : 'bi-dash'}"></i></button></td>`;
+            html += `<td><button type="button" class="btn btn-sm cell-btn ${isWfhNow ? 'is-wfh' : 'is-off'} ${isChanged ? 'is-changed' : ''}" data-act="wfh-toggle" data-id="${esc(p.pid)}" data-date="${esc(day.date)}" title="คลิกเพื่อสลับ WFH"><i class="bi ${isWfhNow ? 'bi-house-fill' : 'bi-dash'}"></i></button></td>`;
           }
         });
         html += `</tr>`;
@@ -1386,8 +1415,8 @@
                   <td><span class="badge rounded-pill bg-primary bg-opacity-10 text-primary px-2 py-1">${esc(d.type)}</span></td>
                   <td><div>${d.order_no ? '<span class="text-dark fw-bold">คำสั่ง: ' + esc(d.order_no) + '</span>' : ''}</div><div class="text-muted" style="font-size:0.8rem;">${esc(d.note)}</div></td>
                   <td class="text-end pe-3 text-nowrap">
-                    <button type="button" class="btn btn-outline-primary btn-sm me-1" onclick="editDuty('${d.duty_id}')" title="แก้ไขรายการ"><i class="bi bi-pencil"></i></button>
-                    <button type="button" class="btn btn-outline-danger btn-sm" onclick="deleteDuty('${d.duty_id}')" title="ลบรายการ"><i class="bi bi-trash"></i></button>
+                    <button type="button" class="btn btn-outline-primary btn-sm me-1" data-act="duty-edit" data-id="${esc(d.duty_id)}" title="แก้ไขรายการ"><i class="bi bi-pencil"></i></button>
+                    <button type="button" class="btn btn-outline-danger btn-sm" data-act="duty-del" data-id="${esc(d.duty_id)}" title="ลบรายการ"><i class="bi bi-trash"></i></button>
                   </td>
                 </tr>`).join('')}
             </tbody>
@@ -1477,8 +1506,8 @@
                   <td class="fw-bold text-dark" style="min-width: 120px;">${esc(h.name)}</td>
                   <td class="text-muted" style="min-width: 130px;">${esc(h.note)}</td>
                   <td class="text-end pe-3 text-nowrap">
-                    <button type="button" class="btn btn-outline-primary btn-sm me-1" onclick="editHoliday('${h.date}', '${esc(h.name)}', '${esc(h.note)}')" title="แก้ไข"><i class="bi bi-pencil"></i></button>
-                    <button type="button" class="btn btn-outline-danger btn-sm" onclick="deleteHoliday('${h.date}')" title="ลบ"><i class="bi bi-trash"></i></button>
+                    <button type="button" class="btn btn-outline-primary btn-sm me-1" data-act="hol-edit" data-date="${esc(h.date)}" data-name="${esc(h.name)}" data-note="${esc(h.note)}" title="แก้ไข"><i class="bi bi-pencil"></i></button>
+                    <button type="button" class="btn btn-outline-danger btn-sm" data-act="hol-del" data-date="${esc(h.date)}" title="ลบ"><i class="bi bi-trash"></i></button>
                   </td>
                 </tr>`).join('')}
             </tbody>
@@ -1587,13 +1616,39 @@
 
     // ===== แท็บที่ 6: จัดการบุคลากร (เฉพาะ ADMIN) =====
     let ALL_PEOPLE = [];
+    let PERSON_ROLES = [];   // บทบาทของบุคคลที่เปิดแก้ไขอยู่ (จาก person.detail)
+
+    // H1: ช่องบทบาทใช้ได้เฉพาะ ADMIN ผู้อื่นเห็นแต่แก้ไม่ได้
+    function lockRoleInputs() {
+      const admin = isAdminUser();
+      document.querySelectorAll('.role-check').forEach(cb => { cb.disabled = !admin; });
+      $('pFormRoleLocked').classList.toggle('d-none', admin);
+    }
+
+    // L14: จับปุ่มในตารางที่จุดเดียวด้วย data-* แทนการต่อข้อความลงใน onclick (ชื่อที่มี ' ทำให้ปุ่มเสียและเป็นช่องแทรกโค้ด)
+    document.addEventListener('click', ev => {
+      const b = ev.target.closest('[data-act]');
+      if (!b) return;
+      const d = b.dataset;
+      switch (d.act) {
+        case 'duty-edit': editDuty(d.id); break;
+        case 'duty-del': deleteDuty(d.id); break;
+        case 'hol-edit': editHoliday(d.date, d.name, d.note); break;
+        case 'hol-del': deleteHoliday(d.date); break;
+        case 'person-edit': editPerson(d.id); break;
+        case 'person-unlink': unlinkPersonLine(d.id); break;
+        case 'person-off': deactivatePerson(d.id, d.name); break;
+        case 'wfh-toggle': toggleWfh(d.id, d.date); break;
+      }
+    });
 
     async function loadPeople() {
       const out = $('peopleOut');
       out.dataset.loaded = '1';
       out.innerHTML = '<div class="surface-card text-center py-5"><div class="spinner-border text-primary" role="status"></div><div class="small text-muted mt-2">กำลังโหลดรายชื่อ...</div></div>';
       try {
-        ALL_PEOPLE = await api('people.list');
+        // M19: ขอรวมคนที่ปิดใช้งาน เพื่อเปิดใช้งานกลับผ่านเว็บได้ (หลังบ้านตอบเฉพาะผู้มีสิทธิ์ people.manage)
+        ALL_PEOPLE = await api('people.list', { include_inactive: $('personShowInactive').checked });
         renderPeopleTable();
       } catch (e) {
         out.innerHTML = `<div class="alert alert-danger border-0 shadow-sm rounded-4">${esc(e.message)}</div>`;
@@ -1635,8 +1690,8 @@
             ${filtered.map(p => `
               <tr>
                 <td class="ps-3">
-                  <div class="fw-bold text-dark">${esc(p.name)}</div>
-                  <div class="text-muted" style="font-size:0.75rem;">PID: ${esc(p.pid)}</div>
+                  <div class="fw-bold ${p.active === false ? 'text-muted text-decoration-line-through' : 'text-dark'}">${esc(p.name)}</div>
+                  <div class="text-muted" style="font-size:0.75rem;">PID: ${esc(p.pid)}${p.active === false ? ' · <span class="badge bg-secondary">ปิดใช้งาน</span> กดแก้ไขเพื่อเปิดใช้งานกลับ' : ''}</div>
                 </td>
                 <td>
                   <div class="fw-medium text-dark">${esc(p.unit || '-')}</div>
@@ -1651,9 +1706,9 @@
                     : `<span class="badge bg-secondary bg-opacity-10 text-secondary px-2 py-1">ยังไม่ผูก</span>`}
                 </td>
                 <td class="text-end pe-3 text-nowrap">
-                  <button type="button" class="btn btn-outline-primary btn-sm me-1" onclick="editPerson('${p.pid}')" title="แก้ไขข้อมูล/สิทธิ์"><i class="bi bi-pencil-square"></i></button>
-                  ${p.linked ? `<button type="button" class="btn btn-outline-warning btn-sm me-1" onclick="unlinkPersonLine('${p.pid}')" title="ยกเลิกผูก LINE"><i class="bi bi-link-45deg"></i></button>` : ''}
-                  <button type="button" class="btn btn-outline-danger btn-sm" onclick="deactivatePerson('${p.pid}', '${esc(p.name)}')" title="ปิดใช้งาน"><i class="bi bi-person-x"></i></button>
+                  <button type="button" class="btn btn-outline-primary btn-sm me-1" data-act="person-edit" data-id="${esc(p.pid)}" title="แก้ไขข้อมูล/สิทธิ์"><i class="bi bi-pencil-square"></i></button>
+                  ${p.linked ? `<button type="button" class="btn btn-outline-warning btn-sm me-1" data-act="person-unlink" data-id="${esc(p.pid)}" title="ยกเลิกผูก LINE"><i class="bi bi-link-45deg"></i></button>` : ''}
+                  ${p.active === false ? '' : `<button type="button" class="btn btn-outline-danger btn-sm" data-act="person-off" data-id="${esc(p.pid)}" data-name="${esc(p.name)}" title="ปิดใช้งาน"><i class="bi bi-person-x"></i></button>`}
                 </td>
               </tr>`).join('')}
           </tbody>
@@ -1700,9 +1755,11 @@
         $('pFormWfhGroup').value = p.wfh_group;
         $('pFormActive').checked = p.active;
 
+        PERSON_ROLES = d.roles || [];
         document.querySelectorAll('.role-check').forEach(cb => {
-          cb.checked = (d.roles || []).includes(cb.value);
+          cb.checked = PERSON_ROLES.includes(cb.value);
         });
+        lockRoleInputs();
 
         $('pFormCarried').value = d.balance ? d.balance.carried : 0;
         $('pFormAdjust').value = d.balance ? d.balance.adjust : 0;
@@ -1736,6 +1793,7 @@
       // สำหรับแท็บคน (People)
       $('personSearch').oninput = renderPeopleTable;
       $('personUnitFilter').onchange = renderPeopleTable;
+      $('personShowInactive').onchange = loadPeople;
       $('personAddBtn').onclick = async () => {
         await initPersonFormMeta();
         $('personModalTitle').textContent = 'เพิ่มบุคลากรใหม่';
@@ -1749,14 +1807,19 @@
         $('pFormStart').value = today();
         $('pFormWfhGroup').value = '';
         $('pFormActive').checked = true;
+        PERSON_ROLES = [];
         document.querySelectorAll('.role-check').forEach(cb => cb.checked = false);
+        lockRoleInputs();
         $('pFormCarried').value = 0;
         $('pFormAdjust').value = 0;
         bootstrap.Modal.getOrCreateInstance($('personModal')).show();
       };
 
       $('personSaveBtn').onclick = async () => {
-        const roles = [];
+        // H1/H2: ส่งบทบาทเฉพาะเมื่อเป็น ADMIN (ธุรการไม่ส่ง หลังบ้านจะคงบทบาทเดิม)
+        //        และคงบทบาทที่ไม่มีช่องให้ติ๊ก (เช่น ACTING) ไว้ตามเดิม ไม่ให้หายเพราะหน้าเว็บไม่ได้แสดง
+        const shown = [...document.querySelectorAll('.role-check')].map(cb => cb.value);
+        const roles = PERSON_ROLES.filter(r => !shown.includes(r));
         document.querySelectorAll('.role-check:checked').forEach(cb => roles.push(cb.value));
         const payload = {
           pid: $('pFormPid').value,
@@ -1772,10 +1835,10 @@
           phone: $('pFormPhone').value,
           wfh_group: $('pFormWfhGroup').value,
           active: $('pFormActive').checked,
-          roles,
           carried: parseFloat($('pFormCarried').value) || 0,
           adjust: parseFloat($('pFormAdjust').value) || 0
         };
+        if (isAdminUser()) payload.roles = roles;
         const btn = $('personSaveBtn');
         btn.disabled = true;
         try {
@@ -1889,7 +1952,7 @@
         ME = await api('me.get');
         if (!ME.registered) { say('warning', '<i class="bi bi-exclamation-triangle-fill me-1"></i> บัญชี LINE นี้ยังไม่ได้ลงทะเบียนในระบบ'); return; }
 
-        if (!can('strength.view') && !can('duty.manage') && !can('holiday.manage') && !can('admin.only')) { 
+        if (!can('strength.view') && !can('duty.manage') && !can('holiday.manage') && !can('people.manage') && !can('admin.only')) { 
           say('danger', '<i class="bi bi-slash-circle-fill me-1"></i> บัญชีนี้ไม่มีสิทธิ์เข้าใช้งานหน้าธุรการ'); 
           return; 
         }

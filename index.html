@@ -10,9 +10,13 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <!-- Flatpickr (ตัวเลือกวันที่ วว/ดด/ปป) -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
-  <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
-  <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/th.js"></script>
+  <!-- M17: ล็อกรุ่นและใส่ integrity เพื่อไม่ให้ไฟล์ที่ถูกเปลี่ยนบน CDN ทำงานในหน้าที่ถือ LINE ID Token -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.css"
+    integrity="sha384-RkASv+6KfBMW9eknReJIJ6b3UnjKOKC5bOUaNgIY778NFbQ8MtWq9Lr/khUgqtTt" crossorigin="anonymous">
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.js"
+    integrity="sha384-5JqMv4L/Xa0hfvtF06qboNdhvuYXUku9ZrhZh3bSk8VXF0A/RuSLHpLsSV9Zqhl6" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/l10n/th.js"
+    integrity="sha384-E6OVFg1zUc/pckGxry0YZ6VeZ1E17l7Jl8ZQx58jbEfxxkz9LqknQhiIrA9zg/8b" crossorigin="anonymous"></script>
   <style>
     :root {
       --bg-page: #f4f7fb;
@@ -584,8 +588,10 @@
               <div class="card p-3 p-sm-4 bg-white mb-3">
                 <div class="d-flex align-items-center mb-3">
                   <button class="btn btn-outline-secondary btn-sm btn-back me-2" onclick="switchPane('home')"><i class="bi bi-arrow-left"></i></button>
-                  <h5 class="fw-bold mb-0 text-dark">ยื่นคำขอลา</h5>
+                  <h5 id="leaveFormTitle" class="fw-bold mb-0 text-dark">ยื่นคำขอลา</h5>
                 </div>
+                <!-- H10: แสดงเมื่อแก้ไขใบลาที่ถูกส่งกลับ -->
+                <div id="leaveEditBox" class="alert alert-info small py-2 d-none"></div>
                 <!-- ประเภทการลา -->
                 <div class="mb-3">
                   <label class="form-label small fw-bold" for="leaveType">ประเภทการลา</label>
@@ -609,23 +615,37 @@
                     <input type="text" id="leaveEnd" class="form-control" placeholder="วว/ดด/ปป">
                   </div>
                 </div>
+                <!-- M15: ลาครึ่งวัน (แสดงเมื่อประเภทลารองรับ และเลือกวันเดียว) -->
+                <div id="leaveHalfWrap" class="mb-3 d-none">
+                  <label class="form-label small fw-bold" for="leaveHalf">ช่วงเวลา</label>
+                  <select id="leaveHalf" class="form-select">
+                    <option value="FULL">เต็มวัน</option>
+                    <option value="AM">ครึ่งวันเช้า</option>
+                    <option value="PM">ครึ่งวันบ่าย</option>
+                  </select>
+                </div>
                 <div class="mb-3">
                   <label class="form-label small fw-bold" for="leaveReason">เหตุผลการลา</label>
-                  <textarea id="leaveReason" class="form-control" rows="3" placeholder="ระบุเหตุผลความจำเป็น..."></textarea>
+                  <textarea id="leaveReason" class="form-control" rows="3" placeholder="ระบุเหตุผลความจำเป็น..." maxlength="500"></textarea>
                 </div>
-                <div class="mb-4">
-                  <label class="block text-sm font-medium text-gray-700 mb-1">
-                    เอกสารหลักฐาน / ใบรับรองแพทย์ (ถ้ามี)
-                  </label>
-                  <input type="file" 
-                    id="leaveAttachment" 
-                    accept="image/*,.pdf" 
-                    capture="environment"
-                    class="block w-full text-sm text-gray-500 border border-gray-300 rounded-lg p-2">
-                  <p class="text-xs text-gray-500 mt-1">
-                    * รองรับไฟล์ภาพหรือ PDF ขนาดไม่เกิน 5 MB (สามารถถ่ายรูปจากมือถือได้)
-                  </p>
+                <!-- M15: ช่องติดต่อและผู้ปฏิบัติหน้าที่แทน (หลังบ้านรองรับแล้ว) -->
+                <div class="mb-3">
+                  <label class="form-label small fw-bold" for="leaveContact">ติดต่อได้ที่ (ไม่บังคับ)</label>
+                  <input type="text" id="leaveContact" class="form-control" maxlength="200" placeholder="เช่น เบอร์โทร หรือสถานที่ระหว่างลา">
                 </div>
+                <div class="mb-3">
+                  <label class="form-label small fw-bold" for="leaveSubstitute">ผู้ปฏิบัติหน้าที่แทน (ไม่บังคับ)</label>
+                  <select id="leaveSubstitute" class="form-select"><option value="">- ไม่ระบุ -</option></select>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label small fw-bold" for="leaveAttachment">เอกสารหลักฐาน / ใบรับรองแพทย์ (ถ้ามี)</label>
+                  <!-- M16: ไม่บังคับใช้กล้อง เพื่อให้เลือกไฟล์ PDF หรือรูปในเครื่องได้ -->
+                  <input type="file" id="leaveAttachment" accept="image/*,application/pdf" class="form-control">
+                  <div class="form-text small">รองรับ PDF, JPG, PNG ไม่เกิน 5 MB รูปจากมือถือที่ใหญ่เกินหรือเป็น HEIC ระบบจะย่อและแปลงเป็น JPG ให้</div>
+                  <div id="leaveAttachOld" class="small text-success mt-1 d-none"></div>
+                </div>
+                <!-- M15: ผลตรวจล่วงหน้าก่อนส่ง (จำนวนวัน วันลาคงเหลือ สายอนุมัติ คำเตือน) -->
+                <div id="leavePreview" class="small border rounded p-2 mb-3 bg-light d-none"></div>
                 <button id="leaveSubmitBtn" class="btn btn-success w-100 fw-bold"><i class="bi bi-send me-1"></i> ส่งคำขอลา</button>
               </div>
             </div>
@@ -673,6 +693,19 @@
                 <h5 class="fw-bold mb-0 text-dark">รายการรออนุมัติใบลา</h5>
               </div>
               <div id="approvalOut"><div class="text-center py-4 text-muted">กำลังโหลดรายการ...</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- H10: แผงรายละเอียดใบลา (เปิดจากลิงก์ในการ์ด LINE ?p=leave&id=... หรือจากประวัติ) -->
+        <div id="pane-leave-detail" class="pane">
+          <div class="row justify-content-center">
+            <div class="col-12 col-md-9 col-lg-8">
+              <div class="d-flex align-items-center mb-3">
+                <button class="btn btn-outline-secondary btn-sm btn-back me-2" data-act="back-history"><i class="bi bi-arrow-left"></i></button>
+                <h5 class="fw-bold mb-0 text-dark">รายละเอียดใบลา</h5>
+              </div>
+              <div id="detailOut"><div class="text-center py-4 text-muted">กำลังโหลด...</div></div>
             </div>
           </div>
         </div>
@@ -782,17 +815,44 @@
       else if ($(id)) $(id).value = val;
     }
 
+    // M18: เมื่อ ID Token หมดอายุ ให้เข้าสู่ระบบใหม่อัตโนมัติ (กันวนซ้ำด้วยการจำเวลาไว้ 1 นาที)
+    function relogin() {
+      try {
+        const last = Number(sessionStorage.getItem('pr_relogin') || 0);
+        if (Date.now() - last < 60000) return false;
+        sessionStorage.setItem('pr_relogin', String(Date.now()));
+      } catch (_) {}
+      if (liff.isInClient()) location.reload();   // ในแอป LINE ใช้ liff.login ไม่ได้ การโหลดหน้าใหม่จะได้ token ใหม่
+      else { try { liff.logout(); } catch (_) {} liff.login({ redirectUri: location.href }); }
+      return true;
+    }
+    function idTokenOrRelogin() {
+      try {
+        const d = liff.getDecodedIDToken && liff.getDecodedIDToken();
+        if (d && d.exp && d.exp * 1000 < Date.now() + 30000 && relogin()) {
+          throw Object.assign(new Error('การยืนยันตัวตนหมดอายุ กำลังเข้าสู่ระบบใหม่...'), { code: 'RELOGIN' });
+        }
+      } catch (e) { if (e.code === 'RELOGIN') throw e; }
+      return liff.getIDToken();
+    }
+
     async function api(action, payload) {
       let res, j;
+      const idToken = idTokenOrRelogin();
       try {
         res = await fetch(API_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action, payload: payload || {}, idToken: liff.getIDToken() })
+          body: JSON.stringify({ action, payload: payload || {}, idToken })
         });
       } catch (e) { throw new Error('ติดต่อเซิร์ฟเวอร์ไม่ได้'); }
       try { j = await res.json(); } catch (e) { throw new Error('รูปแบบข้อมูลตอบกลับไม่ถูกต้อง'); }
-      if (!j.ok) { const e = new Error(j.error.message); e.code = j.error.code; throw e; }
+      if (!j.ok) {
+        if (j.error && j.error.code === 'UNAUTHENTICATED' && relogin()) {
+          throw Object.assign(new Error('การยืนยันตัวตนหมดอายุ กำลังเข้าสู่ระบบใหม่...'), { code: 'RELOGIN' });
+        }
+        const e = new Error(j.error.message); e.code = j.error.code; throw e;
+      }
       return j.data;
     }
 
@@ -802,13 +862,9 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
 
       if (paneName === 'leave-form') {
-        initDatePickers();
-        if (fpEnd) fpEnd.set('minDate', null);
-        setDateField(fpStart, 'leaveStart', today());
-        setDateField(fpEnd, 'leaveEnd', today());
-        $('leaveReason').value = '';
-        if ($('leaveAttachment')) $('leaveAttachment').value = '';
-        loadLeaveTypes();
+        // เปิดจากเมนู = ใบลาใหม่ (โหมดแก้ไขเปิดผ่าน openEditLeave แทน)
+        if (!window.__keepLeaveForm) resetLeaveForm(null);
+        window.__keepLeaveForm = false;
       }
       if (paneName === 'leave-history') loadLeaveHistory();
       if (paneName === 'my-wfh') {
@@ -822,13 +878,16 @@
     // ===================== ประเภทการลา + วันลาคงเหลือ =====================
     let LEAVE_TYPES = [];
 
+    let PEOPLE = null;        // รายชื่อสำหรับเลือกผู้ปฏิบัติหน้าที่แทน
+    let MY_PID = '';
+    let EDIT = null;          // ใบลาที่กำลังแก้ไข (ใบที่ถูกส่งกลับ) หรือ null = ใบลาใหม่
+
     async function loadLeaveTypes() {
       try {
         LEAVE_TYPES = await api('leave.types');
         $('leaveType').innerHTML = LEAVE_TYPES.map(t =>
-          `<option value="${t.type_id}">${esc(t.name)}</option>`
+          `<option value="${esc(t.type_id)}">${esc(t.name)}</option>`
         ).join('');
-        $('leaveType').onchange = updateLeaveBalance;
         updateLeaveBalance();
       } catch (e) {
         console.error(e);
@@ -836,13 +895,138 @@
       }
     }
 
+    async function loadSubstitutes() {
+      if (PEOPLE) return;
+      try {
+        PEOPLE = (await api('people.list')).filter(p => p.pid !== MY_PID);
+        $('leaveSubstitute').innerHTML = '<option value="">- ไม่ระบุ -</option>' +
+          PEOPLE.map(p => `<option value="${esc(p.pid)}">${esc(p.name)}${p.unit ? ' (' + esc(p.unit) + ')' : ''}</option>`).join('');
+      } catch (e) { PEOPLE = null; console.error(e); }
+    }
+
+    function curType() { return LEAVE_TYPES.find(x => String(x.type_id) === String($('leaveType').value)); }
+
     function updateLeaveBalance() {
-      const t = LEAVE_TYPES.find(x => String(x.type_id) === String($('leaveType').value));
+      const t = curType();
       let txt = '-';
       if (t && t.balance && t.balance.configured) {
         txt = t.balance.unlimited ? 'ไม่จำกัดจำนวนวัน' : `${t.balance.left} วัน`;
       }
       $('leaveBalance').value = txt;
+      // ลาครึ่งวันได้เฉพาะประเภทที่อนุญาต และต้องเป็นวันเดียว
+      const oneDay = $('leaveStart').value && $('leaveStart').value === $('leaveEnd').value;
+      const canHalf = !!(t && t.allow_half && oneDay);
+      $('leaveHalfWrap').classList.toggle('d-none', !canHalf);
+      if (!canHalf) $('leaveHalf').value = 'FULL';
+      schedulePreview();
+    }
+
+    // ===================== พรีวิวใบลาก่อนส่ง (M15) =====================
+    let previewTimer = null, previewSeq = 0, LAST_PREVIEW = null;
+
+    function leavePayload() {
+      return {
+        type_id: $('leaveType').value,
+        start_date: $('leaveStart').value,
+        end_date: $('leaveEnd').value,
+        half: $('leaveHalfWrap').classList.contains('d-none') ? 'FULL' : $('leaveHalf').value,
+        reason: $('leaveReason').value.trim(),
+        contact: $('leaveContact').value.trim(),
+        substitute_pid: $('leaveSubstitute').value,
+        exclude_id: EDIT ? EDIT.id : '',
+      };
+    }
+
+    function schedulePreview() {
+      clearTimeout(previewTimer);
+      previewTimer = setTimeout(runPreview, 400);
+    }
+
+    async function runPreview() {
+      const p = leavePayload(), box = $('leavePreview');
+      LAST_PREVIEW = null;
+      if (!p.type_id || !p.start_date || !p.end_date) { box.classList.add('d-none'); return null; }
+      const seq = ++previewSeq;
+      box.classList.remove('d-none');
+      box.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> กำลังตรวจสอบใบลา...';
+      try {
+        const r = await api('leave.preview', p);
+        if (seq !== previewSeq) return null;          // มีการเปลี่ยนค่าระหว่างรอ ใช้ผลล่าสุดแทน
+        LAST_PREVIEW = r;
+        renderPreview(r);
+        return r;
+      } catch (e) {
+        if (seq === previewSeq) box.innerHTML = `<span class="text-danger">ตรวจสอบไม่สำเร็จ: ${esc(e.message)}</span>`;
+        return null;
+      }
+    }
+
+    function renderPreview(r) {
+      const b = r.balance || {};
+      const left = !b.configured ? '-' : b.unlimited ? 'ไม่จำกัด' : `${b.left} วัน`;
+      const steps = r.route && r.route.steps ? r.route.steps.filter(s => s.level) : [];
+      let h = `<div class="fw-bold text-dark mb-1"><i class="bi bi-clipboard-check me-1"></i>ผลตรวจก่อนส่ง</div>
+        <div>จำนวนวันที่นับ: <b>${esc(r.days)}</b> วัน${r.count_unit === 'CAL' ? ' (นับรวมวันหยุด)' : ''} · คงเหลือก่อนลา: <b>${esc(left)}</b></div>`;
+      if (steps.length) h += `<div>สายอนุมัติ: ${steps.map(s => esc(s.label) + (s.approvers.length ? ' (' + esc(s.approvers.join(', ')) + ')' : '')).join(' → ')}</div>`;
+      if (r.need_attach) h += '<div class="text-primary">ต้องแนบเอกสารประกอบ</div>';
+      (r.errors || []).forEach(x => { h += `<div class="text-danger"><i class="bi bi-x-circle me-1"></i>${esc(x)}</div>`; });
+      (r.warnings || []).forEach(x => { h += `<div class="text-warning-emphasis"><i class="bi bi-exclamation-triangle me-1"></i>${esc(x)}</div>`; });
+      $('leavePreview').innerHTML = h;
+    }
+
+    // ล้างฟอร์ม (rec = null คือใบลาใหม่, rec = ข้อมูลจาก leave.get คือแก้ไขใบที่ถูกส่งกลับ)
+    async function resetLeaveForm(rec) {
+      EDIT = rec;
+      initDatePickers();
+      if (fpEnd) fpEnd.set('minDate', null);
+      $('leaveFormTitle').textContent = rec ? `แก้ไขใบลา ${rec.id}` : 'ยื่นคำขอลา';
+      $('leaveEditBox').classList.toggle('d-none', !rec);
+      if (rec) {
+        const why = (rec.timeline || []).filter(t => t.action === 'RETURN').pop();
+        $('leaveEditBox').innerHTML = `ใบลานี้ถูกส่งกลับให้แก้ไข${why && why.comment ? ': <b>' + esc(why.comment) + '</b>' : ''}<br>แก้ไขแล้วกดส่ง ระบบจะเริ่มพิจารณาจากขั้นที่ 1 ใหม่`;
+      }
+      setDateField(fpStart, 'leaveStart', rec ? rec.start : today());
+      setDateField(fpEnd, 'leaveEnd', rec ? rec.end : today());
+      $('leaveReason').value = rec ? rec.reason || '' : '';
+      $('leaveContact').value = rec ? rec.contact || '' : '';
+      $('leaveAttachment').value = '';
+      $('leaveAttachOld').classList.toggle('d-none', !(rec && rec.has_attach));
+      $('leaveAttachOld').textContent = 'มีเอกสารแนบเดิมแล้ว เลือกไฟล์ใหม่เฉพาะเมื่อต้องการเปลี่ยน';
+      $('leavePreview').classList.add('d-none');
+      $('leaveSubmitBtn').innerHTML = `<i class="bi bi-send me-1"></i> ${rec ? 'ส่งใบลาที่แก้ไขแล้ว' : 'ส่งคำขอลา'}`;
+      await Promise.all([loadLeaveTypes(), loadSubstitutes()]);
+      if (rec) {
+        $('leaveType').value = rec.type_id;
+        // leave.get ส่งชื่อผู้ปฏิบัติแทนมา ไม่ได้ส่งรหัส จึงจับคู่จากชื่อ
+        const sub = (PEOPLE || []).find(x => x.name === rec.substitute);
+        $('leaveSubstitute').value = sub ? sub.pid : '';
+      }
+      updateLeaveBalance();
+      if (rec && rec.half && rec.half !== 'FULL') { $('leaveHalf').value = rec.half; schedulePreview(); }
+    }
+
+    // ===================== ไฟล์แนบ (M16) =====================
+    const ALLOWED_MIME = ['application/pdf', 'image/jpeg', 'image/png', 'image/webp'];
+    const MAX_BYTES = 5 * 1024 * 1024;
+
+    // คืนค่า { mime, data } พร้อมอัปโหลด: รูปที่ใหญ่เกินหรือไม่รองรับ (เช่น HEIC) จะย่อและแปลงเป็น JPG
+    async function prepareAttachment(file) {
+      const readUrl = f => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = no; r.readAsDataURL(f); });
+      if (ALLOWED_MIME.includes(file.type) && file.size <= MAX_BYTES) return { mime: file.type, data: await readUrl(file) };
+      if (file.type === 'application/pdf') throw new Error('ไฟล์ PDF ต้องมีขนาดไม่เกิน 5 MB');
+      const isImage = (file.type || '').startsWith('image/') || /\.(heic|heif)$/i.test(file.name || '');
+      if (!isImage) throw new Error('รองรับเฉพาะไฟล์ PDF, JPG, PNG');
+      const url = URL.createObjectURL(file);
+      try {
+        const img = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error('เปิดรูปนี้ไม่ได้ กรุณาถ่ายใหม่หรือบันทึกเป็น JPG')); i.src = url; });
+        const scale = Math.min(1, 2000 / Math.max(img.naturalWidth, img.naturalHeight));
+        const c = document.createElement('canvas');
+        c.width = Math.round(img.naturalWidth * scale); c.height = Math.round(img.naturalHeight * scale);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        const data = c.toDataURL('image/jpeg', 0.85);
+        if (data.length * 0.75 > MAX_BYTES) throw new Error('รูปมีขนาดใหญ่เกิน 5 MB หลังย่อแล้ว');
+        return { mime: 'image/jpeg', data };
+      } finally { URL.revokeObjectURL(url); }
     }
 
     // ===================== ประวัติการลา =====================
@@ -871,12 +1055,13 @@
             </div>
             <div class="small text-muted mb-2"><i class="bi bi-calendar3 me-1"></i> ${esc(item.range)} (${item.days} วัน)</div>
             <div class="small text-secondary bg-light p-2 rounded text-break">${esc(item.reason)}</div>
-            ${['PENDING', 'RETURNED', 'APPROVED'].includes(item.status) ? `
-              <div class="text-end mt-2">
-                <button class="btn btn-outline-danger btn-sm" onclick="cancelMyLeave('${item.id}', '${item.status}')">
+            <div class="d-flex flex-wrap justify-content-end gap-2 mt-2">
+              <button class="btn btn-outline-primary btn-sm" data-act="detail" data-id="${esc(item.id)}"><i class="bi bi-eye me-1"></i> ${item.status === 'RETURNED' ? 'ดูและแก้ไข' : 'ดูรายละเอียด'}</button>
+              ${['PENDING', 'RETURNED', 'APPROVED'].includes(item.status) ? `
+                <button class="btn btn-outline-danger btn-sm" data-act="cancel" data-id="${esc(item.id)}" data-status="${esc(item.status)}">
                   <i class="bi bi-x-circle me-1"></i> ${item.status === 'APPROVED' ? 'ขอยกเลิกใบลา' : 'ถอนใบลา'}
-                </button>
-              </div>` : ''}
+                </button>` : ''}
+            </div>
           </div>`).join('');
       } catch (e) {
         out.innerHTML = `<div class="alert alert-danger small">โหลดประวัติไม่สำเร็จ: ${esc(e.message)}</div>`;
@@ -895,7 +1080,7 @@
       try {
         await api('leave.cancel', { id: reqId, reason: reason.trim() });
         alert('ดำเนินการเรียบร้อยแล้ว');
-        loadLeaveHistory();
+        if ($('pane-leave-detail').classList.contains('on')) openLeave(reqId); else loadLeaveHistory();
       } catch (e) {
         alert('ทำรายการไม่สำเร็จ: ' + e.message);
       }
@@ -946,7 +1131,7 @@
         }
 
         out.innerHTML = list.map(item => `
-          <div class="card p-3 bg-white mb-3 border-start border-4 border-warning" id="req-card-${item.id}">
+          <div class="card p-3 bg-white mb-3 border-start border-4 border-warning" id="req-card-${esc(item.id)}">
             <!-- ย้ายวันที่ยื่นมาไว้ด้านบนสุด ชิดขวา -->
             <div class="d-flex justify-content-end mb-1">
               <span class="badge bg-light text-dark border" style="font-size: 0.75rem;">ยื่นเมื่อ: ${esc(item.created_at ? item.created_at.slice(0, 16) : '-')}</span>
@@ -966,26 +1151,24 @@
                 <i class="bi bi-exclamation-triangle-fill me-1 text-warning"></i> ${esc(item.warning)}
               </div>` : ''}
             <!-- ส่วนแสดงสรุปวันลาคงเหลือ -->            
-            <div id="balance-summary-${item.id}" class="small text-muted bg-white border p-2 rounded mb-2">
+            ${item.status === 'CANCEL_REQ' ? `<div class="alert alert-warning py-1 px-2 mb-2 small">ขอยกเลิกใบลาที่อนุมัติแล้ว${item.cancel_reason ? ' เหตุผล: ' + esc(item.cancel_reason) : ''}</div>` : ''}
+            <div id="balance-summary-${esc(item.id)}" class="small text-muted bg-white border p-2 rounded mb-2">
               <span class="spinner-border spinner-border-sm me-1 text-primary"></span> กำลังโหลดสิทธิ์วันลา...
             </div>
 
             <!-- ปุ่มเปิดดูเอกสารแนบ (แสดงเฉพาะเมื่อมีไฟล์) -->
             ${item.attachment_url ? `
               <div class="mb-3">
-                <button class="btn btn-outline-primary btn-sm w-100" onclick="viewAttachment('${esc(item.attachment_url)}')">
+                <button class="btn btn-outline-primary btn-sm w-100" data-act="file" data-id="${esc(item.id)}">
                   <i class="bi bi-paperclip me-1"></i> เปิดดูเอกสารแนบ / ใบรับรองแพทย์
                 </button>
               </div>` : '<div class="small text-muted mb-2"><i class="bi bi-paperclip me-1"></i>ไม่มีเอกสารแนบ</div>'}
-            <div class="d-flex gap-2">
-              <button class="btn btn-success btn-sm flex-grow-1" onclick="processApproval('${item.id}', 'APPROVE', '${item.stamp || ''}')"><i class="bi bi-check-lg me-1"></i> อนุมัติ</button>
-              <button class="btn btn-outline-danger btn-sm flex-grow-1" onclick="processApproval('${item.id}', 'REJECT', '${item.stamp || ''}')"><i class="bi bi-x-lg me-1"></i> ไม่อนุมัติ</button>
-            </div>
+            ${decideButtons(item)}
           </div>`).join('');
 
         // ดึงข้อมูลสิทธิ์วันลาของแต่ละรายการมาแสดงแบบ Asynchronous
         list.forEach(item => {
-          const box = $(`balance-summary-${item.id}`);
+          const box = document.getElementById(`balance-summary-${item.id}`);
           if (!box) return;
           const b = item.balance || {};
           const h = item.history || { times: 0, days: 0 };
@@ -1005,15 +1188,15 @@
       }
     }
     // ===================== ดูไฟล์แนบ =====================
-    window.viewAttachment = async function (fileRef) {
-      const m = String(fileRef).match(/[-\w]{25,}/);
-      const id = m ? m[0] : fileRef;
+    // L14: เปิดไฟล์แนบด้วยเลขที่ใบลาผ่าน file.get ซึ่งตรวจสิทธิ์ดูใบลา จึงใช้ได้ทั้งผู้ลา ผู้อนุมัติ และธุรการ
+    //       (เดิมใช้ file.view ที่ให้เฉพาะผู้อนุมัติ) ปุ่ม "เปิดใน Drive" ถูกซ่อนเพราะไฟล์ไม่ได้แชร์ด้วยลิงก์แล้ว
+    window.viewAttachment = async function (reqId) {
       const box = $('fileViewer'), body = $('fileViewerBody');
-      $('fileViewerDrive').href = `https://drive.google.com/file/d/${id}/view`;
+      $('fileViewerDrive').classList.add('d-none');
       body.innerHTML = '<div class="text-white"><span class="spinner-border spinner-border-sm me-2"></span>กำลังโหลดไฟล์...</div>';
       box.classList.remove('d-none');
       try {
-        const f = await api('file.view', { file_id: id });
+        const f = await api('file.get', { id: reqId });
         $('fileViewerName').textContent = f.name || 'เอกสารแนบ';
         const bin = atob(f.data), bytes = new Uint8Array(bin.length);
         for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
@@ -1034,28 +1217,123 @@
     // ตั้งชื่อ action และชื่อฟิลด์ให้ตรงกับ backend (ดูข้อ 1.4)
     const APPROVE_ACTION = 'approve.decide';
 
-    window.processApproval = async function (reqId, decision, stamp) {
-      const isApprove = decision === 'APPROVE';
+    // ปุ่มพิจารณา: ใบลาปกติมี อนุมัติ / ไม่อนุมัติ / ส่งกลับแก้ไข ส่วนคำขอยกเลิกมีแค่อนุมัติ / ไม่อนุมัติ (หลังบ้านไม่รับการส่งกลับ)
+    function decideButtons(item) {
+      const cancelReq = item.status === 'CANCEL_REQ', a = `data-id="${esc(item.id)}" data-stamp="${esc(item.stamp || '')}"`;
+      return `<div class="d-flex flex-wrap gap-2">
+        <button class="btn btn-success btn-sm flex-grow-1" data-act="decide" data-decision="APPROVE" ${a}><i class="bi bi-check-lg me-1"></i> ${cancelReq ? 'อนุมัติให้ยกเลิก' : 'อนุมัติ'}</button>
+        <button class="btn btn-outline-danger btn-sm flex-grow-1" data-act="decide" data-decision="REJECT" ${a}><i class="bi bi-x-lg me-1"></i> ไม่อนุมัติ</button>
+        ${cancelReq ? '' : `<button class="btn btn-outline-info btn-sm flex-grow-1" data-act="decide" data-decision="RETURN" ${a}><i class="bi bi-arrow-return-left me-1"></i> ส่งกลับแก้ไข</button>`}
+      </div>`;
+    }
+
+    window.processApproval = async function (reqId, decision, stamp, holder) {
+      const LABEL = { APPROVE: 'อนุมัติ', REJECT: 'ไม่อนุมัติ', RETURN: 'ส่งกลับให้แก้ไข' };
       let comment = '';
-      if (isApprove) {
+      if (decision === 'APPROVE') {
         if (!confirm(`ยืนยันอนุมัติใบลา ${reqId} ใช่หรือไม่?`)) return;
       } else {
-        comment = prompt('กรุณาระบุเหตุผลที่ไม่อนุมัติ:');
+        comment = prompt(`กรุณาระบุเหตุผลที่${LABEL[decision]} (ระบบจะแจ้งผู้ลา):`);
         if (comment === null) return;
         if (!comment.trim()) { alert('กรุณาระบุเหตุผล'); return; }
+        if (!confirm(`ยืนยัน${LABEL[decision]}ใบลา ${reqId}\nเหตุผล: ${comment.trim()}`)) return;
       }
-      const card = $(`req-card-${reqId}`);
-      const btns = card ? card.querySelectorAll('button') : [];
+      const btns = holder ? holder.querySelectorAll('button') : [];
       btns.forEach(b => b.disabled = true);
       try {
-        await api(APPROVE_ACTION, { id: reqId, req_id: reqId, decision, action: decision, comment: comment.trim(), reason: comment.trim(), stamp });
-        alert(isApprove ? 'อนุมัติเรียบร้อยแล้ว' : 'บันทึกไม่อนุมัติเรียบร้อยแล้ว');
-        loadApprovalList();
+        await api(APPROVE_ACTION, { id: reqId, action: decision, comment: comment.trim(), stamp });
+        alert(`บันทึกผล "${LABEL[decision]}" เรียบร้อยแล้ว`);
+        if ($('pane-leave-detail').classList.contains('on')) openLeave(reqId); else loadApprovalList();
       } catch (e) {
         alert('ทำรายการไม่สำเร็จ: ' + e.message);
         btns.forEach(b => b.disabled = false);
       }
     };
+
+    // ===================== รายละเอียดใบลา (H10) =====================
+    const ACTION_LABEL = { SUBMIT: 'ยื่นใบลา', RESUBMIT: 'ยื่นใหม่หลังแก้ไข', APPROVE: 'อนุมัติ', REJECT: 'ไม่อนุมัติ',
+      RETURN: 'ส่งกลับแก้ไข', WITHDRAW: 'ถอนใบลา', CANCEL_REQUEST: 'ขอยกเลิก', CANCEL_APPROVE: 'อนุมัติให้ยกเลิก',
+      CANCEL_REJECT: 'ไม่อนุมัติให้ยกเลิก', ACKNOWLEDGED: 'ธุรการรับทราบ' };
+    const ST_BADGE = { PENDING: 'bg-warning text-dark', APPROVED: 'bg-success', REJECTED: 'bg-danger',
+      RETURNED: 'bg-info text-dark', CANCELLED: 'bg-secondary', CANCEL_REQ: 'bg-warning text-dark' };
+    let DETAIL = null;
+
+    async function openLeave(id) {
+      document.querySelectorAll('.pane').forEach(p => p.classList.remove('on'));
+      $('pane-leave-detail').classList.add('on');
+      window.scrollTo({ top: 0 });
+      const out = $('detailOut');
+      out.innerHTML = '<div class="text-center py-4 text-muted"><div class="spinner-border spinner-border-sm me-2"></div>กำลังโหลด...</div>';
+      try {
+        const v = DETAIL = await api('leave.get', { id });
+        const row = (k, val) => val ? `<div class="d-flex gap-2 mb-1"><div class="text-muted" style="min-width:110px">${k}</div><div class="text-dark text-break">${val}</div></div>` : '';
+        const steps = (v.route && v.route.steps || []).filter(s => s.level);
+        let h = `<div class="card p-3 bg-white mb-3">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+            <span class="fw-bold text-dark">${esc(v.type)} <span class="text-muted small fw-normal">(${esc(v.id)})</span></span>
+            <span class="badge ${ST_BADGE[v.status] || 'bg-secondary'}">${esc(v.status_label)}</span>
+          </div>
+          <div class="small">
+            ${row('ผู้ลา', esc(v.name) + (v.unit ? ' · ' + esc(v.unit) : ''))}
+            ${row('วันที่', esc(v.range) + ` (${esc(v.days)} วัน)`)}
+            ${row('เหตุผล', esc(v.reason))}
+            ${row('ติดต่อได้ที่', esc(v.contact))}
+            ${row('ปฏิบัติแทน', esc(v.substitute))}
+            ${v.waiting_for && v.waiting_for.length ? row('รอพิจารณาโดย', esc(v.waiting_for.join(', ')) + (v.levels ? ` (ขั้นที่ ${esc(v.level)}/${esc(v.levels)})` : '')) : ''}
+            ${v.flags && v.flags.length ? row('ข้อสังเกต', esc(v.flags.join(', '))) : ''}
+          </div>
+          ${v.has_attach ? `<button class="btn btn-outline-primary btn-sm w-100 mt-2" data-act="file" data-id="${esc(v.id)}"><i class="bi bi-paperclip me-1"></i> เปิดดูเอกสารแนบ</button>` : ''}
+        </div>`;
+        if (steps.length) {
+          h += `<div class="card p-3 bg-white mb-3"><div class="fw-bold small mb-2">สายการอนุมัติ</div><ol class="small mb-0 ps-3">
+            ${steps.map(s => `<li class="${v.status === 'PENDING' && s.level === v.level ? 'fw-bold text-primary' : ''}">${esc(s.label)}${s.approvers.length ? ' · ' + esc(s.approvers.join(', ')) : ''}</li>`).join('')}
+          </ol><div class="text-muted small mt-1">รายชื่อในสายเป็นผู้ดำรงตำแหน่งตอนยื่น ผู้พิจารณาจริงดูที่ "รอพิจารณาโดย"</div></div>`;
+        }
+        if ((v.timeline || []).length) {
+          h += `<div class="card p-3 bg-white mb-3"><div class="fw-bold small mb-2">ประวัติการดำเนินการ</div>
+            ${v.timeline.map(t => `<div class="small border-start border-3 ps-2 mb-2">
+              <div><b>${esc(ACTION_LABEL[t.action] || t.action)}</b> · ${esc(t.by)} <span class="text-muted">${esc(String(t.at || '').slice(0, 16))}</span></div>
+              ${t.comment ? `<div class="text-secondary text-break">${esc(t.comment)}</div>` : ''}
+            </div>`).join('')}</div>`;
+        }
+        const can = v.can || {};
+        let act = '';
+        if (can.edit) act += `<button class="btn btn-primary btn-sm flex-grow-1" data-act="edit" data-id="${esc(v.id)}"><i class="bi bi-pencil me-1"></i> แก้ไขและส่งใหม่</button>`;
+        if (can.cancel) act += `<button class="btn btn-outline-danger btn-sm flex-grow-1" data-act="cancel" data-id="${esc(v.id)}" data-status="${esc(v.status)}"><i class="bi bi-x-circle me-1"></i> ${v.status === 'APPROVED' ? 'ขอยกเลิกใบลา' : 'ถอนใบลา'}</button>`;
+        if (act) h += `<div class="d-flex flex-wrap gap-2 mb-3">${act}</div>`;
+        if (can.decide) h += `<div class="card p-3 bg-white mb-3"><div class="fw-bold small mb-2">พิจารณาใบลา</div>${decideButtons(Object.assign({}, v, { stamp: v.stamp }))}</div>`;
+        out.innerHTML = h;
+      } catch (e) {
+        out.innerHTML = `<div class="alert alert-danger small">เปิดใบลาไม่สำเร็จ: ${esc(e.message)}</div>`;
+      }
+    }
+
+    // เปิดฟอร์มในโหมดแก้ไขใบลาที่ถูกส่งกลับ
+    async function openEditLeave() {
+      if (!DETAIL || !DETAIL.can || !DETAIL.can.edit) return;
+      window.__keepLeaveForm = true;
+      switchPane('leave-form');
+      await resetLeaveForm(DETAIL);
+    }
+
+    // L14: ปุ่มทุกปุ่มที่มีข้อมูลจากระบบผูกด้วย data-* แล้วจับที่จุดเดียว แทนการต่อข้อความลงใน onclick
+    document.addEventListener('click', ev => {
+      const b = ev.target.closest('[data-act]');
+      if (!b) return;
+      const id = b.dataset.id;
+      switch (b.dataset.act) {
+        case 'detail': openLeave(id); break;
+        case 'cancel': cancelMyLeave(id, b.dataset.status); break;
+        case 'file': viewAttachment(id); break;
+        case 'decide': processApproval(id, b.dataset.decision, b.dataset.stamp, b.closest('.card')); break;
+        case 'edit': openEditLeave(); break;
+        case 'back-history':
+          // ใบของตัวเองกลับไปประวัติ ใบของผู้อื่น (ผู้อนุมัติเปิดจากการ์ด) กลับไปรายการรออนุมัติ
+          if (!DETAIL || DETAIL.pid === MY_PID) switchPane('leave-history');
+          else switchPane($('menuApproval').classList.contains('d-none') ? 'home' : 'approval');
+          break;
+      }
+    });
 
     function addAdminCardIfAllowed(perms) {
       const canAdmin = perms.includes('*') || perms.includes('duty.manage') || perms.includes('holiday.manage') || perms.includes('strength.view');
@@ -1121,6 +1399,7 @@
           };
         } else {
           $('view-reg').classList.remove('d-none');
+          MY_PID = me.person.pid;
           $('who').textContent = me.person.name;
           $('pName').textContent = me.person.name;
           $('pMeta').textContent = `${me.person.position || ''} • ${me.person.unit || ''}`;
@@ -1153,87 +1432,66 @@
           }
 
           // ===================== ส่งคำขอลา (รวมอัปโหลดไฟล์) =====================
+          // ค่าในฟอร์มเปลี่ยน → ตรวจครึ่งวันและพรีวิวใหม่
+          ['leaveType', 'leaveStart', 'leaveEnd', 'leaveHalf'].forEach(id => $(id).addEventListener('change', updateLeaveBalance));
+
+          // ===================== ส่งคำขอลา: พรีวิวให้ผ่านก่อน แล้วจึงอัปโหลดไฟล์ (M15, M16) =====================
           $('leaveSubmitBtn').onclick = async () => {
-            const type_id = $('leaveType').value;
-            const start_date = $('leaveStart').value;
-            const end_date = $('leaveEnd').value;
-            const reason = $('leaveReason').value.trim();
-            
-            if (!start_date || !end_date || !reason) { 
-              alert('กรุณากรอกข้อมูลให้ครบถ้วน'); 
-              return; 
-            }
-            if (end_date < start_date) { 
-              alert('วันสิ้นสุดต้องไม่ก่อนวันเริ่มต้น'); 
-              return; 
-            }
+            const p = leavePayload();
+            if (!p.start_date || !p.end_date || !p.reason) { alert('กรุณากรอกวันที่และเหตุผลการลาให้ครบถ้วน'); return; }
+            if (p.end_date < p.start_date) { alert('วันสิ้นสุดต้องไม่ก่อนวันเริ่มต้น'); return; }
 
-            const btn = $('leaveSubmitBtn');
+            const btn = $('leaveSubmitBtn'), label = btn.innerHTML;
+            const busy = t => { btn.innerHTML = `<span class="spinner-border spinner-border-sm me-1"></span> ${t}`; };
             btn.disabled = true;
-            
             try {
-              let attachment_url = '';
+              // 1) ตรวจใบลาก่อน ถ้าไม่ผ่านจะไม่อัปโหลดไฟล์ (กันไฟล์ค้างใน Drive)
+              busy('กำลังตรวจสอบใบลา...');
+              clearTimeout(previewTimer);
+              const pv = await runPreview();
+              if (!pv) throw new Error('ตรวจสอบใบลาไม่สำเร็จ กรุณาลองใหม่');
+              if (pv.errors && pv.errors.length) { alert('ยังส่งไม่ได้:\n- ' + pv.errors.join('\n- ')); return; }
               const fileInput = $('leaveAttachment');
-              
-              // ถ้ามีการเลือกไฟล์ ให้ทำการอัปโหลดขึ้นเซิร์ฟเวอร์ก่อน
-              if (fileInput && fileInput.files && fileInput.files.length > 0) {
-                const file = fileInput.files[0];
-                if (file.size > 5 * 1024 * 1024) {
-                  alert('ขนาดไฟล์เกิน 5 MB กรุณาเลือกไฟล์ใหม่');
-                  btn.disabled = false;
-                  return;
-                }
-                
-                btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> กำลังอัปโหลดไฟล์...';
-                
-                // อ่านไฟล์เป็น Base64
-                const base64Data = await new Promise((resolve, reject) => {
-                  const reader = new FileReader();
-                  reader.onload = () => resolve(reader.result);
-                  reader.onerror = error => reject(error);
-                  reader.readAsDataURL(file);
-                });
+              const hasNewFile = fileInput.files && fileInput.files.length > 0;
+              if (pv.need_attach && !hasNewFile && !(EDIT && EDIT.has_attach)) { alert('ใบลานี้ต้องแนบเอกสารประกอบ'); return; }
+              const warn = (pv.warnings || []).length ? '\n\nข้อควรทราบ:\n- ' + pv.warnings.join('\n- ') : '';
+              if (!confirm(`ยืนยันส่งใบลา ${pv.days} วัน${warn}`)) return;
 
-                // เรียก API อัปโหลดไฟล์ (ไปที่ฟังก์ชัน apiFileUpload_ ใน Apps Script)
-                const uploadRes = await api('file.upload', {
-                  mime: file.type,
-                  data: base64Data
-                });
-                
-                // ได้ file_id กลับมา นำไปใช้เป็น attachment_url ตามที่ Backend ต้องการ
-                attachment_url = uploadRes.file_id;
+              // 2) อัปโหลดไฟล์ (ย่อหรือแปลงรูปให้ก่อนถ้าจำเป็น)
+              let attachment_url = '';
+              if (hasNewFile) {
+                busy('กำลังเตรียมไฟล์...');
+                const f = await prepareAttachment(fileInput.files[0]);
+                busy('กำลังอัปโหลดไฟล์...');
+                attachment_url = (await api('file.upload', f)).file_id;
               }
 
-              btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> กำลังส่งคำขอลา...';
-
-              // ส่งคำขอลาพร้อม attachment_url
-              await api('leave.submit', { 
-                type_id, 
-                start_date, 
-                end_date, 
-                reason, 
-                attachment_url 
-              });
-
-              alert('ส่งคำขอลาสำเร็จ!');
+              // 3) ส่งใบลา (โหมดแก้ไขส่ง req_id ของใบเดิม หลังบ้านจะเริ่มพิจารณาขั้นที่ 1 ใหม่)
+              busy('กำลังส่งคำขอลา...');
+              const body = Object.assign({}, p, { attachment_url });
+              delete body.exclude_id;
+              if (EDIT) body.req_id = EDIT.id;
+              const res = await api('leave.submit', body);
+              const who = res.waiting_for && res.waiting_for.length ? '\nรอพิจารณาโดย: ' + res.waiting_for.join(', ') : '';
+              alert(`ส่งใบลา ${res.id} สำเร็จ${who}`);
+              EDIT = null;
               switchPane('leave-history');
-
             } catch (e) {
-              alert('ทำรายการไม่สำเร็จ: ' + e.message);
+              if (e.code !== 'RELOGIN') alert('ทำรายการไม่สำเร็จ: ' + e.message);
             } finally {
               btn.disabled = false;
-              btn.innerHTML = '<i class="bi bi-send me-1"></i> ส่งคำขอลา';
+              btn.innerHTML = label;
             }
           };
 
           $('myWfhGo').onclick = loadMyWfh;
 
-          // เอาเงื่อนไขเปิดหน้าอัตโนมัติออก เพื่อให้เปิดมาอยู่ที่หน้าแรก (Home) เสมอ
-          // เว้นแต่จะกดผ่านปุ่มเมนูลัดที่ต้องการจริงๆ
-          const p = new URLSearchParams(location.search).get('p');
+          // เปิดหน้าตามลิงก์จาก LINE (อ่านหลัง liff.init เพราะ LIFF ส่งพารามิเตอร์มาทาง liff.state ก่อน)
+          const qs = new URLSearchParams(location.search);
+          const p = qs.get('p'), reqId = qs.get('id');
           if (p === 'request') switchPane('leave-form');
-          else if (p === 'approve') switchPane('approve');
-          // (ตัดคำว่า mine ออก หน้าเว็บจะไม่เด้งไปประวัติเองอีก)
+          else if (p === 'approve' && canApprove) switchPane('approval');   // เดิมเรียก 'approve' ซึ่งไม่มีแผงนี้ หน้าจึงค้าง
+          else if (p === 'leave' && reqId) openLeave(reqId);               // H10: ลิงก์ "ดูรายละเอียด/แก้ไข" ในการ์ด LINE
 
         }
       } catch (e) {
