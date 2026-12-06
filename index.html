@@ -4,11 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>ระบบลาและกำลังพล - กองประชาสัมพันธ์</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
   <!-- Flatpickr (ตัวเลือกวันที่ วว/ดด/ปป) -->
   <!-- M17: ล็อกรุ่นและใส่ integrity เพื่อไม่ให้ไฟล์ที่ถูกเปลี่ยนบน CDN ทำงานในหน้าที่ถือ LINE ID Token -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.css"
@@ -17,36 +19,50 @@
     integrity="sha384-5JqMv4L/Xa0hfvtF06qboNdhvuYXUku9ZrhZh3bSk8VXF0A/RuSLHpLsSV9Zqhl6" crossorigin="anonymous"></script>
   <script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/l10n/th.js"
     integrity="sha384-E6OVFg1zUc/pckGxry0YZ6VeZ1E17l7Jl8ZQx58jbEfxxkz9LqknQhiIrA9zg/8b" crossorigin="anonymous"></script>
+
   <style>
     :root {
-      --bg-page: #f4f7fb;
+      --bg-page: #f1f5f9;
       --surface: #ffffff;
       --surface-subtle: #f8fafc;
-      --border-color: #e2e8f0;
+      --border-color: #cbd5e1;
+      --border-soft: #e2e8f0;
       --ink: #0f172a;
       --ink-secondary: #334155;
       --muted: #64748b;
-      --brand-primary: #0d6efd;
-      --brand-dark: #1d4ed8;
-      --brand-cyan: #0dcaf0;
+      --brand-primary: #1d4ed8;
+      --brand-bright: #2563eb;
+      --brand-dark: #1e3a8a;
+      --brand-cyan: #0284c7;
       --brand-light: #eff6ff;
-      --success: #198754;
-      --success-light: #ecfdf5;
-      --info-light: #ecfeff;
-      --warning-light: #fffbeb;
+      --success: #15803d;
+      --success-light: #dcfce7;
+      --info: #0369a1;
+      --info-light: #e0f2fe;
+      --warning: #b45309;
+      --warning-light: #fef3c7;
+      --danger: #dc2626;
+      --danger-light: #fee2e2;
       --radius-sm: 10px;
       --radius-md: 14px;
       --radius-lg: 18px;
-      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
-      --shadow-md: 0 8px 20px rgba(15, 23, 42, 0.07);
-      --shadow-brand: 0 10px 24px rgba(13, 110, 253, 0.25);
+      --radius-xl: 22px;
+      --shadow-xs: 0 1px 3px rgba(15, 23, 42, 0.05);
+      --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 25px rgba(15, 23, 42, 0.08);
+      --shadow-brand: 0 12px 28px rgba(29, 78, 216, 0.22);
       --font-heading: 'Prompt', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       --font-body: 'Sarabun', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --bottom-nav-h: 68px;
     }
 
     * {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
+    }
+
+    .d-none {
+      display: none !important;
     }
 
     html, body {
@@ -60,9 +76,9 @@
     body {
       background-color: var(--bg-page);
       font-family: var(--font-body);
-      font-size: 0.95rem;
+      font-size: 1rem;
       color: var(--ink);
-      line-height: 1.55;
+      line-height: 1.6;
       min-height: 100vh;
       min-height: 100dvh;
       display: flex;
@@ -70,7 +86,12 @@
       padding-bottom: env(safe-area-inset-bottom, 0px);
     }
 
-    h1, h2, h3, h4, h5, h6, .navbar-brand, .btn, .form-label, .badge {
+    body.has-bottom-nav {
+      padding-bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px) + 12px);
+    }
+
+    h1, h2, h3, h4, h5, h6,
+    .navbar-brand, .btn, .form-label, .badge, .nav-tab-btn, .bottom-nav-item {
       font-family: var(--font-heading);
     }
 
@@ -82,7 +103,208 @@
       cursor: pointer;
     }
 
-    /* Pane Switching */
+    /* ===================== App Shell & Header ===================== */
+    .navbar {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 55%, #0284c7 100%);
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.12);
+      padding-top: max(0.65rem, env(safe-area-inset-top, 0.65rem));
+      padding-bottom: 0.65rem;
+      z-index: 1030;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .navbar-brand {
+      font-size: 1rem;
+      letter-spacing: -0.01em;
+      margin: 0;
+      line-height: 1.25;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-subtitle {
+      display: none;
+      font-size: 0.76rem;
+      color: rgba(255, 255, 255, 0.82);
+      font-weight: 400;
+    }
+
+    #who {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #ffffff !important;
+      border-radius: 999px;
+      padding: 0.32rem 0.85rem;
+      font-size: 0.82rem;
+      font-family: var(--font-heading);
+      font-weight: 500;
+      max-width: 48%;
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: inline-block;
+    }
+
+    /* ===================== Desktop Navigation Bar ===================== */
+    .app-top-shell {
+      position: sticky;
+      top: 0;
+      z-index: 1030;
+    }
+
+    .desktop-nav-wrap {
+      display: none;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .desktop-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.5rem 1.25rem;
+      overflow-x: auto;
+    }
+
+    .nav-tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 0.55rem 1rem;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .nav-tab-btn:hover {
+      background: var(--surface-subtle);
+      color: var(--brand-primary);
+    }
+
+    .nav-tab-btn:focus-visible {
+      outline: 2px solid var(--brand-primary);
+      outline-offset: 2px;
+    }
+
+    .nav-tab-btn.active {
+      background: var(--brand-light);
+      color: var(--brand-primary);
+      font-weight: 600;
+    }
+
+    /* ===================== Mobile Bottom Navigation ===================== */
+    .mobile-bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 1030;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border-soft);
+      box-shadow: 0 -4px 18px rgba(15, 23, 42, 0.06);
+      padding: 0.35rem 0.4rem calc(0.35rem + env(safe-area-inset-bottom, 0px));
+      display: flex;
+      align-items: stretch;
+      justify-content: space-around;
+      gap: 0.2rem;
+    }
+
+    .bottom-nav-item {
+      flex: 1 1 0;
+      min-width: 0;
+      min-height: 52px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      border-radius: 12px;
+      padding: 0.25rem 0.2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.12rem;
+      font-size: 0.72rem;
+      font-weight: 500;
+      line-height: 1.15;
+      cursor: pointer;
+      position: relative;
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .bottom-nav-item i {
+      font-size: 1.2rem;
+      line-height: 1;
+    }
+
+    .bottom-nav-item span.nav-lbl {
+      max-width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .bottom-nav-item.active {
+      color: var(--brand-primary);
+      background: var(--brand-light);
+      font-weight: 600;
+    }
+
+    .bottom-nav-badge {
+      position: absolute;
+      top: 3px;
+      right: calc(50% - 20px);
+      font-size: 0.65rem;
+      padding: 0.12rem 0.38rem;
+      border-radius: 999px;
+      line-height: 1.1;
+    }
+
+    /* ===================== Main Container & Panes ===================== */
+    main.container {
+      flex: 1;
+      width: 100%;
+      max-width: 1140px;
+      padding: 1rem 0.9rem 1.75rem;
+    }
+
     .pane {
       display: none;
     }
@@ -103,148 +325,198 @@
       }
     }
 
-    /* Navbar - Mobile First */
-    .navbar {
-      background: linear-gradient(135deg, #1d4ed8 0%, #0d6efd 60%, #0284c7 100%);
-      box-shadow: 0 2px 12px rgba(13, 110, 253, 0.18);
-      padding-top: max(0.6rem, env(safe-area-inset-top, 0.6rem));
-      padding-bottom: 0.6rem;
-    }
-
-    .app-container {
-      width: 100%;
-      max-width: 960px;
-      margin: 0 auto;
-    }
-
-    .navbar-brand {
-      font-size: 1rem;
-      letter-spacing: -0.01em;
-      flex-shrink: 0;
-      white-space: nowrap;
-    }
-
-    #who {
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      color: #ffffff !important;
-      border-radius: 999px;
-      padding: 0.28rem 0.75rem;
-      font-size: 0.8rem;
-      font-family: var(--font-heading);
-      max-width: 52%;
-      min-width: 0;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      display: inline-block;
-    }
-
-    /* Main Container */
-    main.container {
-      flex: 1;
-      width: 100%;
-      max-width: 960px;
-      padding-top: 0.9rem;
-      padding-bottom: 1.75rem;
-      padding-left: 0.85rem;
-      padding-right: 0.85rem;
-    }
-
-    /* Alert / Status Box (#msg) */
+    /* ===================== Status / Alert Banner (#msg) ===================== */
     #msg {
-      border: none;
+      border: 1px solid transparent;
       border-radius: var(--radius-md);
-      padding: 0.95rem 1rem;
+      padding: 0.95rem 1.1rem;
       font-family: var(--font-heading);
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       display: flex;
       align-items: center;
-      box-shadow: var(--shadow-sm);
+      gap: 0.5rem;
+      box-shadow: var(--shadow-xs);
       margin-bottom: 1rem;
       word-break: break-word;
     }
 
-    /* Cards */
+    /* ===================== Cards & Surfaces ===================== */
     .card {
-      border: 1px solid rgba(226, 232, 240, 0.85);
+      border: 1px solid var(--border-soft);
       border-radius: var(--radius-lg);
       box-shadow: var(--shadow-sm);
       background: var(--surface);
       max-width: 100%;
     }
 
-    /* Form Controls - 16px on mobile to prevent iOS auto-zoom */
+    .pane-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .pane-header-left {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      min-width: 0;
+    }
+
+    /* ===================== Form Controls & Buttons ===================== */
+    .form-label {
+      color: var(--ink);
+      font-size: 0.9rem;
+      margin-bottom: 0.4rem;
+    }
+
+    /* 16px minimum prevents auto-zoom on iOS Safari / LINE WebView */
     .form-control, .form-select {
       border-radius: 12px;
-      padding: 0.68rem 0.85rem;
+      padding: 0.7rem 0.9rem;
       font-size: 16px;
       border: 1.5px solid var(--border-color);
-      background-color: var(--surface-subtle);
+      background-color: var(--surface);
       color: var(--ink);
-      min-height: 46px;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+      min-height: 48px;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+    }
+
+    .form-control::placeholder {
+      color: #94a3b8;
     }
 
     .form-control:focus, .form-select:focus {
       background-color: #ffffff;
       border-color: var(--brand-primary);
-      box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.15);
+      box-shadow: 0 0 0 3.5px rgba(29, 78, 216, 0.16);
+      outline: none;
+    }
+
+    .form-control[readonly] {
+      background-color: var(--surface-subtle);
+    }
+
+    .date-input-wrap {
+      position: relative;
+    }
+
+    .date-input-wrap .form-control {
+      padding-right: 2.6rem;
+      cursor: pointer;
+    }
+
+    .date-input-icon {
+      position: absolute;
+      right: 0.9rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--brand-primary);
+      pointer-events: none;
+      font-size: 1.05rem;
     }
 
     textarea.form-control {
-      min-height: 96px;
+      min-height: 104px;
+      line-height: 1.55;
+    }
+
+    .form-section-box {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .form-section-title {
+      font-family: var(--font-heading);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--brand-primary);
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
     }
 
     .btn {
       border-radius: 12px;
-      padding: 0.68rem 1rem;
+      padding: 0.68rem 1.1rem;
       min-height: 46px;
       font-size: 0.95rem;
+      font-weight: 500;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.35rem;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      gap: 0.4rem;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+    }
+
+    .btn:focus-visible {
+      outline: 3px solid rgba(29, 78, 216, 0.35);
+      outline-offset: 2px;
     }
 
     .btn-sm {
-      min-height: 38px;
-      padding: 0.45rem 0.75rem;
-      font-size: 0.85rem;
+      min-height: 42px;
+      padding: 0.48rem 0.85rem;
+      font-size: 0.88rem;
       border-radius: 10px;
     }
 
     .btn-back {
-      width: 38px;
-      height: 38px;
-      min-height: 38px;
-      padding: 0;
+      min-height: 42px;
+      padding: 0.45rem 0.85rem;
       border-radius: 10px;
       flex-shrink: 0;
+      font-weight: 500;
+      background: var(--surface);
+      border: 1.5px solid var(--border-color);
+      color: var(--ink-secondary);
+    }
+
+    .btn-back:hover {
+      background: var(--surface-subtle);
+      color: var(--ink);
+      border-color: #94a3b8;
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, #1d4ed8 0%, #0d6efd 100%);
+      background: linear-gradient(135deg, #1e40af 0%, #2563eb 100%);
       border: none;
-      box-shadow: 0 4px 14px rgba(13, 110, 253, 0.22);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.24);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
     }
 
     .btn-success {
-      background: linear-gradient(135deg, #15803d 0%, #198754 100%);
+      background: linear-gradient(135deg, #15803d 0%, #16a34a 100%);
       border: none;
-      box-shadow: 0 4px 14px rgba(25, 135, 84, 0.22);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(21, 128, 61, 0.24);
+    }
+
+    .btn-success:hover {
+      background: linear-gradient(135deg, #166534 0%, #15803d 100%);
     }
 
     .btn:active:not(:disabled) {
-      transform: scale(0.99);
+      transform: scale(0.985);
     }
 
-    /* Unregistered View */
+    /* ===================== Unregistered View ===================== */
     .unreg-icon-box {
-      width: 64px;
-      height: 64px;
-      border-radius: 18px;
+      width: 68px;
+      height: 68px;
+      border-radius: 20px;
       background: var(--brand-light);
       color: var(--brand-primary);
       display: inline-flex;
@@ -253,70 +525,78 @@
       font-size: 2rem;
     }
 
-    /* Profile Card - Mobile Safe Stacking */
+    /* ===================== Profile & Balance Cards ===================== */
     .profile-card {
-      padding: 1.1rem 1.15rem;
+      padding: 1.25rem;
       overflow: hidden;
       max-width: 100%;
     }
 
     .profile-avatar {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
       background: linear-gradient(135deg, #dbeafe 0%, #e0f2fe 100%);
       color: var(--brand-dark);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.45rem;
+      font-size: 1.6rem;
       flex-shrink: 0;
     }
 
     #pName {
-      font-size: 1.05rem;
-      line-height: 1.4;
+      font-size: 1.12rem;
+      line-height: 1.35;
       word-break: break-word;
       overflow-wrap: anywhere;
     }
 
     #pMeta {
-      font-size: 0.85rem;
+      font-size: 0.92rem;
       line-height: 1.45;
       word-break: break-word;
       overflow-wrap: anywhere;
     }
 
     #pRoleBadge {
-      font-size: 0.75rem;
-      padding: 0.35rem 0.7rem;
-      border-radius: 10px;
+      font-size: 0.78rem;
+      padding: 0.38rem 0.75rem;
+      border-radius: 999px;
       font-weight: 600;
       white-space: normal;
       word-break: break-word;
       overflow-wrap: anywhere;
       text-align: left;
-      line-height: 1.4;
+      line-height: 1.35;
       display: inline-block;
       max-width: 100%;
     }
 
-    /* Balance Card */
     .balance-card {
-      background: linear-gradient(135deg, #0d6efd 0%, #0284c7 60%, #0dcaf0 100%);
+      background: linear-gradient(135deg, #1e40af 0%, #1d4ed8 50%, #0284c7 100%);
       color: #ffffff;
       border: none;
       box-shadow: var(--shadow-brand);
-      padding: 1.1rem 0.95rem;
+      padding: 1.25rem;
       position: relative;
       overflow: hidden;
     }
 
+    .balance-card-title {
+      font-size: 0.92rem;
+      color: rgba(255, 255, 255, 0.88);
+      margin-bottom: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
     .balance-item-box {
       background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      border-radius: 12px;
-      padding: 0.65rem 0.35rem;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 14px;
+      padding: 0.75rem 0.45rem;
       height: 100%;
       display: flex;
       flex-direction: column;
@@ -328,41 +608,50 @@
 
     .balance-type-name {
       font-family: var(--font-heading);
-      font-size: clamp(0.72rem, 2.6vw, 0.85rem);
-      color: rgba(255, 255, 255, 0.9);
-      line-height: 1.25;
-      margin-bottom: 0.25rem;
+      font-size: clamp(0.76rem, 2.5vw, 0.88rem);
+      color: rgba(255, 255, 255, 0.92);
+      line-height: 1.3;
+      margin-bottom: 0.3rem;
       word-break: break-word;
       overflow-wrap: anywhere;
     }
 
     .balance-num {
       font-family: var(--font-heading);
-      font-size: clamp(1.1rem, 4.5vw, 1.5rem);
+      font-size: clamp(1.15rem, 4.2vw, 1.6rem);
       font-weight: 700;
       line-height: 1.2;
       color: #ffffff;
     }
 
     .balance-unit {
-      font-size: clamp(0.7rem, 2.3vw, 0.8rem);
+      font-size: clamp(0.74rem, 2.2vw, 0.85rem);
       font-weight: 400;
+      opacity: 0.92;
     }
 
-    /* Quick Action Menu Cards */
+    /* ===================== Quick Action Menu Cards ===================== */
     .menu-card {
-      padding: 1rem 0.7rem;
-      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+      padding: 1.15rem 0.8rem;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
+      border: 1.5px solid var(--border-soft);
+      user-select: none;
     }
 
     .menu-card:hover {
-      transform: translateY(-2px);
+      transform: translateY(-3px);
       box-shadow: var(--shadow-md);
+      border-color: #bfdbfe;
+    }
+
+    .menu-card:focus-visible {
+      outline: 3px solid rgba(29, 78, 216, 0.35);
+      outline-offset: 2px;
     }
 
     .menu-card:active {
@@ -370,19 +659,19 @@
     }
 
     .menu-card-approval {
-      background: var(--warning-light) !important;
+      background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%) !important;
       border: 1.5px solid #fcd34d !important;
     }
 
     .menu-icon-wrap {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.45rem;
-      margin-bottom: 0.5rem;
+      font-size: 1.5rem;
+      margin-bottom: 0.6rem;
     }
 
     .menu-icon-success {
@@ -397,80 +686,328 @@
 
     .menu-icon-info {
       background: var(--info-light);
-      color: #0891b2;
+      color: var(--info);
     }
 
     .menu-icon-warning {
-      background: #fef3c7;
-      color: #d97706;
+      background: #fde68a;
+      color: var(--warning);
     }
 
     .menu-title {
       font-family: var(--font-heading);
       font-weight: 600;
-      font-size: clamp(0.84rem, 2.8vw, 0.96rem);
+      font-size: clamp(0.88rem, 2.6vw, 0.98rem);
       color: var(--ink);
       line-height: 1.35;
       word-break: break-word;
     }
 
-    /* History, WFH & Approval List Items */
+    /* ===================== Lists: History, Approval, WFH, Detail ===================== */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.85rem;
+    }
+
+    .req-item-card {
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+      transition: box-shadow 0.15s ease;
+    }
+
+    .req-item-card:hover {
+      box-shadow: var(--shadow-md);
+    }
+
+    .reason-box {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 0.65rem 0.8rem;
+      font-size: 0.92rem;
+      color: var(--ink-secondary);
+      word-break: break-word;
+    }
+
     .wfh-list-item {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 0.5rem;
-      padding: 0.75rem 0;
+      gap: 0.65rem;
+      padding: 0.9rem 0.25rem;
     }
 
-    /* Tablet & Desktop Enhancements */
+    .wfh-day-row-active {
+      background: #f0f9ff;
+      border-radius: 10px;
+      padding-left: 0.75rem !important;
+      padding-right: 0.75rem !important;
+    }
+
+    .detail-kv-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      padding: 0.55rem 0;
+      border-bottom: 1px dashed var(--border-soft);
+    }
+
+    .detail-kv-row:last-child {
+      border-bottom: none;
+    }
+
+    .detail-kv-label {
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-family: var(--font-heading);
+      font-weight: 500;
+    }
+
+    .detail-kv-val {
+      color: var(--ink);
+      font-size: 0.96rem;
+      word-break: break-word;
+    }
+
+    .empty-state-box {
+      padding: 2.5rem 1.25rem;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .empty-state-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: var(--surface-subtle);
+      color: #94a3b8;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    /* ===================== File Viewer Overlay ===================== */
+    .file-viewer-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 2050;
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(4px);
+      display: flex;
+      flex-direction: column;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    .file-viewer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 1rem;
+      background: rgba(15, 23, 42, 0.65);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      gap: 0.75rem;
+    }
+
+    .file-viewer-body {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.75rem;
+      overflow: auto;
+    }
+
+    /* ===================== Accessible Custom Modal Dialog ===================== */
+    .ui-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 2100;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(3px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+      animation: fadeBackdrop 0.15s ease-out;
+    }
+
+    @keyframes fadeBackdrop {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .ui-modal-card {
+      background: var(--surface);
+      width: 100%;
+      max-width: 460px;
+      border-radius: 22px 22px 0 0;
+      padding: 1.35rem 1.25rem calc(1.25rem + env(safe-area-inset-bottom, 0px));
+      box-shadow: 0 -8px 32px rgba(15, 23, 42, 0.2);
+      animation: slideUpModal 0.18s ease-out;
+      max-height: 90dvh;
+      overflow-y: auto;
+    }
+
+    @keyframes slideUpModal {
+      from { transform: translateY(20px); opacity: 0.9; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .ui-modal-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+
+    .ui-modal-msg {
+      white-space: pre-line;
+      color: var(--ink-secondary);
+      font-size: 0.96rem;
+      line-height: 1.55;
+      word-break: break-word;
+    }
+
+    /* ===================== Responsive Breakpoints ===================== */
+    @media (max-width: 380px) {
+      #balanceOut > [class*="col-"] {
+        width: 100%;
+      }
+      .balance-item-box {
+        flex-direction: row;
+        justify-content: space-between;
+        padding: 0.65rem 0.9rem;
+      }
+      .balance-type-name {
+        margin-bottom: 0;
+      }
+    }
+
     @media (min-width: 576px) {
+      .brand-subtitle {
+        display: block;
+      }
       #who {
-        max-width: 280px;
+        max-width: 300px;
         font-size: 0.85rem;
       }
-
       main.container {
-        padding-top: 1.25rem;
-        padding-left: 1.25rem;
-        padding-right: 1.25rem;
+        padding: 1.35rem 1.25rem 2.25rem;
       }
-
-      .profile-card {
-        padding: 1.25rem 1.5rem;
-      }
-
-      .balance-card {
+      .profile-card, .balance-card {
         padding: 1.4rem 1.5rem;
       }
-
       .balance-item-box {
-        padding: 0.85rem 0.75rem;
+        padding: 0.9rem 0.75rem;
       }
-
       .menu-card {
-        padding: 1.25rem 1rem;
+        padding: 1.35rem 1rem;
+      }
+      .detail-kv-row {
+        flex-direction: row;
+        gap: 0.75rem;
+      }
+      .detail-kv-label {
+        min-width: 135px;
+        flex-shrink: 0;
+      }
+      .ui-modal-backdrop {
+        align-items: center;
+        padding: 1rem;
+      }
+      .ui-modal-card {
+        border-radius: 20px;
+        padding: 1.5rem;
+        box-shadow: 0 20px 45px rgba(15, 23, 42, 0.22);
+      }
+    }
+
+    @media (min-width: 768px) {
+      body.has-bottom-nav {
+        padding-bottom: 0;
+      }
+      .mobile-bottom-nav {
+        display: none !important;
+      }
+      .desktop-nav-wrap.nav-ready {
+        display: block;
+      }
+      .navbar-brand {
+        font-size: 1.08rem;
       }
     }
 
     @media (min-width: 992px) {
       main.container {
         padding-top: 1.75rem;
+        padding-bottom: 2.75rem;
+      }
+      .cards-grid.has-multiple {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+      }
+      .form-section-box {
+        padding: 1.25rem 1.35rem;
       }
     }
   </style>
 </head>
+
 <body>
 
-  <nav class="navbar navbar-dark bg-primary sticky-top">
-    <div class="app-container px-3 d-flex align-items-center justify-content-between gap-2">
-      <span class="navbar-brand mb-0 h6 fw-bold"><i class="bi bi-calendar-check-fill me-1"></i> ระบบลา กปส.</span>
-      <span id="who" class="text-white-50 small">กำลังโหลด...</span>
+  <header class="app-top-shell">
+    <!-- ส่วนหัวเว็บไซต์ -->
+    <nav class="navbar navbar-dark">
+      <div class="app-container px-3 d-flex align-items-center justify-content-between gap-2">
+        <div class="brand-wrap">
+          <span class="brand-icon" aria-hidden="true"><i class="bi bi-calendar-check-fill"></i></span>
+          <div class="min-w-0">
+            <div class="navbar-brand fw-bold">ระบบลาและกำลังพล</div>
+            <div class="brand-subtitle">กองประชาสัมพันธ์ (กปส.)</div>
+          </div>
+        </div>
+        <span id="who" class="text-white-50 small">กำลังโหลด...</span>
+      </div>
+    </nav>
+
+    <!-- แถบนำทางสำหรับหน้าจอคอมพิวเตอร์ / แท็บเล็ตแนวนอน -->
+    <div id="desktopNavWrap" class="desktop-nav-wrap">
+      <div class="app-container desktop-nav" role="navigation" aria-label="เมนูหลัก">
+        <button type="button" class="nav-tab-btn active" data-nav="home" onclick="switchPane('home')">
+          <i class="bi bi-grid-1x2-fill"></i> หน้าหลัก
+        </button>
+        <button type="button" class="nav-tab-btn" id="dNavForm" data-nav="leave-form" onclick="switchPane('leave-form')">
+          <i class="bi bi-file-earmark-plus"></i> ยื่นใบลาใหม่
+        </button>
+        <button type="button" class="nav-tab-btn" id="dNavHistory" data-nav="leave-history" onclick="switchPane('leave-history')">
+          <i class="bi bi-clock-history"></i> ประวัติการลา
+        </button>
+        <button type="button" class="nav-tab-btn" id="dNavWfh" data-nav="my-wfh" onclick="switchPane('my-wfh')">
+          <i class="bi bi-house-door"></i> ตาราง WFH ของฉัน
+        </button>
+        <button type="button" class="nav-tab-btn d-none" id="dNavApproval" data-nav="approval" onclick="switchPane('approval')">
+          <i class="bi bi-check2-circle"></i> อนุมัติใบลา
+          <span id="dPendingBadge" class="badge rounded-pill bg-danger">0</span>
+        </button>
+      </div>
     </div>
-  </nav>
+  </header>
 
   <main class="container">
+    <!-- กล่องสถานะระบบ -->
     <div id="msg" class="alert alert-primary shadow-sm" role="alert">
       <div class="spinner-border spinner-border-sm me-2 flex-shrink-0" role="status"></div>
       <div>กำลังเชื่อมต่อระบบ...</div>
@@ -488,21 +1025,27 @@
                 <div class="unreg-icon-box mb-2">
                   <i class="bi bi-person-badge"></i>
                 </div>
-                <h4 class="fw-bold mt-2">ลงทะเบียนใช้งานระบบ</h4>
+                <h4 class="fw-bold mt-2 mb-1">ลงทะเบียนใช้งานระบบ</h4>
                 <p class="text-muted small mb-0">กรุณากรอกข้อมูลเพื่อผูกบัญชี LINE กับฐานข้อมูลกำลังพล</p>
               </div>
+
               <div id="regPendingBox" class="d-none alert alert-warning small text-center mb-3">
                 <i class="bi bi-hourglass-split me-1"></i> คำขอลงทะเบียนของคุณอยู่ระหว่างรอธุรการตรวจสอบ
               </div>
+
               <div class="mb-3">
-                <label class="form-label small fw-bold" for="regCode">หมายเลขประจำตัว 10 หลัก</label>
+                <label class="form-label fw-bold" for="regCode">หมายเลขประจำตัว 10 หลัก</label>
                 <input type="text" id="regCode" class="form-control" placeholder="พิมพ์หมายเลข 10 หลัก" autocomplete="off">
               </div>
+
               <div class="mb-3">
-                <label class="form-label small fw-bold" for="regPhone">เบอร์โทรศัพท์มือถือ</label>
+                <label class="form-label fw-bold" for="regPhone">เบอร์โทรศัพท์มือถือ</label>
                 <input type="tel" id="regPhone" class="form-control" placeholder="เช่น 0812345678" inputmode="tel" autocomplete="tel">
               </div>
-              <button id="regBtn" class="btn btn-primary w-100 fw-bold mt-2">ส่งคำขอลงทะเบียน</button>
+
+              <button type="button" id="regBtn" class="btn btn-primary w-100 fw-bold mt-2">
+                <i class="bi bi-check2-square"></i> ส่งคำขอลงทะเบียน
+              </button>
             </div>
           </div>
         </div>
@@ -513,17 +1056,17 @@
 
         <!-- แผงหน้าแรก (Home Pane) -->
         <div id="pane-home" class="pane on">
-          <div class="row g-3 mb-3">
+          <div class="row g-3 mb-3 mb-lg-4">
             <!-- การ์ดสรุปข้อมูลส่วนตัว -->
             <div class="col-12 col-lg-5">
               <div class="card profile-card bg-white h-100 d-flex justify-content-center">
-                <div class="d-flex align-items-start gap-3 w-100 min-w-0">
-                  <div class="profile-avatar">
+                <div class="d-flex align-items-center gap-3 w-100 min-w-0">
+                  <div class="profile-avatar" aria-hidden="true">
                     <i class="bi bi-person-vcard"></i>
                   </div>
                   <div class="flex-grow-1 min-w-0">
                     <h5 id="pName" class="fw-bold mb-1 text-dark">ชื่อ-นามสกุล</h5>
-                    <div id="pMeta" class="text-muted small mb-2">ตำแหน่ง • แผนก</div>
+                    <div id="pMeta" class="text-muted mb-2">ตำแหน่ง • แผนก</div>
                     <div>
                       <span id="pRoleBadge" class="badge bg-primary bg-opacity-10 text-primary">STAFF</span>
                     </div>
@@ -534,8 +1077,10 @@
 
             <!-- การ์ดวันลาคงเหลือ -->
             <div class="col-12 col-lg-7">
-              <div class="card balance-card h-100">
-                <h6 class="fw-bold mb-3 text-white-50"><i class="bi bi-wallet2 me-1"></i> สิทธิ์วันลาคงเหลือ (ปีงบประมาณนี้)</h6>
+              <div class="card balance-card h-100 d-flex justify-content-center">
+                <h6 class="fw-bold balance-card-title mb-3">
+                  <i class="bi bi-wallet2"></i> สิทธิ์วันลาคงเหลือ (ปีงบประมาณนี้)
+                </h6>
                 <div id="balanceOut" class="row g-2 text-center">
                   <!-- โหลดผ่าน JS -->
                 </div>
@@ -545,37 +1090,42 @@
 
           <!-- เมนูลัดทั่วไป -->
           <div class="row g-2 g-sm-3 mb-3">
-            <div class="col-6 col-md-3">
-              <div class="card menu-card text-center bg-white h-100 cursor-pointer" onclick="switchPane('leave-form')">
+            <div class="col-6 col-md-4 col-lg">
+              <div class="card menu-card text-center bg-white h-100 cursor-pointer" role="button" tabindex="0" onclick="switchPane('leave-form')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();switchPane('leave-form');}">
                 <div class="menu-icon-wrap menu-icon-success">
                   <i class="bi bi-file-earmark-plus"></i>
                 </div>
                 <div class="menu-title">ยื่นใบลาใหม่</div>
               </div>
             </div>
-            <div class="col-6 col-md-3">
-              <div class="card menu-card text-center bg-white h-100 cursor-pointer" onclick="switchPane('leave-history')">
+
+            <div class="col-6 col-md-4 col-lg">
+              <div class="card menu-card text-center bg-white h-100 cursor-pointer" role="button" tabindex="0" onclick="switchPane('leave-history')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();switchPane('leave-history');}">
                 <div class="menu-icon-wrap menu-icon-primary">
                   <i class="bi bi-clock-history"></i>
                 </div>
                 <div class="menu-title">ประวัติการลา</div>
               </div>
             </div>
-            <div class="col-6 col-md-3">
-              <div class="card menu-card text-center bg-white h-100 cursor-pointer" onclick="switchPane('my-wfh')">
+
+            <div class="col-6 col-md-4 col-lg">
+              <div class="card menu-card text-center bg-white h-100 cursor-pointer" role="button" tabindex="0" onclick="switchPane('my-wfh')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();switchPane('my-wfh');}">
                 <div class="menu-icon-wrap menu-icon-info">
                   <i class="bi bi-house-door"></i>
                 </div>
                 <div class="menu-title">ตาราง WFH ของฉัน</div>
               </div>
             </div>
+
             <!-- เมนูอนุมัติ (ซ่อนไว้ถ้าไม่ใช่หัวหน้า) -->
-            <div class="col-6 col-md-3 d-none" id="menuApproval">
-              <div class="card menu-card menu-card-approval text-center h-100 cursor-pointer" onclick="switchPane('approval')">
+            <div class="col-6 col-md-6 col-lg d-none" id="menuApproval">
+              <div class="card menu-card menu-card-approval text-center h-100 cursor-pointer" role="button" tabindex="0" onclick="switchPane('approval')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();switchPane('approval');}">
                 <div class="menu-icon-wrap menu-icon-warning">
                   <i class="bi bi-check2-circle"></i>
                 </div>
-                <div class="menu-title text-dark">อนุมัติใบลา <span id="pendingBadge" class="badge bg-danger ms-1">0</span></div>
+                <div class="menu-title text-dark">
+                  อนุมัติใบลา <span id="pendingBadge" class="badge rounded-pill bg-danger ms-1">0</span>
+                </div>
               </div>
             </div>
           </div>
@@ -584,69 +1134,113 @@
         <!-- แผงยื่นใบลา -->
         <div id="pane-leave-form" class="pane">
           <div class="row justify-content-center">
-            <div class="col-12 col-md-8 col-lg-6">
-              <div class="card p-3 p-sm-4 bg-white mb-3">
-                <div class="d-flex align-items-center mb-3">
-                  <button class="btn btn-outline-secondary btn-sm btn-back me-2" onclick="switchPane('home')"><i class="bi bi-arrow-left"></i></button>
+            <div class="col-12 col-lg-10 col-xl-9">
+              <div class="pane-header">
+                <div class="pane-header-left">
+                  <button type="button" class="btn btn-back" onclick="switchPane('home')">
+                    <i class="bi bi-arrow-left"></i> <span>หน้าหลัก</span>
+                  </button>
                   <h5 id="leaveFormTitle" class="fw-bold mb-0 text-dark">ยื่นคำขอลา</h5>
                 </div>
+              </div>
+
+              <div class="card p-3 p-sm-4 bg-white mb-3">
                 <!-- H10: แสดงเมื่อแก้ไขใบลาที่ถูกส่งกลับ -->
-                <div id="leaveEditBox" class="alert alert-info small py-2 d-none"></div>
-                <!-- ประเภทการลา -->
-                <div class="mb-3">
-                  <label class="form-label small fw-bold" for="leaveType">ประเภทการลา</label>
-                  <select id="leaveType" class="form-select"></select>
-                </div>
-                
-                <!-- วันลาคงเหลือ (แยกออกมา เปลี่ยนตามประเภทที่เลือก) -->
-                <div class="mb-3">
-                  <label class="form-label small fw-bold" for="leaveBalance">วันลาคงเหลือ</label>
-                  <input type="text" id="leaveBalance" class="form-control bg-light fw-bold text-primary" readonly value="-">
-                </div>
-                
-                <!-- วันที่เริ่มต้น / สิ้นสุด -->
-                <div class="row g-2 mb-3">
-                  <div class="col-12 col-sm-6">
-                    <label class="form-label small fw-bold" for="leaveStart">ตั้งแต่วันที่</label>
-                    <input type="text" id="leaveStart" class="form-control" placeholder="วว/ดด/ปป">
+                <div id="leaveEditBox" class="alert alert-info small py-2 px-3 d-none mb-3"></div>
+
+                <!-- หมวดที่ 1: ประเภทและช่วงเวลา -->
+                <div class="form-section-box">
+                  <div class="form-section-title">
+                    <i class="bi bi-calendar-range"></i> ประเภทและช่วงเวลาการลา
                   </div>
-                  <div class="col-12 col-sm-6">
-                    <label class="form-label small fw-bold" for="leaveEnd">ถึงวันที่</label>
-                    <input type="text" id="leaveEnd" class="form-control" placeholder="วว/ดด/ปป">
+                  <div class="row g-3">
+                    <!-- ประเภทการลา -->
+                    <div class="col-12 col-md-7">
+                      <label class="form-label fw-bold" for="leaveType">ประเภทการลา</label>
+                      <select id="leaveType" class="form-select"></select>
+                    </div>
+
+                    <!-- วันลาคงเหลือ -->
+                    <div class="col-12 col-md-5">
+                      <label class="form-label fw-bold" for="leaveBalance">สิทธิ์วันลาคงเหลือ</label>
+                      <input type="text" id="leaveBalance" class="form-control fw-bold text-primary" readonly value="-">
+                    </div>
+
+                    <!-- วันที่เริ่มต้น / สิ้นสุด -->
+                    <div class="col-12 col-sm-6">
+                      <label class="form-label fw-bold" for="leaveStart">ตั้งแต่วันที่</label>
+                      <div class="date-input-wrap">
+                        <input type="text" id="leaveStart" class="form-control" placeholder="วว/ดด/ปป">
+                        <i class="bi bi-calendar3 date-input-icon" aria-hidden="true"></i>
+                      </div>
+                    </div>
+
+                    <div class="col-12 col-sm-6">
+                      <label class="form-label fw-bold" for="leaveEnd">ถึงวันที่</label>
+                      <div class="date-input-wrap">
+                        <input type="text" id="leaveEnd" class="form-control" placeholder="วว/ดด/ปป">
+                        <i class="bi bi-calendar3 date-input-icon" aria-hidden="true"></i>
+                      </div>
+                    </div>
+
+                    <!-- M15: ลาครึ่งวัน (แสดงเมื่อประเภทลารองรับ และเลือกวันเดียว) -->
+                    <div id="leaveHalfWrap" class="col-12 d-none">
+                      <label class="form-label fw-bold" for="leaveHalf">ช่วงเวลาการลา</label>
+                      <select id="leaveHalf" class="form-select">
+                        <option value="FULL">เต็มวัน</option>
+                        <option value="AM">ครึ่งวันเช้า</option>
+                        <option value="PM">ครึ่งวันบ่าย</option>
+                      </select>
+                    </div>
                   </div>
                 </div>
-                <!-- M15: ลาครึ่งวัน (แสดงเมื่อประเภทลารองรับ และเลือกวันเดียว) -->
-                <div id="leaveHalfWrap" class="mb-3 d-none">
-                  <label class="form-label small fw-bold" for="leaveHalf">ช่วงเวลา</label>
-                  <select id="leaveHalf" class="form-select">
-                    <option value="FULL">เต็มวัน</option>
-                    <option value="AM">ครึ่งวันเช้า</option>
-                    <option value="PM">ครึ่งวันบ่าย</option>
-                  </select>
+
+                <!-- หมวดที่ 2: รายละเอียดและการติดต่อ -->
+                <div class="form-section-box">
+                  <div class="form-section-title">
+                    <i class="bi bi-card-text"></i> รายละเอียดและการมอบหมายงาน
+                  </div>
+                  <div class="row g-3">
+                    <div class="col-12">
+                      <label class="form-label fw-bold" for="leaveReason">เหตุผลการลา <span class="text-danger">*</span></label>
+                      <textarea id="leaveReason" class="form-control" rows="3" placeholder="ระบุเหตุผลความจำเป็น..." maxlength="500"></textarea>
+                    </div>
+
+                    <!-- M15: ช่องติดต่อและผู้ปฏิบัติหน้าที่แทน -->
+                    <div class="col-12 col-md-6">
+                      <label class="form-label fw-bold" for="leaveContact">ติดต่อได้ที่ <span class="text-muted fw-normal">(ไม่บังคับ)</span></label>
+                      <input type="text" id="leaveContact" class="form-control" maxlength="200" placeholder="เช่น เบอร์โทร หรือสถานที่ระหว่างลา">
+                    </div>
+
+                    <div class="col-12 col-md-6">
+                      <label class="form-label fw-bold" for="leaveSubstitute">ผู้ปฏิบัติหน้าที่แทน <span class="text-muted fw-normal">(ไม่บังคับ)</span></label>
+                      <select id="leaveSubstitute" class="form-select">
+                        <option value="">- ไม่ระบุ -</option>
+                      </select>
+                    </div>
+                  </div>
                 </div>
-                <div class="mb-3">
-                  <label class="form-label small fw-bold" for="leaveReason">เหตุผลการลา</label>
-                  <textarea id="leaveReason" class="form-control" rows="3" placeholder="ระบุเหตุผลความจำเป็น..." maxlength="500"></textarea>
-                </div>
-                <!-- M15: ช่องติดต่อและผู้ปฏิบัติหน้าที่แทน (หลังบ้านรองรับแล้ว) -->
-                <div class="mb-3">
-                  <label class="form-label small fw-bold" for="leaveContact">ติดต่อได้ที่ (ไม่บังคับ)</label>
-                  <input type="text" id="leaveContact" class="form-control" maxlength="200" placeholder="เช่น เบอร์โทร หรือสถานที่ระหว่างลา">
-                </div>
-                <div class="mb-3">
-                  <label class="form-label small fw-bold" for="leaveSubstitute">ผู้ปฏิบัติหน้าที่แทน (ไม่บังคับ)</label>
-                  <select id="leaveSubstitute" class="form-select"><option value="">- ไม่ระบุ -</option></select>
-                </div>
-                <div class="mb-3">
-                  <label class="form-label small fw-bold" for="leaveAttachment">เอกสารหลักฐาน / ใบรับรองแพทย์ (ถ้ามี)</label>
+
+                <!-- หมวดที่ 3: เอกสารแนบ -->
+                <div class="form-section-box mb-3">
+                  <div class="form-section-title">
+                    <i class="bi bi-paperclip"></i> เอกสารประกอบ
+                  </div>
+                  <label class="form-label fw-bold" for="leaveAttachment">เอกสารหลักฐาน / ใบรับรองแพทย์ <span class="text-muted fw-normal">(ถ้ามี)</span></label>
                   <!-- M16: ไม่บังคับใช้กล้อง เพื่อให้เลือกไฟล์ PDF หรือรูปในเครื่องได้ -->
                   <input type="file" id="leaveAttachment" accept="image/*,application/pdf" class="form-control">
-                  <div class="form-text small">รองรับ PDF, JPG, PNG ไม่เกิน 5 MB รูปจากมือถือที่ใหญ่เกินหรือเป็น HEIC ระบบจะย่อและแปลงเป็น JPG ให้</div>
-                  <div id="leaveAttachOld" class="small text-success mt-1 d-none"></div>
+                  <div class="form-text mt-2">
+                    <i class="bi bi-info-circle me-1"></i> รองรับไฟล์ PDF, JPG, PNG ขนาดไม่เกิน 5 MB (รูปถ่ายขนาดใหญ่หรือไฟล์ HEIC จากมือถือ ระบบจะย่อและแปลงเป็น JPG ให้อัตโนมัติ)
+                  </div>
+                  <div id="leaveAttachOld" class="small text-success fw-medium mt-2 d-none"></div>
                 </div>
+
                 <!-- M15: ผลตรวจล่วงหน้าก่อนส่ง (จำนวนวัน วันลาคงเหลือ สายอนุมัติ คำเตือน) -->
-                <div id="leavePreview" class="small border rounded p-2 mb-3 bg-light d-none"></div>
-                <button id="leaveSubmitBtn" class="btn btn-success w-100 fw-bold"><i class="bi bi-send me-1"></i> ส่งคำขอลา</button>
+                <div id="leavePreview" class="border rounded-3 p-3 mb-3 bg-light d-none"></div>
+
+                <button type="button" id="leaveSubmitBtn" class="btn btn-success w-100 fw-bold py-2">
+                  <i class="bi bi-send me-1"></i> ส่งคำขอลา
+                </button>
               </div>
             </div>
           </div>
@@ -654,76 +1248,157 @@
 
         <!-- แผงประวัติการลา -->
         <div id="pane-leave-history" class="pane">
-          <div class="row justify-content-center">
-            <div class="col-12 col-md-9 col-lg-8">
-              <div class="d-flex align-items-center mb-3">
-                <button class="btn btn-outline-secondary btn-sm btn-back me-2" onclick="switchPane('home')"><i class="bi bi-arrow-left"></i></button>
-                <h5 class="fw-bold mb-0 text-dark">ประวัติคำขอลา</h5>
-              </div>
-              <div id="historyOut"><div class="text-center py-4 text-muted">กำลังโหลดข้อมูล...</div></div>
+          <div class="pane-header">
+            <div class="pane-header-left">
+              <button type="button" class="btn btn-back" onclick="switchPane('home')">
+                <i class="bi bi-arrow-left"></i> <span>หน้าหลัก</span>
+              </button>
+              <h5 class="fw-bold mb-0 text-dark">ประวัติคำขอลา</h5>
             </div>
+          </div>
+          <div id="historyOut">
+            <div class="text-center py-4 text-muted">กำลังโหลดข้อมูล...</div>
           </div>
         </div>
 
         <!-- แผงตาราง WFH ของฉัน -->
         <div id="pane-my-wfh" class="pane">
           <div class="row justify-content-center">
-            <div class="col-12 col-md-9 col-lg-8">
-              <div class="d-flex align-items-center mb-3">
-                <button class="btn btn-outline-secondary btn-sm btn-back me-2" onclick="switchPane('home')"><i class="bi bi-arrow-left"></i></button>
-                <h5 class="fw-bold mb-0 text-dark">ตาราง WFH ของฉัน</h5>
-              </div>
-              <div class="card p-3 bg-white mb-3">
-                <div class="row g-2 align-items-center">
-                  <div class="col-12 col-sm-8"><input type="text" id="myWfhDate" class="form-control" placeholder="วว/ดด/ปป"></div>
-                  <div class="col-12 col-sm-4"><button id="myWfhGo" class="btn btn-primary w-100">ดูสัปดาห์นี้</button></div>
+            <div class="col-12 col-lg-9">
+              <div class="pane-header">
+                <div class="pane-header-left">
+                  <button type="button" class="btn btn-back" onclick="switchPane('home')">
+                    <i class="bi bi-arrow-left"></i> <span>หน้าหลัก</span>
+                  </button>
+                  <h5 class="fw-bold mb-0 text-dark">ตาราง WFH ของฉัน</h5>
                 </div>
               </div>
-              <div id="myWfhOut"><div class="text-center py-4 text-muted">กำลังโหลดตาราง WFH...</div></div>
+
+              <div class="card p-3 p-sm-4 bg-white mb-3">
+                <label class="form-label fw-bold mb-2" for="myWfhDate">เลือกวันที่ต้องการตรวจสอบสัปดาห์</label>
+                <div class="row g-2 align-items-center">
+                  <div class="col-12 col-sm-8 col-md-9">
+                    <div class="date-input-wrap">
+                      <input type="text" id="myWfhDate" class="form-control" placeholder="วว/ดด/ปป">
+                      <i class="bi bi-calendar3 date-input-icon" aria-hidden="true"></i>
+                    </div>
+                  </div>
+                  <div class="col-12 col-sm-4 col-md-3">
+                    <button type="button" id="myWfhGo" class="btn btn-primary w-100">
+                      <i class="bi bi-search"></i> ดูสัปดาห์นี้
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div id="myWfhOut">
+                <div class="text-center py-4 text-muted">กำลังโหลดตาราง WFH...</div>
+              </div>
             </div>
           </div>
         </div>
 
         <!-- แผงอนุมัติใบลาสำหรับหัวหน้า -->
         <div id="pane-approval" class="pane">
-          <div class="row justify-content-center">
-            <div class="col-12 col-md-9 col-lg-8">
-              <div class="d-flex align-items-center mb-3">
-                <button class="btn btn-outline-secondary btn-sm btn-back me-2" onclick="switchPane('home')"><i class="bi bi-arrow-left"></i></button>
-                <h5 class="fw-bold mb-0 text-dark">รายการรออนุมัติใบลา</h5>
-              </div>
-              <div id="approvalOut"><div class="text-center py-4 text-muted">กำลังโหลดรายการ...</div></div>
+          <div class="pane-header">
+            <div class="pane-header-left">
+              <button type="button" class="btn btn-back" onclick="switchPane('home')">
+                <i class="bi bi-arrow-left"></i> <span>หน้าหลัก</span>
+              </button>
+              <h5 class="fw-bold mb-0 text-dark">รายการรออนุมัติใบลา</h5>
             </div>
+          </div>
+          <div id="approvalOut">
+            <div class="text-center py-4 text-muted">กำลังโหลดรายการ...</div>
           </div>
         </div>
 
-        <!-- H10: แผงรายละเอียดใบลา (เปิดจากลิงก์ในการ์ด LINE ?p=leave&id=... หรือจากประวัติ) -->
+        <!-- H10: แผงรายละเอียดใบลา -->
         <div id="pane-leave-detail" class="pane">
           <div class="row justify-content-center">
-            <div class="col-12 col-md-9 col-lg-8">
-              <div class="d-flex align-items-center mb-3">
-                <button class="btn btn-outline-secondary btn-sm btn-back me-2" data-act="back-history"><i class="bi bi-arrow-left"></i></button>
-                <h5 class="fw-bold mb-0 text-dark">รายละเอียดใบลา</h5>
+            <div class="col-12 col-lg-10">
+              <div class="pane-header">
+                <div class="pane-header-left">
+                  <button type="button" class="btn btn-back" data-act="back-history">
+                    <i class="bi bi-arrow-left"></i> <span>ย้อนกลับ</span>
+                  </button>
+                  <h5 class="fw-bold mb-0 text-dark">รายละเอียดใบลา</h5>
+                </div>
               </div>
-              <div id="detailOut"><div class="text-center py-4 text-muted">กำลังโหลด...</div></div>
+              <div id="detailOut">
+                <div class="text-center py-4 text-muted">กำลังโหลด...</div>
+              </div>
             </div>
           </div>
         </div>
 
       </section>
-
     </div>
   </main>
-  
-    <div id="fileViewer" class="d-none" style="position:fixed;inset:0;z-index:2000;background:rgba(15,23,42,.85);display:flex;flex-direction:column;">
-    <div class="d-flex align-items-center justify-content-between p-2 text-white">
-      <span id="fileViewerName" class="small text-truncate me-2">เอกสารแนบ</span>
+
+  <!-- แถบนำทางด้านล่างสำหรับจอมือถือ -->
+  <nav id="mobileBottomNav" class="mobile-bottom-nav d-none" aria-label="เมนูมือถือ">
+    <button type="button" class="bottom-nav-item active" data-nav="home" onclick="switchPane('home')">
+      <i class="bi bi-grid-1x2-fill"></i>
+      <span class="nav-lbl">หน้าหลัก</span>
+    </button>
+    <button type="button" class="bottom-nav-item" id="mNavForm" data-nav="leave-form" onclick="switchPane('leave-form')">
+      <i class="bi bi-file-earmark-plus"></i>
+      <span class="nav-lbl">ยื่นใบลา</span>
+    </button>
+    <button type="button" class="bottom-nav-item" id="mNavHistory" data-nav="leave-history" onclick="switchPane('leave-history')">
+      <i class="bi bi-clock-history"></i>
+      <span class="nav-lbl">ประวัติ</span>
+    </button>
+    <button type="button" class="bottom-nav-item" id="mNavWfh" data-nav="my-wfh" onclick="switchPane('my-wfh')">
+      <i class="bi bi-house-door"></i>
+      <span class="nav-lbl">WFH</span>
+    </button>
+    <button type="button" class="bottom-nav-item d-none" id="mNavApproval" data-nav="approval" onclick="switchPane('approval')">
+      <i class="bi bi-check2-circle"></i>
+      <span class="nav-lbl">อนุมัติ</span>
+      <span id="mPendingBadge" class="badge bg-danger bottom-nav-badge d-none">0</span>
+    </button>
+  </nav>
+
+  <!-- หน้าต่างแสดงไฟล์แนบ -->
+  <div id="fileViewer" class="file-viewer-overlay d-none" role="dialog" aria-modal="true" aria-labelledby="fileViewerName">
+    <div class="file-viewer-header">
+      <div class="d-flex align-items-center gap-2 min-w-0">
+        <i class="bi bi-file-earmark-text flex-shrink-0"></i>
+        <span id="fileViewerName" class="text-truncate fw-medium">เอกสารแนบ</span>
+      </div>
       <div class="d-flex gap-2 flex-shrink-0">
-        <a id="fileViewerDrive" class="btn btn-light btn-sm" target="_blank">เปิดใน Drive</a>
-        <button class="btn btn-danger btn-sm" onclick="closeFileViewer()"><i class="bi bi-x-lg"></i></button>
+        <button type="button" id="fileViewerDrive" class="btn btn-light btn-sm d-none">เปิดใน Drive</button>
+        <button type="button" class="btn btn-danger btn-sm" onclick="closeFileViewer()" aria-label="ปิดหน้าต่างดูไฟล์">
+          <i class="bi bi-x-lg"></i> ปิด
+        </button>
       </div>
     </div>
-    <div id="fileViewerBody" class="flex-grow-1 d-flex align-items-center justify-content-center p-2" style="overflow:auto;"></div>
+    <div id="fileViewerBody" class="file-viewer-body"></div>
+  </div>
+
+  <!-- หน้าต่างกล่องข้อความโต้ตอบ (แทน alert / confirm / prompt เพื่อความเป็นมิตรกับผู้ใช้บนมือถือและคอม) -->
+  <div id="uiDialog" class="ui-modal-backdrop d-none" role="dialog" aria-modal="true" aria-labelledby="uiDialogTitle">
+    <div class="ui-modal-card">
+      <div class="d-flex align-items-start gap-3 mb-3">
+        <div id="uiDialogIcon" class="ui-modal-icon bg-primary bg-opacity-10 text-primary">
+          <i class="bi bi-info-circle-fill"></i>
+        </div>
+        <div class="flex-grow-1 min-w-0">
+          <h6 id="uiDialogTitle" class="fw-bold text-dark mb-1">แจ้งเตือนจากระบบ</h6>
+          <div id="uiDialogMsg" class="ui-modal-msg"></div>
+        </div>
+      </div>
+      <div id="uiDialogInputWrap" class="mb-3 d-none">
+        <textarea id="uiDialogInput" class="form-control" rows="3" placeholder="กรอกรายละเอียด..."></textarea>
+        <div id="uiDialogErr" class="text-danger small mt-1 d-none"></div>
+      </div>
+      <div class="d-flex flex-wrap justify-content-end gap-2 mt-3">
+        <button type="button" id="uiDialogCancel" class="btn btn-outline-secondary flex-grow-1 flex-sm-grow-0">ยกเลิก</button>
+        <button type="button" id="uiDialogOk" class="btn btn-primary flex-grow-1 flex-sm-grow-0">ตกลง</button>
+      </div>
+    </div>
   </div>
 
   <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
@@ -775,12 +1450,133 @@
       m.innerHTML = text;
     };
 
+    // ===================== กล่องโต้ตอบที่เป็นมิตรกับผู้ใช้ (แทน alert/confirm/prompt) =====================
+    let activeDialogResolve = null;
+
+    function openDialog(opts) {
+      return new Promise(resolve => {
+        activeDialogResolve = resolve;
+        const box = $('uiDialog');
+        const iconBox = $('uiDialogIcon');
+        const titleEl = $('uiDialogTitle');
+        const msgEl = $('uiDialogMsg');
+        const inputWrap = $('uiDialogInputWrap');
+        const inputEl = $('uiDialogInput');
+        const errEl = $('uiDialogErr');
+        const cancelBtn = $('uiDialogCancel');
+        const okBtn = $('uiDialogOk');
+
+        const variant = opts.variant || 'primary';
+        const iconMap = {
+          primary: { cls: 'bg-primary bg-opacity-10 text-primary', icon: 'bi-info-circle-fill', btn: 'btn-primary' },
+          success: { cls: 'bg-success bg-opacity-10 text-success', icon: 'bi-check-circle-fill', btn: 'btn-success' },
+          warning: { cls: 'bg-warning bg-opacity-15 text-warning', icon: 'bi-exclamation-triangle-fill', btn: 'btn-primary' },
+          danger:  { cls: 'bg-danger bg-opacity-10 text-danger', icon: 'bi-exclamation-octagon-fill', btn: 'btn-danger' }
+        };
+        const st = iconMap[variant] || iconMap.primary;
+
+        iconBox.className = 'ui-modal-icon ' + st.cls;
+        iconBox.innerHTML = `<i class="bi ${st.icon}"></i>`;
+        titleEl.textContent = opts.title || 'แจ้งเตือน';
+        msgEl.textContent = opts.message || '';
+
+        errEl.classList.add('d-none');
+        errEl.textContent = '';
+
+        if (opts.mode === 'prompt') {
+          inputWrap.classList.remove('d-none');
+          inputEl.value = opts.defaultValue || '';
+          inputEl.placeholder = opts.placeholder || 'กรุณาระบุรายละเอียด...';
+        } else {
+          inputWrap.classList.add('d-none');
+        }
+
+        cancelBtn.classList.toggle('d-none', opts.mode === 'alert');
+        cancelBtn.textContent = opts.cancelText || 'ยกเลิก';
+        okBtn.className = 'btn flex-grow-1 flex-sm-grow-0 ' + (opts.okClass || st.btn);
+        okBtn.textContent = opts.okText || 'ตกลง';
+
+        const finish = val => {
+          box.classList.add('d-none');
+          activeDialogResolve = null;
+          resolve(val);
+        };
+
+        cancelBtn.onclick = () => finish(opts.mode === 'prompt' ? null : false);
+        okBtn.onclick = () => {
+          if (opts.mode === 'prompt') {
+            const v = inputEl.value;
+            if (opts.required && !v.trim()) {
+              errEl.textContent = opts.requiredMessage || 'กรุณาระบุข้อมูลในช่องนี้';
+              errEl.classList.remove('d-none');
+              inputEl.focus();
+              return;
+            }
+            finish(v);
+          } else {
+            finish(true);
+          }
+        };
+
+        box.classList.remove('d-none');
+        setTimeout(() => {
+          if (opts.mode === 'prompt') inputEl.focus();
+          else okBtn.focus();
+        }, 30);
+      });
+    }
+
+    function uiAlert(message, title = 'แจ้งเตือน', variant = 'primary') {
+      return openDialog({ mode: 'alert', title, message, variant, okText: 'รับทราบ' });
+    }
+
+    function uiConfirm(message, title = 'ยืนยันการทำรายการ', variant = 'primary', okText = 'ยืนยัน') {
+      return openDialog({ mode: 'confirm', title, message, variant, okText });
+    }
+
+    function uiPrompt(message, opts = {}) {
+      return openDialog(Object.assign({ mode: 'prompt', title: 'ระบุเหตุผล', message, variant: 'warning', okText: 'ยืนยัน' }, opts));
+    }
+
+    document.addEventListener('keydown', ev => {
+      if (ev.key === 'Escape') {
+        if (!$('uiDialog').classList.contains('d-none') && !$('uiDialogCancel').classList.contains('d-none')) {
+          $('uiDialogCancel').click();
+        } else if (!$('fileViewer').classList.contains('d-none')) {
+          closeFileViewer();
+        }
+      }
+    });
+
+    // ===================== อัปเดตป้ายแจ้งเตือนจำนวนรออนุมัติทุกจุด =====================
+    function syncPendingBadges(count) {
+      const n = Number(count || 0);
+      if ($('pendingBadge')) $('pendingBadge').textContent = n;
+      if ($('dPendingBadge')) {
+        $('dPendingBadge').textContent = n;
+        $('dPendingBadge').classList.toggle('d-none', n <= 0);
+      }
+      if ($('mPendingBadge')) {
+        $('mPendingBadge').textContent = n;
+        $('mPendingBadge').classList.toggle('d-none', n <= 0);
+      }
+    }
+
+    function syncActiveNav(paneName) {
+      const target = paneName === 'leave-detail' ? 'leave-history' : paneName;
+      document.querySelectorAll('[data-nav]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.nav === target);
+      });
+    }
+
     // ===================== ตัวเลือกวันที่ (วว/ดด/ปป) =====================
     let fpStart = null, fpEnd = null, fpWfh = null;
 
     function initDatePickers() {
       if (typeof flatpickr !== 'function') {
-        console.warn('Flatpickr ยังไม่ถูกโหลด ใช้ช่องวันที่แบบปกติแทน');
+        ['leaveStart', 'leaveEnd', 'myWfhDate'].forEach(id => {
+          if ($(id)) $(id).type = 'date';
+        });
         return;
       }
       const opt = {
@@ -792,15 +1588,22 @@
       if (flatpickr.l10ns && flatpickr.l10ns.th) opt.locale = 'th';
 
       if (!fpEnd && $('leaveEnd')) {
-        fpEnd = flatpickr($('leaveEnd'), opt);
+        fpEnd = flatpickr($('leaveEnd'), {
+          ...opt,
+          onChange: () => updateLeaveBalance()
+        });
       }
       if (!fpStart && $('leaveStart')) {
         fpStart = flatpickr($('leaveStart'), {
           ...opt,
           onChange: (sel) => {
-            if (!sel[0] || !fpEnd) return;
-            fpEnd.set('minDate', sel[0]);   // วันสิ้นสุดห้ามก่อนวันเริ่ม
-            if (!fpEnd.selectedDates[0] || fpEnd.selectedDates[0] < sel[0]) fpEnd.setDate(sel[0], true);
+            if (sel[0] && fpEnd) {
+              fpEnd.set('minDate', sel[0]);
+              if (!fpEnd.selectedDates[0] || fpEnd.selectedDates[0] < sel[0]) {
+                fpEnd.setDate(sel[0], true);
+              }
+            }
+            updateLeaveBalance();
           }
         });
       }
@@ -816,16 +1619,24 @@
     }
 
     // M18: เมื่อ ID Token หมดอายุ ให้เข้าสู่ระบบใหม่อัตโนมัติ (กันวนซ้ำด้วยการจำเวลาไว้ 1 นาที)
+    let IS_PREVIEW_MODE = false;
+
     function relogin() {
+      if (IS_PREVIEW_MODE) return false;
       try {
         const last = Number(sessionStorage.getItem('pr_relogin') || 0);
         if (Date.now() - last < 60000) return false;
         sessionStorage.setItem('pr_relogin', String(Date.now()));
       } catch (_) {}
-      if (liff.isInClient()) location.reload();   // ในแอป LINE ใช้ liff.login ไม่ได้ การโหลดหน้าใหม่จะได้ token ใหม่
-      else { try { liff.logout(); } catch (_) {} liff.login({ redirectUri: location.href }); }
+      if (typeof liff !== 'undefined' && liff.isInClient()) {
+        location.reload();
+      } else if (typeof liff !== 'undefined' && window.self === window.top) {
+        try { liff.logout(); } catch (_) {}
+        liff.login({ redirectUri: location.href });
+      }
       return true;
     }
+
     function idTokenOrRelogin() {
       try {
         const d = liff.getDecodedIDToken && liff.getDecodedIDToken();
@@ -837,6 +1648,7 @@
     }
 
     async function api(action, payload) {
+      if (IS_PREVIEW_MODE) return previewMockApi(action, payload);
       let res, j;
       const idToken = idTokenOrRelogin();
       try {
@@ -851,18 +1663,48 @@
         if (j.error && j.error.code === 'UNAUTHENTICATED' && relogin()) {
           throw Object.assign(new Error('การยืนยันตัวตนหมดอายุ กำลังเข้าสู่ระบบใหม่...'), { code: 'RELOGIN' });
         }
-        const e = new Error(j.error.message); e.code = j.error.code; throw e;
+        const e = new Error(j.error.message);
+        e.code = j.error.code;
+        throw e;
       }
       return j.data;
     }
 
+    // ใช้เฉพาะเมื่อเปิดดูโครงสร้างหน้าจอใน Iframe ตัวอย่างที่ไม่ใช่ LINE เท่านั้น (ไม่กระทบการใช้งานจริง)
+    function previewMockApi(action, payload) {
+      if (action === 'leave.types') {
+        return Promise.resolve([
+          { type_id: 'VAC', name: 'ลาพักผ่อน (ตัวอย่างหน้าจอ)', allow_half: true, balance: { configured: true, unlimited: false, left: '-' } },
+          { type_id: 'SICK', name: 'ลาป่วย (ตัวอย่างหน้าจอ)', allow_half: true, balance: { configured: true, unlimited: false, left: '-' } },
+          { type_id: 'BIZ', name: 'ลากิจส่วนตัว (ตัวอย่างหน้าจอ)', allow_half: true, balance: { configured: true, unlimited: false, left: '-' } }
+        ]);
+      }
+      if (action === 'people.list') return Promise.resolve([]);
+      if (action === 'leave.preview') {
+        return Promise.resolve({
+          days: payload && payload.half && payload.half !== 'FULL' ? 0.5 : 1,
+          count_unit: 'WORK',
+          balance: { configured: false },
+          route: { steps: [] },
+          need_attach: false,
+          errors: [],
+          warnings: ['โหมดตัวอย่างการแสดงผลหน้าจอ — เมื่อใช้งานจริงผ่าน LINE LIFF ระบบจะคำนวณวันลาและสายอนุมัติจากฐานข้อมูลจริง']
+        });
+      }
+      if (action === 'leave.mine') return Promise.resolve([]);
+      if (action === 'approve.list') return Promise.resolve([]);
+      if (action === 'wfh.mine') return Promise.resolve({ dates: [] });
+      return Promise.reject(new Error('ขณะนี้อยู่ในโหมดแสดงตัวอย่างหน้าจอ กรุณาเปิดผ่านแอป LINE เพื่อส่งข้อมูลจริง'));
+    }
+
     window.switchPane = function (paneName) {
       document.querySelectorAll('.pane').forEach(p => p.classList.remove('on'));
-      $('pane-' + paneName).classList.add('on');
+      const target = $('pane-' + paneName);
+      if (target) target.classList.add('on');
+      syncActiveNav(paneName);
       window.scrollTo({ top: 0, behavior: 'smooth' });
 
       if (paneName === 'leave-form') {
-        // เปิดจากเมนู = ใบลาใหม่ (โหมดแก้ไขเปิดผ่าน openEditLeave แทน)
         if (!window.__keepLeaveForm) resetLeaveForm(null);
         window.__keepLeaveForm = false;
       }
@@ -877,10 +1719,9 @@
 
     // ===================== ประเภทการลา + วันลาคงเหลือ =====================
     let LEAVE_TYPES = [];
-
-    let PEOPLE = null;        // รายชื่อสำหรับเลือกผู้ปฏิบัติหน้าที่แทน
+    let PEOPLE = null;
     let MY_PID = '';
-    let EDIT = null;          // ใบลาที่กำลังแก้ไข (ใบที่ถูกส่งกลับ) หรือ null = ใบลาใหม่
+    let EDIT = null;
 
     async function loadLeaveTypes() {
       try {
@@ -901,10 +1742,15 @@
         PEOPLE = (await api('people.list')).filter(p => p.pid !== MY_PID);
         $('leaveSubstitute').innerHTML = '<option value="">- ไม่ระบุ -</option>' +
           PEOPLE.map(p => `<option value="${esc(p.pid)}">${esc(p.name)}${p.unit ? ' (' + esc(p.unit) + ')' : ''}</option>`).join('');
-      } catch (e) { PEOPLE = null; console.error(e); }
+      } catch (e) {
+        PEOPLE = null;
+        console.error(e);
+      }
     }
 
-    function curType() { return LEAVE_TYPES.find(x => String(x.type_id) === String($('leaveType').value)); }
+    function curType() {
+      return LEAVE_TYPES.find(x => String(x.type_id) === String($('leaveType').value));
+    }
 
     function updateLeaveBalance() {
       const t = curType();
@@ -913,6 +1759,7 @@
         txt = t.balance.unlimited ? 'ไม่จำกัดจำนวนวัน' : `${t.balance.left} วัน`;
       }
       $('leaveBalance').value = txt;
+
       // ลาครึ่งวันได้เฉพาะประเภทที่อนุญาต และต้องเป็นวันเดียว
       const oneDay = $('leaveStart').value && $('leaveStart').value === $('leaveEnd').value;
       const canHalf = !!(t && t.allow_half && oneDay);
@@ -933,7 +1780,7 @@
         reason: $('leaveReason').value.trim(),
         contact: $('leaveContact').value.trim(),
         substitute_pid: $('leaveSubstitute').value,
-        exclude_id: EDIT ? EDIT.id : '',
+        exclude_id: EDIT ? EDIT.id : ''
       };
     }
 
@@ -945,18 +1792,23 @@
     async function runPreview() {
       const p = leavePayload(), box = $('leavePreview');
       LAST_PREVIEW = null;
-      if (!p.type_id || !p.start_date || !p.end_date) { box.classList.add('d-none'); return null; }
+      if (!p.type_id || !p.start_date || !p.end_date) {
+        box.classList.add('d-none');
+        return null;
+      }
       const seq = ++previewSeq;
       box.classList.remove('d-none');
-      box.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> กำลังตรวจสอบใบลา...';
+      box.innerHTML = '<div class="text-muted"><span class="spinner-border spinner-border-sm me-2"></span>กำลังตรวจสอบเงื่อนไขใบลา...</div>';
       try {
         const r = await api('leave.preview', p);
-        if (seq !== previewSeq) return null;          // มีการเปลี่ยนค่าระหว่างรอ ใช้ผลล่าสุดแทน
+        if (seq !== previewSeq) return null;
         LAST_PREVIEW = r;
         renderPreview(r);
         return r;
       } catch (e) {
-        if (seq === previewSeq) box.innerHTML = `<span class="text-danger">ตรวจสอบไม่สำเร็จ: ${esc(e.message)}</span>`;
+        if (seq === previewSeq) {
+          box.innerHTML = `<div class="text-danger"><i class="bi bi-exclamation-circle me-1"></i>ตรวจสอบไม่สำเร็จ: ${esc(e.message)}</div>`;
+        }
         return null;
       }
     }
@@ -965,12 +1817,20 @@
       const b = r.balance || {};
       const left = !b.configured ? '-' : b.unlimited ? 'ไม่จำกัด' : `${b.left} วัน`;
       const steps = r.route && r.route.steps ? r.route.steps.filter(s => s.level) : [];
-      let h = `<div class="fw-bold text-dark mb-1"><i class="bi bi-clipboard-check me-1"></i>ผลตรวจก่อนส่ง</div>
-        <div>จำนวนวันที่นับ: <b>${esc(r.days)}</b> วัน${r.count_unit === 'CAL' ? ' (นับรวมวันหยุด)' : ''} · คงเหลือก่อนลา: <b>${esc(left)}</b></div>`;
-      if (steps.length) h += `<div>สายอนุมัติ: ${steps.map(s => esc(s.label) + (s.approvers.length ? ' (' + esc(s.approvers.join(', ')) + ')' : '')).join(' → ')}</div>`;
-      if (r.need_attach) h += '<div class="text-primary">ต้องแนบเอกสารประกอบ</div>';
-      (r.errors || []).forEach(x => { h += `<div class="text-danger"><i class="bi bi-x-circle me-1"></i>${esc(x)}</div>`; });
-      (r.warnings || []).forEach(x => { h += `<div class="text-warning-emphasis"><i class="bi bi-exclamation-triangle me-1"></i>${esc(x)}</div>`; });
+      let h = `<div class="fw-bold text-dark mb-2"><i class="bi bi-clipboard-check text-primary me-1"></i>สรุปผลตรวจก่อนส่งคำขอ</div>
+        <div class="mb-1">จำนวนวันที่นับลา: <b class="text-primary">${esc(r.days)}</b> วัน${r.count_unit === 'CAL' ? ' (นับรวมวันหยุด)' : ''} · สิทธิ์คงเหลือก่อนลา: <b>${esc(left)}</b></div>`;
+      if (steps.length) {
+        h += `<div class="mb-1">สายการอนุมัติ: <span class="text-secondary">${steps.map(s => esc(s.label) + (s.approvers.length ? ' (' + esc(s.approvers.join(', ')) + ')' : '')).join(' → ')}</span></div>`;
+      }
+      if (r.need_attach) {
+        h += '<div class="text-primary fw-medium mt-1"><i class="bi bi-paperclip me-1"></i>ใบลานี้จำเป็นต้องแนบเอกสารประกอบ</div>';
+      }
+      (r.errors || []).forEach(x => {
+        h += `<div class="text-danger mt-1"><i class="bi bi-x-circle-fill me-1"></i>${esc(x)}</div>`;
+      });
+      (r.warnings || []).forEach(x => {
+        h += `<div class="text-warning-emphasis mt-1"><i class="bi bi-exclamation-triangle-fill me-1"></i>${esc(x)}</div>`;
+      });
       $('leavePreview').innerHTML = h;
     }
 
@@ -983,7 +1843,7 @@
       $('leaveEditBox').classList.toggle('d-none', !rec);
       if (rec) {
         const why = (rec.timeline || []).filter(t => t.action === 'RETURN').pop();
-        $('leaveEditBox').innerHTML = `ใบลานี้ถูกส่งกลับให้แก้ไข${why && why.comment ? ': <b>' + esc(why.comment) + '</b>' : ''}<br>แก้ไขแล้วกดส่ง ระบบจะเริ่มพิจารณาจากขั้นที่ 1 ใหม่`;
+        $('leaveEditBox').innerHTML = `<i class="bi bi-arrow-return-right me-1"></i>ใบลานี้ถูกส่งกลับให้แก้ไข${why && why.comment ? ': <b>' + esc(why.comment) + '</b>' : ''}<br>เมื่อแก้ไขและกดส่งแล้ว ระบบจะเริ่มพิจารณาจากขั้นที่ 1 ใหม่`;
       }
       setDateField(fpStart, 'leaveStart', rec ? rec.start : today());
       setDateField(fpEnd, 'leaveEnd', rec ? rec.end : today());
@@ -991,52 +1851,74 @@
       $('leaveContact').value = rec ? rec.contact || '' : '';
       $('leaveAttachment').value = '';
       $('leaveAttachOld').classList.toggle('d-none', !(rec && rec.has_attach));
-      $('leaveAttachOld').textContent = 'มีเอกสารแนบเดิมแล้ว เลือกไฟล์ใหม่เฉพาะเมื่อต้องการเปลี่ยน';
+      $('leaveAttachOld').innerHTML = '<i class="bi bi-check-circle-fill me-1"></i>มีเอกสารแนบเดิมอยู่แล้ว เลือกไฟล์ใหม่เฉพาะเมื่อต้องการเปลี่ยนเอกสาร';
       $('leavePreview').classList.add('d-none');
       $('leaveSubmitBtn').innerHTML = `<i class="bi bi-send me-1"></i> ${rec ? 'ส่งใบลาที่แก้ไขแล้ว' : 'ส่งคำขอลา'}`;
+
       await Promise.all([loadLeaveTypes(), loadSubstitutes()]);
       if (rec) {
         $('leaveType').value = rec.type_id;
-        // leave.get ส่งชื่อผู้ปฏิบัติแทนมา ไม่ได้ส่งรหัส จึงจับคู่จากชื่อ
         const sub = (PEOPLE || []).find(x => x.name === rec.substitute);
         $('leaveSubstitute').value = sub ? sub.pid : '';
       }
       updateLeaveBalance();
-      if (rec && rec.half && rec.half !== 'FULL') { $('leaveHalf').value = rec.half; schedulePreview(); }
+      if (rec && rec.half && rec.half !== 'FULL') {
+        $('leaveHalf').value = rec.half;
+        schedulePreview();
+      }
     }
 
     // ===================== ไฟล์แนบ (M16) =====================
     const ALLOWED_MIME = ['application/pdf', 'image/jpeg', 'image/png', 'image/webp'];
     const MAX_BYTES = 5 * 1024 * 1024;
 
-    // คืนค่า { mime, data } พร้อมอัปโหลด: รูปที่ใหญ่เกินหรือไม่รองรับ (เช่น HEIC) จะย่อและแปลงเป็น JPG
     async function prepareAttachment(file) {
-      const readUrl = f => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = no; r.readAsDataURL(f); });
-      if (ALLOWED_MIME.includes(file.type) && file.size <= MAX_BYTES) return { mime: file.type, data: await readUrl(file) };
+      const readUrl = f => new Promise((ok, no) => {
+        const r = new FileReader();
+        r.onload = () => ok(r.result);
+        r.onerror = no;
+        r.readAsDataURL(f);
+      });
+      if (ALLOWED_MIME.includes(file.type) && file.size <= MAX_BYTES) {
+        return { mime: file.type, data: await readUrl(file) };
+      }
       if (file.type === 'application/pdf') throw new Error('ไฟล์ PDF ต้องมีขนาดไม่เกิน 5 MB');
       const isImage = (file.type || '').startsWith('image/') || /\.(heic|heif)$/i.test(file.name || '');
       if (!isImage) throw new Error('รองรับเฉพาะไฟล์ PDF, JPG, PNG');
       const url = URL.createObjectURL(file);
       try {
-        const img = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error('เปิดรูปนี้ไม่ได้ กรุณาถ่ายใหม่หรือบันทึกเป็น JPG')); i.src = url; });
+        const img = await new Promise((ok, no) => {
+          const i = new Image();
+          i.onload = () => ok(i);
+          i.onerror = () => no(new Error('เปิดรูปนี้ไม่ได้ กรุณาถ่ายใหม่หรือบันทึกเป็น JPG'));
+          i.src = url;
+        });
         const scale = Math.min(1, 2000 / Math.max(img.naturalWidth, img.naturalHeight));
         const c = document.createElement('canvas');
-        c.width = Math.round(img.naturalWidth * scale); c.height = Math.round(img.naturalHeight * scale);
+        c.width = Math.round(img.naturalWidth * scale);
+        c.height = Math.round(img.naturalHeight * scale);
         c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
         const data = c.toDataURL('image/jpeg', 0.85);
         if (data.length * 0.75 > MAX_BYTES) throw new Error('รูปมีขนาดใหญ่เกิน 5 MB หลังย่อแล้ว');
         return { mime: 'image/jpeg', data };
-      } finally { URL.revokeObjectURL(url); }
+      } finally {
+        URL.revokeObjectURL(url);
+      }
     }
 
     // ===================== ประวัติการลา =====================
     async function loadLeaveHistory() {
       const out = $('historyOut');
-      out.innerHTML = '<div class="text-center py-4 text-muted"><div class="spinner-border spinner-border-sm me-2"></div>กำลังโหลดประวัติ...</div>';
+      out.innerHTML = '<div class="text-center py-5 text-muted"><div class="spinner-border spinner-border-sm me-2"></div>กำลังโหลดประวัติการลา...</div>';
       try {
         const list = await api('leave.mine');
         if (!list.length) {
-          out.innerHTML = '<div class="card p-4 bg-white text-center text-muted">ยังไม่มีประวัติการลา</div>';
+          out.innerHTML = `
+            <div class="card empty-state-box bg-white">
+              <div><span class="empty-state-icon"><i class="bi bi-journal-x"></i></span></div>
+              <div class="fw-bold text-dark mb-1">ยังไม่มีประวัติการลา</div>
+              <div class="small">เมื่อท่านยื่นคำขอลา รายการและสถานะการอนุมัติจะแสดงที่หน้านี้</div>
+            </div>`;
           return;
         }
         const BADGE = {
@@ -1047,49 +1929,71 @@
           CANCELLED: 'bg-secondary',
           CANCEL_REQ: 'bg-warning text-dark'
         };
-        out.innerHTML = list.map(item => `
-          <div class="card p-3 bg-white mb-2">
-            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-1">
-              <span class="fw-bold text-dark">${esc(item.type)} <span class="text-muted small fw-normal">(${esc(item.id)})</span></span>
-              <span class="badge ${BADGE[item.status] || 'bg-secondary'}">${esc(item.status_label || item.status)}</span>
+        const multiCls = list.length > 1 ? 'has-multiple' : '';
+        out.innerHTML = `<div class="cards-grid ${multiCls}">` + list.map(item => `
+          <div class="card req-item-card bg-white">
+            <div>
+              <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-2">
+                <div>
+                  <span class="fw-bold text-dark">${esc(item.type)}</span>
+                  <span class="text-muted small ms-1">(${esc(item.id)})</span>
+                </div>
+                <span class="badge rounded-pill ${BADGE[item.status] || 'bg-secondary'}">${esc(item.status_label || item.status)}</span>
+              </div>
+              <div class="small text-primary fw-medium mb-2">
+                <i class="bi bi-calendar3 me-1"></i> ${esc(item.range)} (${esc(item.days)} วัน)
+              </div>
+              <div class="reason-box mb-3">${esc(item.reason)}</div>
             </div>
-            <div class="small text-muted mb-2"><i class="bi bi-calendar3 me-1"></i> ${esc(item.range)} (${item.days} วัน)</div>
-            <div class="small text-secondary bg-light p-2 rounded text-break">${esc(item.reason)}</div>
-            <div class="d-flex flex-wrap justify-content-end gap-2 mt-2">
-              <button class="btn btn-outline-primary btn-sm" data-act="detail" data-id="${esc(item.id)}"><i class="bi bi-eye me-1"></i> ${item.status === 'RETURNED' ? 'ดูและแก้ไข' : 'ดูรายละเอียด'}</button>
+            <div class="d-flex flex-wrap justify-content-end gap-2 pt-1">
+              <button type="button" class="btn btn-outline-primary btn-sm flex-grow-1 flex-sm-grow-0" data-act="detail" data-id="${esc(item.id)}">
+                <i class="bi bi-eye"></i> ${item.status === 'RETURNED' ? 'ดูและแก้ไข' : 'ดูรายละเอียด'}
+              </button>
               ${['PENDING', 'RETURNED', 'APPROVED'].includes(item.status) ? `
-                <button class="btn btn-outline-danger btn-sm" data-act="cancel" data-id="${esc(item.id)}" data-status="${esc(item.status)}">
-                  <i class="bi bi-x-circle me-1"></i> ${item.status === 'APPROVED' ? 'ขอยกเลิกใบลา' : 'ถอนใบลา'}
+                <button type="button" class="btn btn-outline-danger btn-sm flex-grow-1 flex-sm-grow-0" data-act="cancel" data-id="${esc(item.id)}" data-status="${esc(item.status)}">
+                  <i class="bi bi-x-circle"></i> ${item.status === 'APPROVED' ? 'ขอยกเลิกใบลา' : 'ถอนใบลา'}
                 </button>` : ''}
             </div>
-          </div>`).join('');
+          </div>`).join('') + '</div>';
       } catch (e) {
-        out.innerHTML = `<div class="alert alert-danger small">โหลดประวัติไม่สำเร็จ: ${esc(e.message)}</div>`;
+        out.innerHTML = `<div class="alert alert-danger"><i class="bi bi-exclamation-triangle me-1"></i>โหลดประวัติไม่สำเร็จ: ${esc(e.message)}</div>`;
       }
     }
 
     window.cancelMyLeave = async function (reqId, status) {
       let reason = '';
       if (status === 'APPROVED') {
-        reason = prompt('กรุณาระบุเหตุผลการขอยกเลิกใบลาที่อนุมัติแล้ว:');
+        reason = await uiPrompt(
+          `ใบลาเลขที่ ${reqId} ได้รับการอนุมัติแล้ว กรุณาระบุเหตุผลการขอยกเลิกเพื่อส่งให้ผู้บังคับบัญชาพิจารณา:`,
+          {
+            title: 'ขอยกเลิกใบลาที่อนุมัติแล้ว',
+            placeholder: 'ระบุเหตุผลการขอยกเลิกใบลา...',
+            required: true,
+            requiredMessage: 'กรุณาระบุเหตุผลการขอยกเลิกใบลา',
+            okText: 'ส่งคำขอยกเลิก',
+            okClass: 'btn-danger',
+            variant: 'danger'
+          }
+        );
         if (reason === null) return;
-        if (!reason.trim()) { alert('กรุณาระบุเหตุผลการขอยกเลิก'); return; }
       } else {
-        if (!confirm(`ยืนยันถอนใบลา ${reqId} ใช่หรือไม่?`)) return;
+        const ok = await uiConfirm(`ต้องการถอนใบลาเลขที่ ${reqId} ใช่หรือไม่?`, 'ยืนยันการถอนใบลา', 'danger', 'ยืนยันถอนใบลา');
+        if (!ok) return;
       }
       try {
         await api('leave.cancel', { id: reqId, reason: reason.trim() });
-        alert('ดำเนินการเรียบร้อยแล้ว');
-        if ($('pane-leave-detail').classList.contains('on')) openLeave(reqId); else loadLeaveHistory();
+        await uiAlert('ดำเนินการเรียบร้อยแล้ว', 'สำเร็จ', 'success');
+        if ($('pane-leave-detail').classList.contains('on')) openLeave(reqId);
+        else loadLeaveHistory();
       } catch (e) {
-        alert('ทำรายการไม่สำเร็จ: ' + e.message);
+        await uiAlert('ทำรายการไม่สำเร็จ: ' + e.message, 'เกิดข้อผิดพลาด', 'danger');
       }
     };
 
     // ===================== ตาราง WFH =====================
     async function loadMyWfh() {
       const out = $('myWfhOut');
-      out.innerHTML = '<div class="text-center py-4 text-muted"><div class="spinner-border spinner-border-sm me-2"></div>กำลังโหลดตาราง WFH...</div>';
+      out.innerHTML = '<div class="text-center py-5 text-muted"><div class="spinner-border spinner-border-sm me-2"></div>กำลังโหลดตาราง WFH...</div>';
       try {
         const mon = mondayOfStr($('myWfhDate').value || today());
         const fri = addDaysStr(mon, 4);
@@ -1102,72 +2006,87 @@
           return { date: d, label: `วัน${TH_DAYS[dow]}ที่ ${thDateBe(d)}`, wfh: wfhSet.has(d) };
         });
 
-        out.innerHTML = `<div class="card p-3 bg-white">
-          <div class="fw-bold text-primary mb-2"><i class="bi bi-calendar-week me-1"></i> สัปดาห์วันที่ ${esc(thDateBe(mon))} – ${esc(thDateBe(fri))}</div>
-          <ul class="list-group list-group-flush small">
+        out.innerHTML = `<div class="card p-3 p-sm-4 bg-white">
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 pb-2 mb-2 border-bottom">
+            <div class="fw-bold text-primary">
+              <i class="bi bi-calendar-week me-1"></i> สัปดาห์วันที่ ${esc(thDateBe(mon))} – ${esc(thDateBe(fri))}
+            </div>
+          </div>
+          <ul class="list-group list-group-flush">
             ${days.map(d => `
-              <li class="list-group-item wfh-list-item px-0">
-                <span class="fw-medium">${esc(d.label)}</span>
-                <span class="badge ${d.wfh ? 'bg-info text-dark' : 'bg-secondary bg-opacity-25 text-dark'}">${d.wfh ? 'ปฏิบัติงานนอกที่ตั้ง (WFH)' : 'ปฏิบัติงาน ณ ที่ตั้ง'}</span>
+              <li class="list-group-item wfh-list-item ${d.wfh ? 'wfh-day-row-active' : ''}">
+                <span class="fw-medium text-dark">${esc(d.label)}</span>
+                <span class="badge rounded-pill px-3 py-2 ${d.wfh ? 'bg-info text-dark' : 'bg-secondary bg-opacity-10 text-secondary border'}">
+                  <i class="bi ${d.wfh ? 'bi-house-check-fill' : 'bi-building'} me-1"></i>${d.wfh ? 'ปฏิบัติงานนอกที่ตั้ง (WFH)' : 'ปฏิบัติงาน ณ ที่ตั้ง'}
+                </span>
               </li>`).join('')}
           </ul>
         </div>`;
       } catch (e) {
-        out.innerHTML = `<div class="alert alert-danger small">โหลดข้อมูลไม่สำเร็จ: ${esc(e.message)}</div>`;
+        out.innerHTML = `<div class="alert alert-danger"><i class="bi bi-exclamation-triangle me-1"></i>โหลดข้อมูลไม่สำเร็จ: ${esc(e.message)}</div>`;
       }
     }
 
     // ===================== อนุมัติใบลา =====================
-    
     async function loadApprovalList() {
       const out = $('approvalOut');
-      out.innerHTML = '<div class="text-center py-4 text-muted"><div class="spinner-border spinner-border-sm me-2"></div>กำลังโหลดรายการ...</div>';
+      out.innerHTML = '<div class="text-center py-5 text-muted"><div class="spinner-border spinner-border-sm me-2"></div>กำลังโหลดรายการรออนุมัติ...</div>';
       try {
         const list = await api('approve.list');
-        $('pendingBadge').textContent = list.length;
+        syncPendingBadges(list.length);
         if (!list.length) {
-          out.innerHTML = '<div class="card p-4 bg-white text-center text-muted">ไม่มีรายการรออนุมัติ ✓</div>';
+          out.innerHTML = `
+            <div class="card empty-state-box bg-white">
+              <div><span class="empty-state-icon text-success bg-success bg-opacity-10"><i class="bi bi-check2-all"></i></span></div>
+              <div class="fw-bold text-dark mb-1">ไม่มีรายการรออนุมัติ</div>
+              <div class="small">พิจารณาคำขอลาครบทุกรายการเรียบร้อยแล้ว</div>
+            </div>`;
           return;
         }
+        const multiCls = list.length > 1 ? 'has-multiple' : '';
+        out.innerHTML = `<div class="cards-grid ${multiCls}">` + list.map(item => `
+          <div class="card req-item-card bg-white border-start border-4 border-warning" id="req-card-${esc(item.id)}">
+            <div>
+              <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                <span class="badge bg-warning bg-opacity-15 text-dark border border-warning-subtle">${esc(item.id)}</span>
+                <span class="badge bg-light text-secondary border">ยื่นเมื่อ: ${esc(item.created_at ? item.created_at.slice(0, 16) : '-')}</span>
+              </div>
 
-        out.innerHTML = list.map(item => `
-          <div class="card p-3 bg-white mb-3 border-start border-4 border-warning" id="req-card-${esc(item.id)}">
-            <!-- ย้ายวันที่ยื่นมาไว้ด้านบนสุด ชิดขวา -->
-            <div class="d-flex justify-content-end mb-1">
-              <span class="badge bg-light text-dark border" style="font-size: 0.75rem;">ยื่นเมื่อ: ${esc(item.created_at ? item.created_at.slice(0, 16) : '-')}</span>
+              <div class="mb-2">
+                <div class="fw-bold text-dark" style="font-size: 1.05rem; word-break: break-word;">${esc(item.name)}</div>
+                <div class="text-muted small">สังกัด: ${esc(item.unit || '-')}</div>
+              </div>
+
+              ${item.behalf ? '<div class="badge bg-info-subtle text-info-emphasis border border-info-subtle mb-2 text-wrap text-start">รอรอง ผอ. · ท่านอนุมัติแทนได้ (ผ่านขั้นรองและขั้นของท่านในครั้งเดียว)</div>' : ''}
+
+              <div class="small text-primary fw-bold mb-2">
+                <i class="bi bi-tag-fill me-1"></i>${esc(item.type)} • ${esc(item.range)} (${esc(item.days)} วัน)
+              </div>
+
+              <div class="reason-box mb-2"><b>เหตุผล:</b> ${esc(item.reason)}</div>
+
+              ${item.warning ? `
+                <div class="alert alert-warning py-2 px-3 mb-2 small text-dark fw-bold border-warning">
+                  <i class="bi bi-exclamation-triangle-fill me-1 text-warning"></i> ${esc(item.warning)}
+                </div>` : ''}
+
+              ${item.status === 'CANCEL_REQ' ? `<div class="alert alert-warning py-2 px-3 mb-2 small">ขอยกเลิกใบลาที่อนุมัติแล้ว${item.cancel_reason ? ' · เหตุผล: <b>' + esc(item.cancel_reason) + '</b>' : ''}</div>` : ''}
+
+              <div id="balance-summary-${esc(item.id)}" class="small text-muted bg-white border p-2 rounded-3 mb-2">
+                <span class="spinner-border spinner-border-sm me-1 text-primary"></span> กำลังโหลดสิทธิ์วันลา...
+              </div>
+
+              ${item.attachment_url ? `
+                <div class="mb-3">
+                  <button type="button" class="btn btn-outline-primary btn-sm w-100" data-act="file" data-id="${esc(item.id)}">
+                    <i class="bi bi-paperclip"></i> เปิดดูเอกสารแนบ / ใบรับรองแพทย์
+                  </button>
+                </div>` : '<div class="small text-muted mb-3"><i class="bi bi-paperclip me-1"></i>ไม่มีเอกสารแนบ</div>'}
             </div>
 
-            <!-- ส่วนชื่อและสังกัดอยู่บรรทัดถัดลงมา -->
-            <div class="mb-2">
-              <div class="fw-bold text-dark" style="font-size: 1rem; word-break: break-word;">${esc(item.name)}</div>
-              <div class="text-muted small">สังกัด: ${esc(item.unit || '-')}</div>
-            </div>
-            
-            ${item.behalf ? '<div class="badge bg-info-subtle text-info-emphasis border border-info-subtle mb-2">รอรอง ผอ. · ท่านอนุมัติแทนได้ (ผ่านขั้นรองและขั้นของท่านในครั้งเดียว)</div>' : ''}
-            <div class="small text-primary fw-bold mb-2"><i class="bi bi-tag-fill me-1"></i>${esc(item.type)} • ${esc(item.range)} (${item.days} วัน)</div>
-            <div class="small text-secondary bg-light p-2 rounded mb-2 text-break"><b>เหตุผล:</b> ${esc(item.reason)}</div>
-            <!-- เพิ่มส่วนแสดงกล่องเตือน (ถ้ามีข้อความเตือนส่งมาจาก backend) -->
-            ${item.warning ? `
-              <div class="alert alert-warning py-1 px-2 mb-2 small text-dark fw-bold border-warning">
-                <i class="bi bi-exclamation-triangle-fill me-1 text-warning"></i> ${esc(item.warning)}
-              </div>` : ''}
-            <!-- ส่วนแสดงสรุปวันลาคงเหลือ -->            
-            ${item.status === 'CANCEL_REQ' ? `<div class="alert alert-warning py-1 px-2 mb-2 small">ขอยกเลิกใบลาที่อนุมัติแล้ว${item.cancel_reason ? ' เหตุผล: ' + esc(item.cancel_reason) : ''}</div>` : ''}
-            <div id="balance-summary-${esc(item.id)}" class="small text-muted bg-white border p-2 rounded mb-2">
-              <span class="spinner-border spinner-border-sm me-1 text-primary"></span> กำลังโหลดสิทธิ์วันลา...
-            </div>
+            <div>${decideButtons(item)}</div>
+          </div>`).join('') + '</div>';
 
-            <!-- ปุ่มเปิดดูเอกสารแนบ (แสดงเฉพาะเมื่อมีไฟล์) -->
-            ${item.attachment_url ? `
-              <div class="mb-3">
-                <button class="btn btn-outline-primary btn-sm w-100" data-act="file" data-id="${esc(item.id)}">
-                  <i class="bi bi-paperclip me-1"></i> เปิดดูเอกสารแนบ / ใบรับรองแพทย์
-                </button>
-              </div>` : '<div class="small text-muted mb-2"><i class="bi bi-paperclip me-1"></i>ไม่มีเอกสารแนบ</div>'}
-            ${decideButtons(item)}
-          </div>`).join('');
-
-        // ดึงข้อมูลสิทธิ์วันลาของแต่ละรายการมาแสดงแบบ Asynchronous
         list.forEach(item => {
           const box = document.getElementById(`balance-summary-${item.id}`);
           if (!box) return;
@@ -1180,17 +2099,16 @@
           else left = `คงเหลือ <b class="${b.left < item.days ? 'text-danger' : 'text-success'}">${b.left ?? '-'}</b> วัน`;
           box.innerHTML = `
             <div class="fw-bold text-dark mb-1"><i class="bi bi-bar-chart-line text-primary me-1"></i>สิทธิ์${esc(item.type)}</div>
-            <div>${hist}</div>
-            <div>${left}</div>`;
+            <div>${hist} · ${left}</div>`;
         });
-
       } catch (e) {
-        out.innerHTML = `<div class="alert alert-danger small">โหลดรายการไม่สำเร็จ: ${esc(e.message)}</div>`;
+        out.innerHTML = `<div class="alert alert-danger"><i class="bi bi-exclamation-triangle me-1"></i>โหลดรายการไม่สำเร็จ: ${esc(e.message)}</div>`;
       }
     }
+
     // ===================== ดูไฟล์แนบ =====================
-    // L14: เปิดไฟล์แนบด้วยเลขที่ใบลาผ่าน file.get ซึ่งตรวจสิทธิ์ดูใบลา จึงใช้ได้ทั้งผู้ลา ผู้อนุมัติ และธุรการ
-    //       (เดิมใช้ file.view ที่ให้เฉพาะผู้อนุมัติ) ปุ่ม "เปิดใน Drive" ถูกซ่อนเพราะไฟล์ไม่ได้แชร์ด้วยลิงก์แล้ว
+    let currentViewerBlobUrl = null;
+
     window.viewAttachment = async function (reqId) {
       const box = $('fileViewer'), body = $('fileViewerBody');
       $('fileViewerDrive').classList.add('d-none');
@@ -1201,115 +2119,191 @@
         $('fileViewerName').textContent = f.name || 'เอกสารแนบ';
         const bin = atob(f.data), bytes = new Uint8Array(bin.length);
         for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-        const url = URL.createObjectURL(new Blob([bytes], { type: f.mime }));
+        if (currentViewerBlobUrl) URL.revokeObjectURL(currentViewerBlobUrl);
+        const url = currentViewerBlobUrl = URL.createObjectURL(new Blob([bytes], { type: f.mime }));
         body.innerHTML = f.mime.startsWith('image/')
-          ? `<img src="${url}" style="max-width:100%;max-height:100%;border-radius:8px;">`
-          : `<iframe src="${url}" style="width:100%;height:100%;border:0;background:#fff;border-radius:8px;"></iframe>`;
+          ? `<img src="${url}" alt="${esc(f.name || 'เอกสารแนบ')}" style="max-width:100%;max-height:100%;border-radius:10px;object-fit:contain;">`
+          : `<iframe src="${url}" title="${esc(f.name || 'เอกสารแนบ')}" style="width:100%;height:100%;border:0;background:#fff;border-radius:10px;"></iframe>`;
       } catch (e) {
-        body.innerHTML = `<div class="alert alert-danger small m-3">เปิดไฟล์ไม่สำเร็จ: ${esc(e.message)}</div>`;
+        body.innerHTML = `<div class="alert alert-danger m-3">เปิดไฟล์ไม่สำเร็จ: ${esc(e.message)}</div>`;
       }
     };
+
     window.closeFileViewer = function () {
       $('fileViewer').classList.add('d-none');
       $('fileViewerBody').innerHTML = '';
+      if (currentViewerBlobUrl) {
+        URL.revokeObjectURL(currentViewerBlobUrl);
+        currentViewerBlobUrl = null;
+      }
     };
 
     // ===================== อนุมัติ / ไม่อนุมัติ =====================
-    // ตั้งชื่อ action และชื่อฟิลด์ให้ตรงกับ backend (ดูข้อ 1.4)
     const APPROVE_ACTION = 'approve.decide';
 
-    // ปุ่มพิจารณา: ใบลาปกติมี อนุมัติ / ไม่อนุมัติ / ส่งกลับแก้ไข ส่วนคำขอยกเลิกมีแค่อนุมัติ / ไม่อนุมัติ (หลังบ้านไม่รับการส่งกลับ)
     function decideButtons(item) {
-      const cancelReq = item.status === 'CANCEL_REQ', a = `data-id="${esc(item.id)}" data-stamp="${esc(item.stamp || '')}"`;
+      const cancelReq = item.status === 'CANCEL_REQ';
+      const a = `data-id="${esc(item.id)}" data-stamp="${esc(item.stamp || '')}"`;
       return `<div class="d-flex flex-wrap gap-2">
-        <button class="btn btn-success btn-sm flex-grow-1" data-act="decide" data-decision="APPROVE" ${a}><i class="bi bi-check-lg me-1"></i> ${cancelReq ? 'อนุมัติให้ยกเลิก' : 'อนุมัติ'}</button>
-        <button class="btn btn-outline-danger btn-sm flex-grow-1" data-act="decide" data-decision="REJECT" ${a}><i class="bi bi-x-lg me-1"></i> ไม่อนุมัติ</button>
-        ${cancelReq ? '' : `<button class="btn btn-outline-info btn-sm flex-grow-1" data-act="decide" data-decision="RETURN" ${a}><i class="bi bi-arrow-return-left me-1"></i> ส่งกลับแก้ไข</button>`}
+        <button type="button" class="btn btn-success btn-sm flex-grow-1" data-act="decide" data-decision="APPROVE" ${a}>
+          <i class="bi bi-check-lg"></i> ${cancelReq ? 'อนุมัติให้ยกเลิก' : 'อนุมัติ'}
+        </button>
+        <button type="button" class="btn btn-outline-danger btn-sm flex-grow-1" data-act="decide" data-decision="REJECT" ${a}>
+          <i class="bi bi-x-lg"></i> ไม่อนุมัติ
+        </button>
+        ${cancelReq ? '' : `
+          <button type="button" class="btn btn-outline-primary btn-sm flex-grow-1" data-act="decide" data-decision="RETURN" ${a}>
+            <i class="bi bi-arrow-return-left"></i> ส่งกลับแก้ไข
+          </button>`}
       </div>`;
     }
 
     window.processApproval = async function (reqId, decision, stamp, holder) {
       const LABEL = { APPROVE: 'อนุมัติ', REJECT: 'ไม่อนุมัติ', RETURN: 'ส่งกลับให้แก้ไข' };
       let comment = '';
+
       if (decision === 'APPROVE') {
-        if (!confirm(`ยืนยันอนุมัติใบลา ${reqId} ใช่หรือไม่?`)) return;
+        const ok = await uiConfirm(`ยืนยันการอนุมัติใบลาเลขที่ ${reqId} ใช่หรือไม่?`, 'ยืนยันการอนุมัติ', 'success', 'ยืนยันอนุมัติ');
+        if (!ok) return;
       } else {
-        comment = prompt(`กรุณาระบุเหตุผลที่${LABEL[decision]} (ระบบจะแจ้งผู้ลา):`);
+        const isReject = decision === 'REJECT';
+        comment = await uiPrompt(
+          `ใบลาเลขที่ ${reqId} · กรุณาระบุเหตุผลที่${LABEL[decision]} (ระบบจะแจ้งให้ผู้ยื่นลาทราบ):`,
+          {
+            title: `${LABEL[decision]}ใบลา`,
+            placeholder: `พิมพ์เหตุผลที่${LABEL[decision]}...`,
+            required: true,
+            requiredMessage: `กรุณาระบุเหตุผลก่อนกดยืนยัน`,
+            okText: `ยืนยัน${LABEL[decision]}`,
+            okClass: isReject ? 'btn-danger' : 'btn-primary',
+            variant: isReject ? 'danger' : 'warning'
+          }
+        );
         if (comment === null) return;
-        if (!comment.trim()) { alert('กรุณาระบุเหตุผล'); return; }
-        if (!confirm(`ยืนยัน${LABEL[decision]}ใบลา ${reqId}\nเหตุผล: ${comment.trim()}`)) return;
       }
+
       const btns = holder ? holder.querySelectorAll('button') : [];
       btns.forEach(b => b.disabled = true);
+
       try {
         await api(APPROVE_ACTION, { id: reqId, action: decision, comment: comment.trim(), stamp });
-        alert(`บันทึกผล "${LABEL[decision]}" เรียบร้อยแล้ว`);
-        if ($('pane-leave-detail').classList.contains('on')) openLeave(reqId); else loadApprovalList();
+        await uiAlert(`บันทึกผล "${LABEL[decision]}" สำหรับใบลา ${reqId} เรียบร้อยแล้ว`, 'บันทึกผลสำเร็จ', 'success');
+        if ($('pane-leave-detail').classList.contains('on')) openLeave(reqId);
+        else loadApprovalList();
       } catch (e) {
-        alert('ทำรายการไม่สำเร็จ: ' + e.message);
+        await uiAlert('ทำรายการไม่สำเร็จ: ' + e.message, 'เกิดข้อผิดพลาด', 'danger');
         btns.forEach(b => b.disabled = false);
       }
     };
 
     // ===================== รายละเอียดใบลา (H10) =====================
-    const ACTION_LABEL = { SUBMIT: 'ยื่นใบลา', RESUBMIT: 'ยื่นใหม่หลังแก้ไข', APPROVE: 'อนุมัติ', REJECT: 'ไม่อนุมัติ',
-      RETURN: 'ส่งกลับแก้ไข', WITHDRAW: 'ถอนใบลา', CANCEL_REQUEST: 'ขอยกเลิก', CANCEL_APPROVE: 'อนุมัติให้ยกเลิก',
-      CANCEL_REJECT: 'ไม่อนุมัติให้ยกเลิก', ACKNOWLEDGED: 'ธุรการรับทราบ' };
-    const ST_BADGE = { PENDING: 'bg-warning text-dark', APPROVED: 'bg-success', REJECTED: 'bg-danger',
-      RETURNED: 'bg-info text-dark', CANCELLED: 'bg-secondary', CANCEL_REQ: 'bg-warning text-dark' };
+    const ACTION_LABEL = {
+      SUBMIT: 'ยื่นใบลา',
+      RESUBMIT: 'ยื่นใหม่หลังแก้ไข',
+      APPROVE: 'อนุมัติ',
+      REJECT: 'ไม่อนุมัติ',
+      RETURN: 'ส่งกลับแก้ไข',
+      WITHDRAW: 'ถอนใบลา',
+      CANCEL_REQUEST: 'ขอยกเลิก',
+      CANCEL_APPROVE: 'อนุมัติให้ยกเลิก',
+      CANCEL_REJECT: 'ไม่อนุมัติให้ยกเลิก',
+      ACKNOWLEDGED: 'ธุรการรับทราบ'
+    };
+
+    const ST_BADGE = {
+      PENDING: 'bg-warning text-dark',
+      APPROVED: 'bg-success',
+      REJECTED: 'bg-danger',
+      RETURNED: 'bg-info text-dark',
+      CANCELLED: 'bg-secondary',
+      CANCEL_REQ: 'bg-warning text-dark'
+    };
+
     let DETAIL = null;
 
     async function openLeave(id) {
       document.querySelectorAll('.pane').forEach(p => p.classList.remove('on'));
       $('pane-leave-detail').classList.add('on');
-      window.scrollTo({ top: 0 });
+      syncActiveNav('leave-detail');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
       const out = $('detailOut');
-      out.innerHTML = '<div class="text-center py-4 text-muted"><div class="spinner-border spinner-border-sm me-2"></div>กำลังโหลด...</div>';
+      out.innerHTML = '<div class="text-center py-5 text-muted"><div class="spinner-border spinner-border-sm me-2"></div>กำลังโหลดรายละเอียดใบลา...</div>';
+
       try {
         const v = DETAIL = await api('leave.get', { id });
-        const row = (k, val) => val ? `<div class="d-flex gap-2 mb-1"><div class="text-muted" style="min-width:110px">${k}</div><div class="text-dark text-break">${val}</div></div>` : '';
+        const row = (k, val) => val ? `<div class="detail-kv-row"><div class="detail-kv-label">${k}</div><div class="detail-kv-val">${val}</div></div>` : '';
         const steps = (v.route && v.route.steps || []).filter(s => s.level);
-        let h = `<div class="card p-3 bg-white mb-3">
-          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
-            <span class="fw-bold text-dark">${esc(v.type)} <span class="text-muted small fw-normal">(${esc(v.id)})</span></span>
-            <span class="badge ${ST_BADGE[v.status] || 'bg-secondary'}">${esc(v.status_label)}</span>
-          </div>
-          <div class="small">
-            ${row('ผู้ลา', esc(v.name) + (v.unit ? ' · ' + esc(v.unit) : ''))}
-            ${row('วันที่', esc(v.range) + ` (${esc(v.days)} วัน)`)}
-            ${row('เหตุผล', esc(v.reason))}
-            ${row('ติดต่อได้ที่', esc(v.contact))}
-            ${row('ปฏิบัติแทน', esc(v.substitute))}
-            ${v.waiting_for && v.waiting_for.length ? row('รอพิจารณาโดย', esc(v.waiting_for.join(', ')) + (v.levels ? ` (ขั้นที่ ${esc(v.level)}/${esc(v.levels)})` : '')) : ''}
-            ${v.flags && v.flags.length ? row('ข้อสังเกต', esc(v.flags.join(', '))) : ''}
-          </div>
-          ${v.has_attach ? `<button class="btn btn-outline-primary btn-sm w-100 mt-2" data-act="file" data-id="${esc(v.id)}"><i class="bi bi-paperclip me-1"></i> เปิดดูเอกสารแนบ</button>` : ''}
-        </div>`;
-        if (steps.length) {
-          h += `<div class="card p-3 bg-white mb-3"><div class="fw-bold small mb-2">สายการอนุมัติ</div><ol class="small mb-0 ps-3">
-            ${steps.map(s => `<li class="${v.status === 'PENDING' && s.level === v.level ? 'fw-bold text-primary' : ''}">${esc(s.label)}${s.approvers.length ? ' · ' + esc(s.approvers.join(', ')) : ''}</li>`).join('')}
-          </ol><div class="text-muted small mt-1">รายชื่อในสายเป็นผู้ดำรงตำแหน่งตอนยื่น ผู้พิจารณาจริงดูที่ "รอพิจารณาโดย"</div></div>`;
-        }
-        if ((v.timeline || []).length) {
-          h += `<div class="card p-3 bg-white mb-3"><div class="fw-bold small mb-2">ประวัติการดำเนินการ</div>
-            ${v.timeline.map(t => `<div class="small border-start border-3 ps-2 mb-2">
-              <div><b>${esc(ACTION_LABEL[t.action] || t.action)}</b> · ${esc(t.by)} <span class="text-muted">${esc(String(t.at || '').slice(0, 16))}</span></div>
-              ${t.comment ? `<div class="text-secondary text-break">${esc(t.comment)}</div>` : ''}
-            </div>`).join('')}</div>`;
-        }
+
         const can = v.can || {};
         let act = '';
-        if (can.edit) act += `<button class="btn btn-primary btn-sm flex-grow-1" data-act="edit" data-id="${esc(v.id)}"><i class="bi bi-pencil me-1"></i> แก้ไขและส่งใหม่</button>`;
-        if (can.cancel) act += `<button class="btn btn-outline-danger btn-sm flex-grow-1" data-act="cancel" data-id="${esc(v.id)}" data-status="${esc(v.status)}"><i class="bi bi-x-circle me-1"></i> ${v.status === 'APPROVED' ? 'ขอยกเลิกใบลา' : 'ถอนใบลา'}</button>`;
-        if (act) h += `<div class="d-flex flex-wrap gap-2 mb-3">${act}</div>`;
-        if (can.decide) h += `<div class="card p-3 bg-white mb-3"><div class="fw-bold small mb-2">พิจารณาใบลา</div>${decideButtons(Object.assign({}, v, { stamp: v.stamp }))}</div>`;
-        out.innerHTML = h;
+        if (can.edit) {
+          act += `<button type="button" class="btn btn-primary btn-sm flex-grow-1" data-act="edit" data-id="${esc(v.id)}"><i class="bi bi-pencil"></i> แก้ไขและส่งใหม่</button>`;
+        }
+        if (can.cancel) {
+          act += `<button type="button" class="btn btn-outline-danger btn-sm flex-grow-1" data-act="cancel" data-id="${esc(v.id)}" data-status="${esc(v.status)}"><i class="bi bi-x-circle"></i> ${v.status === 'APPROVED' ? 'ขอยกเลิกใบลา' : 'ถอนใบลา'}</button>`;
+        }
+
+        let leftCol = `<div class="card p-3 p-sm-4 bg-white mb-3">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 pb-2 mb-2 border-bottom">
+            <div>
+              <span class="fw-bold text-dark" style="font-size:1.08rem;">${esc(v.type)}</span>
+              <span class="text-muted small ms-1">(${esc(v.id)})</span>
+            </div>
+            <span class="badge rounded-pill ${ST_BADGE[v.status] || 'bg-secondary'}">${esc(v.status_label)}</span>
+          </div>
+          <div>
+            ${row('ผู้ขอลา', esc(v.name) + (v.unit ? ' · ' + esc(v.unit) : ''))}
+            ${row('ช่วงวันที่ลา', esc(v.range) + ` (${esc(v.days)} วัน)`)}
+            ${row('เหตุผลการลา', esc(v.reason))}
+            ${row('ติดต่อได้ที่', esc(v.contact))}
+            ${row('ผู้ปฏิบัติแทน', esc(v.substitute))}
+            ${v.waiting_for && v.waiting_for.length ? row('รอพิจารณาโดย', `<span class="text-primary fw-medium">${esc(v.waiting_for.join(', '))}</span>` + (v.levels ? ` (ขั้นที่ ${esc(v.level)}/${esc(v.levels)})` : '')) : ''}
+            ${v.flags && v.flags.length ? row('ข้อสังเกต', esc(v.flags.join(', '))) : ''}
+          </div>
+          ${v.has_attach ? `<button type="button" class="btn btn-outline-primary btn-sm w-100 mt-3" data-act="file" data-id="${esc(v.id)}"><i class="bi bi-paperclip"></i> เปิดดูเอกสารแนบ</button>` : ''}
+          ${act ? `<div class="d-flex flex-wrap gap-2 mt-3 pt-2 border-top">${act}</div>` : ''}
+        </div>`;
+
+        if (can.decide) {
+          leftCol += `<div class="card p-3 p-sm-4 bg-white mb-3 border-warning">
+            <div class="fw-bold mb-2"><i class="bi bi-check2-square text-warning me-1"></i>พิจารณาใบลา</div>
+            ${decideButtons(Object.assign({}, v, { stamp: v.stamp }))}
+          </div>`;
+        }
+
+        let rightCol = '';
+        if (steps.length) {
+          rightCol += `<div class="card p-3 p-sm-4 bg-white mb-3">
+            <div class="fw-bold mb-2"><i class="bi bi-diagram-3 text-primary me-1"></i>สายการอนุมัติ</div>
+            <ol class="mb-2 ps-3">
+              ${steps.map(s => `<li class="mb-1 ${v.status === 'PENDING' && s.level === v.level ? 'fw-bold text-primary' : ''}">${esc(s.label)}${s.approvers.length ? ' · ' + esc(s.approvers.join(', ')) : ''}</li>`).join('')}
+            </ol>
+            <div class="text-muted small">รายชื่อในสายเป็นผู้ดำรงตำแหน่งตอนยื่น ผู้พิจารณาจริงดูที่ "รอพิจารณาโดย"</div>
+          </div>`;
+        }
+
+        if ((v.timeline || []).length) {
+          rightCol += `<div class="card p-3 p-sm-4 bg-white mb-3">
+            <div class="fw-bold mb-3"><i class="bi bi-clock-history text-primary me-1"></i>ประวัติการดำเนินการ</div>
+            ${v.timeline.map(t => `<div class="border-start border-3 border-primary-subtle ps-3 pb-2 mb-2">
+              <div class="small"><b>${esc(ACTION_LABEL[t.action] || t.action)}</b> · ${esc(t.by)}</div>
+              <div class="text-muted" style="font-size:0.8rem;">${esc(String(t.at || '').slice(0, 16))}</div>
+              ${t.comment ? `<div class="reason-box mt-1 py-1 px-2 small">${esc(t.comment)}</div>` : ''}
+            </div>`).join('')}
+          </div>`;
+        }
+
+        if (rightCol) {
+          out.innerHTML = `<div class="row g-3"><div class="col-12 col-lg-7">${leftCol}</div><div class="col-12 col-lg-5">${rightCol}</div></div>`;
+        } else {
+          out.innerHTML = leftCol;
+        }
       } catch (e) {
-        out.innerHTML = `<div class="alert alert-danger small">เปิดใบลาไม่สำเร็จ: ${esc(e.message)}</div>`;
+        out.innerHTML = `<div class="alert alert-danger"><i class="bi bi-exclamation-triangle me-1"></i>เปิดใบลาไม่สำเร็จ: ${esc(e.message)}</div>`;
       }
     }
 
-    // เปิดฟอร์มในโหมดแก้ไขใบลาที่ถูกส่งกลับ
     async function openEditLeave() {
       if (!DETAIL || !DETAIL.can || !DETAIL.can.edit) return;
       window.__keepLeaveForm = true;
@@ -1317,7 +2311,7 @@
       await resetLeaveForm(DETAIL);
     }
 
-    // L14: ปุ่มทุกปุ่มที่มีข้อมูลจากระบบผูกด้วย data-* แล้วจับที่จุดเดียว แทนการต่อข้อความลงใน onclick
+    // L14: จับเหตุการณ์คลิกปุ่มผ่าน data-act ที่จุดเดียว
     document.addEventListener('click', ev => {
       const b = ev.target.closest('[data-act]');
       if (!b) return;
@@ -1329,7 +2323,6 @@
         case 'decide': processApproval(id, b.dataset.decision, b.dataset.stamp, b.closest('.card')); break;
         case 'edit': openEditLeave(); break;
         case 'back-history':
-          // ใบของตัวเองกลับไปประวัติ ใบของผู้อื่น (ผู้อนุมัติเปิดจากการ์ด) กลับไปรายการรออนุมัติ
           if (!DETAIL || DETAIL.pid === MY_PID) switchPane('leave-history');
           else switchPane($('menuApproval').classList.contains('d-none') ? 'home' : 'approval');
           break;
@@ -1342,10 +2335,10 @@
       const row = $('menuApproval') ? $('menuApproval').parentElement : null;
       if (!row) return;
       const col = document.createElement('div');
-      col.className = 'col-6 col-md-3';
+      col.className = 'col-6 col-md-6 col-lg';
       col.id = 'menuAdminPortal';
       col.innerHTML = `
-        <div class="card menu-card text-center bg-white h-100 cursor-pointer" onclick="location.href='admin.html'">
+        <div class="card menu-card text-center bg-white h-100 cursor-pointer" role="button" tabindex="0" onclick="location.href='admin.html'" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();location.href='admin.html';}">
           <div class="menu-icon-wrap" style="background:#e0e7ff;color:#1e40af;">
             <i class="bi bi-shield-lock-fill"></i>
           </div>
@@ -1354,7 +2347,6 @@
       row.appendChild(col);
     }
 
-    // อ่านไฟล์เป็น Base64 (เก็บไว้ใช้ตอนเชื่อมระบบแนบไฟล์กับ Backend)
     function readFileAsBase64(file) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -1364,13 +2356,140 @@
       });
     }
 
+    // เปิดใช้งานแถบเมนูนำทางสำหรับผู้ใช้ที่ลงทะเบียนแล้ว
+    function enableRegisteredNavigation(canViewOwn, canApprove) {
+      $('desktopNavWrap').classList.add('nav-ready');
+      $('mobileBottomNav').classList.remove('d-none');
+      document.body.classList.add('has-bottom-nav');
+
+      if (canApprove) {
+        $('dNavApproval').classList.remove('d-none');
+        $('mNavApproval').classList.remove('d-none');
+      }
+      if (canViewOwn === false) {
+        ['dNavForm', 'dNavHistory', 'dNavWfh', 'mNavForm', 'mNavHistory', 'mNavWfh'].forEach(id => {
+          if ($(id)) $(id).classList.add('d-none');
+        });
+      }
+    }
+
+    // ผูกเหตุการณ์ปุ่มส่งคำขอลาและตาราง WFH
+    function bindEmployeeEvents() {
+      ['leaveType', 'leaveStart', 'leaveEnd', 'leaveHalf'].forEach(id => {
+        if ($(id)) $(id).addEventListener('change', updateLeaveBalance);
+      });
+
+      $('leaveSubmitBtn').onclick = async () => {
+        const p = leavePayload();
+        if (!p.start_date || !p.end_date || !p.reason) {
+          await uiAlert('กรุณากรอกวันที่และเหตุผลการลาให้ครบถ้วน', 'ข้อมูลไม่ครบถ้วน', 'warning');
+          if (!p.reason) $('leaveReason').focus();
+          return;
+        }
+        if (p.end_date < p.start_date) {
+          await uiAlert('วันสิ้นสุดต้องไม่ก่อนวันเริ่มต้น', 'ตรวจสอบวันที่', 'warning');
+          return;
+        }
+
+        const btn = $('leaveSubmitBtn'), label = btn.innerHTML;
+        const busy = t => { btn.innerHTML = `<span class="spinner-border spinner-border-sm me-1"></span> ${t}`; };
+        btn.disabled = true;
+
+        try {
+          busy('กำลังตรวจสอบใบลา...');
+          clearTimeout(previewTimer);
+          const pv = await runPreview();
+          if (!pv) throw new Error('ตรวจสอบใบลาไม่สำเร็จ กรุณาลองใหม่');
+          if (pv.errors && pv.errors.length) {
+            await uiAlert('ยังไม่สามารถส่งคำขอลาได้:\n• ' + pv.errors.join('\n• '), 'ไม่ผ่านเงื่อนไขการลา', 'danger');
+            return;
+          }
+
+          const fileInput = $('leaveAttachment');
+          const hasNewFile = fileInput.files && fileInput.files.length > 0;
+          if (pv.need_attach && !hasNewFile && !(EDIT && EDIT.has_attach)) {
+            await uiAlert('ใบลาประเภท/จำนวนวันนี้จำเป็นต้องแนบเอกสารประกอบ', 'ต้องแนบเอกสาร', 'warning');
+            return;
+          }
+
+          const warn = (pv.warnings || []).length ? '\n\nข้อควรทราบ:\n• ' + pv.warnings.join('\n• ') : '';
+          const ok = await uiConfirm(`ยืนยันการส่งคำขอลาจำนวน ${pv.days} วัน ใช่หรือไม่?${warn}`, 'ยืนยันการส่งใบลา', 'success', 'ยืนยันส่งใบลา');
+          if (!ok) return;
+
+          let attachment_url = '';
+          if (hasNewFile) {
+            busy('กำลังเตรียมไฟล์...');
+            const f = await prepareAttachment(fileInput.files[0]);
+            busy('กำลังอัปโหลดไฟล์...');
+            attachment_url = (await api('file.upload', f)).file_id;
+          }
+
+          busy('กำลังส่งคำขอลา...');
+          const body = Object.assign({}, p, { attachment_url });
+          delete body.exclude_id;
+          if (EDIT) body.req_id = EDIT.id;
+          const res = await api('leave.submit', body);
+          const who = res.waiting_for && res.waiting_for.length ? '\nรอพิจารณาโดย: ' + res.waiting_for.join(', ') : '';
+          await uiAlert(`ส่งใบลาเลขที่ ${res.id} สำเร็จเรียบร้อย${who}`, 'ส่งคำขอลาสำเร็จ', 'success');
+          EDIT = null;
+          switchPane('leave-history');
+        } catch (e) {
+          if (e.code !== 'RELOGIN') {
+            await uiAlert('ทำรายการไม่สำเร็จ: ' + e.message, 'เกิดข้อผิดพลาด', 'danger');
+          }
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = label;
+        }
+      };
+
+      $('myWfhGo').onclick = loadMyWfh;
+    }
+
+    // แสดงตัวอย่างโครงสร้างหน้าจอเฉพาะเมื่อเปิดดูใน Iframe ตัวอย่าง (ไม่รบกวนการใช้งานจริงบน LINE / เบราว์เซอร์ปกติ)
+    function startIframePreviewFallback() {
+      IS_PREVIEW_MODE = true;
+      say('info', '<i class="bi bi-display me-1 flex-shrink-0"></i> <div><b>ตัวอย่างการแสดงผลหน้าจอ (Preview)</b> — เมื่อเปิดใช้งานจริงผ่าน LINE LIFF ระบบจะดึงข้อมูลผู้ใช้งานและวันลาจากฐานข้อมูลจริงโดยอัตโนมัติ</div>');
+      $('app').classList.remove('d-none');
+      $('view-reg').classList.remove('d-none');
+      $('who').textContent = 'ตัวอย่างผู้ใช้งาน';
+      $('pName').textContent = 'ชื่อ-นามสกุล (ตัวอย่างหน้าจอ)';
+      $('pMeta').textContent = 'ตำแหน่ง • สังกัดกองประชาสัมพันธ์';
+      $('pRoleBadge').textContent = 'กำลังพล (ตัวอย่างการแสดงผล)';
+      $('menuApproval').classList.remove('d-none');
+      syncPendingBadges(0);
+      enableRegisteredNavigation(true, true);
+      $('balanceOut').innerHTML = ['ลาพักผ่อน', 'ลาป่วย', 'ลากิจส่วนตัว'].map(name => `
+        <div class="col-4">
+          <div class="balance-item-box">
+            <div class="balance-type-name">${esc(name)}</div>
+            <div class="balance-num">- <span class="balance-unit">วัน</span></div>
+          </div>
+        </div>`).join('');
+      bindEmployeeEvents();
+    }
+
     // ===================== เริ่มต้นระบบ =====================
     async function main() {
+      const inCrossFrame = (function () {
+        try { return window.self !== window.top; } catch (_) { return true; }
+      })();
+
       try {
-        initDatePickers();   // สร้างตัวเลือกวันที่ก่อนทุกอย่าง
+        initDatePickers();
+        if (typeof liff === 'undefined') throw new Error('ไม่สามารถโหลดชุดคำสั่ง LINE LIFF ได้');
 
         await liff.init({ liffId: LIFF_ID });
-        if (!liff.isLoggedIn()) { liff.login({ redirectUri: location.href }); return; }
+
+        if (!liff.isLoggedIn()) {
+          // ป้องกันหน้าขาวใน Iframe ตัวอย่างเนื่องจาก LINE บล็อก X-Frame-Options
+          if (inCrossFrame && !liff.isInClient()) {
+            startIframePreviewFallback();
+            return;
+          }
+          liff.login({ redirectUri: location.href });
+          return;
+        }
 
         const me = await api('me.get');
         $('msg').className = 'd-none';
@@ -1382,19 +2501,23 @@
           if (me.registration === 'PENDING') {
             $('regPendingBox').classList.remove('d-none');
             $('regBtn').disabled = true;
-            $('regBtn').textContent = 'รอการตรวจสอบจากธุรการ';
+            $('regBtn').innerHTML = '<i class="bi bi-hourglass-split"></i> รอการตรวจสอบจากธุรการ';
           }
           $('regBtn').onclick = async () => {
             const code = $('regCode').value.trim();
             const phone = $('regPhone').value.trim();
-            if (!code || !phone) { alert('กรุณากรอกข้อมูลให้ครบถ้วน'); return; }
+            if (!code || !phone) {
+              await uiAlert('กรุณากรอกหมายเลขประจำตัวและเบอร์โทรศัพท์มือถือให้ครบถ้วน', 'ข้อมูลไม่ครบถ้วน', 'warning');
+              if (!code) $('regCode').focus(); else $('regPhone').focus();
+              return;
+            }
             $('regBtn').disabled = true;
             try {
               await api('reg.submit', { code, phone });
-              alert('ส่งคำขอลงทะเบียนเรียบร้อยแล้ว กรุณารอธุรการตรวจสอบ');
+              await uiAlert('ส่งคำขอลงทะเบียนเรียบร้อยแล้ว กรุณารอเจ้าหน้าที่ธุรการตรวจสอบ', 'ส่งคำขอสำเร็จ', 'success');
               location.reload();
             } catch (e) {
-              alert('ลงทะเบียนไม่สำเร็จ: ' + e.message);
+              await uiAlert('ลงทะเบียนไม่สำเร็จ: ' + e.message, 'เกิดข้อผิดพลาด', 'danger');
               $('regBtn').disabled = false;
             }
           };
@@ -1408,101 +2531,57 @@
 
           const perms = me.permissions || [];
           const canApprove = perms.includes('*') || perms.includes('leave.approve');
+
+          enableRegisteredNavigation(me.can_view_own, canApprove);
+
           if (canApprove) {
             $('menuApproval').classList.remove('d-none');
             api('approve.list').then(list => {
-              $('pendingBadge').textContent = list.length;
+              syncPendingBadges(list.length);
             }).catch(() => {});
           }
-
           addAdminCardIfAllowed(perms);
 
           if (me.can_view_own === false) {
-            // H1: ผู้ที่ไม่ลาในระบบ (เช่น ผอ.กอง) ไม่ต้องแสดงวันลาคงเหลือและเมนูของผู้ลา (เรียกแล้วหลังบ้านจะปฏิเสธ)
-            const bc = $('balanceOut').closest('.col-12'); if (bc) bc.classList.add('d-none');
+            // H1: ผู้ที่ไม่ลาในระบบ (เช่น ผอ.กอง) ไม่ต้องแสดงวันลาคงเหลือและเมนูของผู้ลา
+            const bc = $('balanceOut').closest('.col-12');
+            if (bc) bc.classList.add('d-none');
             ["switchPane('leave-form')", "switchPane('leave-history')", "switchPane('my-wfh')"].forEach(k => {
-              const c = document.querySelector(`.menu-card[onclick="${k}"]`); if (c && c.parentElement) c.parentElement.classList.add('d-none');
+              const c = document.querySelector(`.menu-card[onclick="${k}"]`);
+              if (c && c.parentElement) c.parentElement.classList.add('d-none');
             });
-          } else try {
-            const balances = await api('leave.balances');
-            const showList = balances.filter(b => b.configured && ['VAC', 'SICK', 'BIZ'].includes(b.type_id));
-            const items = showList.length ? showList : balances.slice(0, 3);
-            $('balanceOut').innerHTML = items.map(b => `
-              <div class="col-4">
-                <div class="balance-item-box">
-                  <div class="balance-type-name">${esc(b.name)}</div>
-                  <div class="balance-num">${b.unlimited ? 'ไม่จำกัด' : (b.left ?? '-')} <span class="balance-unit">${b.unlimited ? '' : 'วัน'}</span></div>
-                </div>
-              </div>`).join('');
-          } catch (e) {
-            $('balanceOut').innerHTML = '<div class="col-12 text-white-50 small">ไม่สามารถโหลดข้อมูลวันลาได้</div>';
+          } else {
+            try {
+              const balances = await api('leave.balances');
+              const showList = balances.filter(b => b.configured && ['VAC', 'SICK', 'BIZ'].includes(b.type_id));
+              const items = showList.length ? showList : balances.slice(0, 3);
+              $('balanceOut').innerHTML = items.map(b => `
+                <div class="col-4">
+                  <div class="balance-item-box">
+                    <div class="balance-type-name">${esc(b.name)}</div>
+                    <div class="balance-num">${b.unlimited ? 'ไม่จำกัด' : (b.left ?? '-')} <span class="balance-unit">${b.unlimited ? '' : 'วัน'}</span></div>
+                  </div>
+                </div>`).join('');
+            } catch (e) {
+              $('balanceOut').innerHTML = '<div class="col-12 text-white-50 small">ไม่สามารถโหลดข้อมูลวันลาได้</div>';
+            }
           }
 
-          // ===================== ส่งคำขอลา (รวมอัปโหลดไฟล์) =====================
-          // ค่าในฟอร์มเปลี่ยน → ตรวจครึ่งวันและพรีวิวใหม่
-          ['leaveType', 'leaveStart', 'leaveEnd', 'leaveHalf'].forEach(id => $(id).addEventListener('change', updateLeaveBalance));
+          bindEmployeeEvents();
 
-          // ===================== ส่งคำขอลา: พรีวิวให้ผ่านก่อน แล้วจึงอัปโหลดไฟล์ (M15, M16) =====================
-          $('leaveSubmitBtn').onclick = async () => {
-            const p = leavePayload();
-            if (!p.start_date || !p.end_date || !p.reason) { alert('กรุณากรอกวันที่และเหตุผลการลาให้ครบถ้วน'); return; }
-            if (p.end_date < p.start_date) { alert('วันสิ้นสุดต้องไม่ก่อนวันเริ่มต้น'); return; }
-
-            const btn = $('leaveSubmitBtn'), label = btn.innerHTML;
-            const busy = t => { btn.innerHTML = `<span class="spinner-border spinner-border-sm me-1"></span> ${t}`; };
-            btn.disabled = true;
-            try {
-              // 1) ตรวจใบลาก่อน ถ้าไม่ผ่านจะไม่อัปโหลดไฟล์ (กันไฟล์ค้างใน Drive)
-              busy('กำลังตรวจสอบใบลา...');
-              clearTimeout(previewTimer);
-              const pv = await runPreview();
-              if (!pv) throw new Error('ตรวจสอบใบลาไม่สำเร็จ กรุณาลองใหม่');
-              if (pv.errors && pv.errors.length) { alert('ยังส่งไม่ได้:\n- ' + pv.errors.join('\n- ')); return; }
-              const fileInput = $('leaveAttachment');
-              const hasNewFile = fileInput.files && fileInput.files.length > 0;
-              if (pv.need_attach && !hasNewFile && !(EDIT && EDIT.has_attach)) { alert('ใบลานี้ต้องแนบเอกสารประกอบ'); return; }
-              const warn = (pv.warnings || []).length ? '\n\nข้อควรทราบ:\n- ' + pv.warnings.join('\n- ') : '';
-              if (!confirm(`ยืนยันส่งใบลา ${pv.days} วัน${warn}`)) return;
-
-              // 2) อัปโหลดไฟล์ (ย่อหรือแปลงรูปให้ก่อนถ้าจำเป็น)
-              let attachment_url = '';
-              if (hasNewFile) {
-                busy('กำลังเตรียมไฟล์...');
-                const f = await prepareAttachment(fileInput.files[0]);
-                busy('กำลังอัปโหลดไฟล์...');
-                attachment_url = (await api('file.upload', f)).file_id;
-              }
-
-              // 3) ส่งใบลา (โหมดแก้ไขส่ง req_id ของใบเดิม หลังบ้านจะเริ่มพิจารณาขั้นที่ 1 ใหม่)
-              busy('กำลังส่งคำขอลา...');
-              const body = Object.assign({}, p, { attachment_url });
-              delete body.exclude_id;
-              if (EDIT) body.req_id = EDIT.id;
-              const res = await api('leave.submit', body);
-              const who = res.waiting_for && res.waiting_for.length ? '\nรอพิจารณาโดย: ' + res.waiting_for.join(', ') : '';
-              alert(`ส่งใบลา ${res.id} สำเร็จ${who}`);
-              EDIT = null;
-              switchPane('leave-history');
-            } catch (e) {
-              if (e.code !== 'RELOGIN') alert('ทำรายการไม่สำเร็จ: ' + e.message);
-            } finally {
-              btn.disabled = false;
-              btn.innerHTML = label;
-            }
-          };
-
-          $('myWfhGo').onclick = loadMyWfh;
-
-          // เปิดหน้าตามลิงก์จาก LINE (อ่านหลัง liff.init เพราะ LIFF ส่งพารามิเตอร์มาทาง liff.state ก่อน)
+          // เปิดหน้าตามลิงก์จาก LINE
           const qs = new URLSearchParams(location.search);
           const p = qs.get('p'), reqId = qs.get('id');
           if (p === 'request') switchPane('leave-form');
-          else if (p === 'approve' && canApprove) switchPane('approval');   // เดิมเรียก 'approve' ซึ่งไม่มีแผงนี้ หน้าจึงค้าง
-          else if (p === 'leave' && reqId) openLeave(reqId);               // H10: ลิงก์ "ดูรายละเอียด/แก้ไข" ในการ์ด LINE
-
+          else if (p === 'approve' && canApprove) switchPane('approval');
+          else if (p === 'leave' && reqId) openLeave(reqId);
         }
       } catch (e) {
-        say('danger', '<i class="bi bi-wifi-off me-1"></i> เชื่อมต่อระบบไม่สำเร็จ: ' + e.message);
+        if (inCrossFrame && (typeof liff === 'undefined' || !liff.isInClient || !liff.isInClient())) {
+          startIframePreviewFallback();
+        } else {
+          say('danger', '<i class="bi bi-wifi-off me-1 flex-shrink-0"></i> <div>เชื่อมต่อระบบไม่สำเร็จ: ' + esc(e.message) + '</div>');
+        }
       }
     }
 

@@ -2,41 +2,62 @@
 <html lang="th">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>ระบบธุรการ - กองประชาสัมพันธ์</title>
-  <!-- Google Fonts: Sarabun -->
+
+  <!-- Google Fonts: Prompt & Sarabun -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <!-- Bootstrap 5.3 CSS -->
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5.3 CSS & Icons -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <!-- Bootstrap Icons -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- Flatpickr (ตัวเลือกวันที่ วัน/เดือน/ปี) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.css"
+    integrity="sha384-RkASv+6KfBMW9eknReJIJ6b3UnjKOKC5bOUaNgIY778NFbQ8MtWq9Lr/khUgqtTt" crossorigin="anonymous">
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.js"
+    integrity="sha384-5JqMv4L/Xa0hfvtF06qboNdhvuYXUku9ZrhZh3bSk8VXF0A/RuSLHpLsSV9Zqhl6" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/l10n/th.js"
+    integrity="sha384-E6OVFg1zUc/pckGxry0YZ6VeZ1E17l7Jl8ZQx58jbEfxxkz9LqknQhiIrA9zg/8b" crossorigin="anonymous"></script>
+
   <style>
     :root {
-      --bs-primary: #1e40af;
-      --bs-primary-rgb: 30, 64, 175;
+      --bs-primary: #1d4ed8;
+      --bs-primary-rgb: 29, 78, 216;
       --brand-dark: #1e3a8a;
-      --brand-primary: #2563eb;
+      --brand-primary: #1d4ed8;
+      --brand-bright: #2563eb;
+      --brand-cyan: #0284c7;
       --brand-light: #eff6ff;
       --surface-bg: #f1f5f9;
       --card-bg: #ffffff;
+      --surface-subtle: #f8fafc;
       --ink-main: #0f172a;
+      --ink-secondary: #334155;
       --ink-muted: #64748b;
+      --border-color: #cbd5e1;
       --border-subtle: #e2e8f0;
-      --radius-lg: 16px;
+      --radius-lg: 18px;
       --radius-md: 12px;
-      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-xs: 0 1px 3px rgba(15, 23, 42, 0.05);
       --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.05);
-      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --shadow-md: 0 10px 25px rgba(15, 23, 42, 0.08);
+      --font-heading: 'Prompt', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-body: 'Sarabun', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
     * {
       box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    html,
-    body {
+    .d-none {
+      display: none !important;
+    }
+
+    html, body {
       width: 100%;
       max-width: 100%;
       overflow-x: hidden;
@@ -46,54 +67,60 @@
 
     body {
       background-color: var(--surface-bg);
-      font-family: 'Sarabun', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      font-size: 0.95rem;
+      font-family: var(--font-body);
+      font-size: 1rem;
       color: var(--ink-main);
-      line-height: 1.55;
+      line-height: 1.6;
       min-height: 100vh;
+      min-height: 100dvh;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    h1, h2, h3, h4, h5, h6,
+    .navbar-brand, .btn, .form-label, .badge, #tabs .nav-link, .modal-title {
+      font-family: var(--font-heading);
     }
 
     /* ===== Navbar ด้านบน ===== */
     .navbar.app-navbar {
       width: 100%;
-      background: linear-gradient(135deg, var(--brand-dark) 0%, var(--brand-primary) 100%);
-      box-shadow: 0 2px 12px rgba(30, 58, 138, 0.18);
-      padding-top: 0.6rem;
-      padding-bottom: 0.6rem;
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 55%, #0284c7 100%);
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.12);
+      padding-top: max(0.65rem, env(safe-area-inset-top, 0.65rem));
+      padding-bottom: 0.65rem;
+      z-index: 1030;
     }
 
     .app-navbar-inner {
-      max-width: 1240px;
+      max-width: 1280px;
       width: 100%;
       margin: 0 auto;
-      padding: 0 0.75rem;
+      padding: 0 0.85rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.5rem;
+      gap: 0.6rem;
     }
 
     @media (min-width: 576px) {
       .app-navbar-inner {
-        padding: 0 1.25rem;
-        flex-wrap: nowrap;
+        padding: 0 1.35rem;
       }
     }
 
     .brand-block {
       display: flex;
       align-items: center;
-      gap: 0.55rem;
+      gap: 0.6rem;
       min-width: 0;
-      flex-shrink: 0;
     }
 
     .brand-icon-wrap {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.16);
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.25);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -102,63 +129,95 @@
       flex-shrink: 0;
     }
 
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-width: 0;
+      flex-shrink: 1;
+    }
+
+    #myPageBtn {
+      min-height: 36px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
+    }
+
     .user-pill {
-      background: rgba(255, 255, 255, 0.15);
-      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.26);
       color: #fff;
       border-radius: 50rem;
-      padding: 0.28rem 0.75rem;
+      padding: 0.3rem 0.8rem;
       font-size: 0.82rem;
+      font-family: var(--font-heading);
       font-weight: 500;
       display: inline-flex;
       align-items: center;
       gap: 0.38rem;
       min-width: 0;
-      max-width: 100%;
+      max-width: 170px;
+    }
+
+    @media (min-width: 576px) {
+      .user-pill {
+        max-width: 280px;
+        font-size: 0.85rem;
+      }
     }
 
     .user-pill #who {
-      white-space: normal;
-      word-break: break-word;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
       line-height: 1.3;
-      text-align: right;
     }
 
     /* ===== Main Responsive Container ===== */
     .app-container {
-      max-width: 1240px;
+      max-width: 1280px;
       width: 100%;
       min-width: 0;
       margin: 0 auto;
-      padding: 0.85rem 0.75rem 2.5rem;
+      padding: 0.95rem 0.85rem 2.5rem;
     }
 
     @media (min-width: 576px) {
       .app-container {
-        padding: 1.25rem 1.25rem 2.75rem;
+        padding: 1.35rem 1.35rem 2.75rem;
       }
     }
 
     @media (min-width: 992px) {
       .app-container {
-        padding: 1.75rem 1.5rem 3rem;
+        padding: 1.75rem 1.5rem 3.25rem;
       }
     }
 
-    /* ===== แถบเมนูแท็บ (ไอคอนตรงระดับเดียวกัน 100% + ตัวหนังสือบรรทัดเดียว) ===== */
+    /* ===== แถบเมนูแท็บ (ไอคอนตรงระดับเดียวกัน 100% + รองรับทั้งมือถือและคอม) ===== */
     .nav-shell {
       background: var(--card-bg);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
-      padding: 0.4rem;
-      box-shadow: var(--shadow-xs);
+      padding: 0.45rem;
+      box-shadow: var(--shadow-sm);
       width: 100%;
-      overflow: hidden;
+    }
+
+    @media (min-width: 992px) {
+      .nav-shell {
+        position: sticky;
+        top: 68px;
+        z-index: 1015;
+      }
     }
 
     #tabs {
       display: grid !important;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(74px, 1fr));
       gap: 0.35rem;
       width: 100%;
       margin: 0;
@@ -168,7 +227,14 @@
 
     @media (min-width: 576px) {
       #tabs {
-        grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+      }
+    }
+
+    @media (min-width: 992px) {
+      #tabs {
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+        gap: 0.45rem;
       }
     }
 
@@ -179,13 +245,13 @@
 
     #tabs .nav-link {
       width: 100%;
-      min-height: 62px;
+      min-height: 58px;
       border-radius: 12px;
       padding: 0.45rem 0.25rem;
-      font-weight: 600;
-      font-size: 0.8rem;
+      font-weight: 500;
+      font-size: 0.78rem;
       line-height: 1.2;
-      color: var(--ink-muted);
+      color: var(--ink-secondary);
       background: transparent;
       border: 1px solid transparent;
       display: flex;
@@ -193,9 +259,10 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      gap: 0.25rem;
-      transition: all 0.18s ease;
+      gap: 0.22rem;
+      transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
       margin: 0;
+      cursor: pointer;
     }
 
     #tabs .nav-link .tab-icon-box {
@@ -223,8 +290,8 @@
       #tabs .nav-link {
         flex-direction: row;
         min-height: 46px;
-        padding: 0.55rem 0.9rem;
-        font-size: 0.92rem;
+        padding: 0.55rem 0.85rem;
+        font-size: 0.9rem;
         gap: 0.45rem;
       }
       #tabs .nav-link i {
@@ -237,10 +304,16 @@
       background: var(--brand-light);
     }
 
+    #tabs .nav-link:focus-visible {
+      outline: 2px solid var(--brand-primary);
+      outline-offset: 2px;
+    }
+
     #tabs .nav-link.active {
       color: #ffffff;
-      background-color: var(--brand-primary);
-      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+      font-weight: 600;
+      background: linear-gradient(135deg, #1e40af 0%, #2563eb 100%);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.26);
     }
 
     /* ===== Panes ===== */
@@ -263,14 +336,14 @@
       background: var(--card-bg);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-xs);
-      padding: 0.9rem 1rem;
+      box-shadow: var(--shadow-sm);
+      padding: 1rem 1.05rem;
       width: 100%;
     }
 
     @media (min-width: 768px) {
       .control-bar {
-        padding: 1.1rem 1.35rem;
+        padding: 1.15rem 1.4rem;
       }
     }
 
@@ -280,7 +353,7 @@
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
       box-shadow: var(--shadow-sm);
-      padding: 1.05rem 1.1rem;
+      padding: 1.1rem 1.15rem;
       height: 100%;
       position: relative;
       overflow: hidden;
@@ -293,9 +366,9 @@
     }
 
     .stat-icon-box {
-      width: 40px;
-      height: 40px;
-      border-radius: 11px;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -314,7 +387,8 @@
     .stat-danger { border-top: 4px solid #dc2626; }
 
     .big-num {
-      font-size: 1.9rem;
+      font-family: var(--font-heading);
+      font-size: 1.95rem;
       font-weight: 700;
       line-height: 1.1;
       letter-spacing: -0.02em;
@@ -325,16 +399,16 @@
         font-size: 1.55rem;
       }
       .stat-card {
-        padding: 0.85rem 0.9rem;
+        padding: 0.9rem 0.95rem;
       }
       .stat-icon-box {
-        width: 34px;
-        height: 34px;
-        font-size: 1rem;
+        width: 36px;
+        height: 36px;
+        font-size: 1.05rem;
       }
     }
 
-    /* ===== Surface Cards & Modern Tables ===== */
+    /* ===== Surface Cards & Modern Responsive Tables ===== */
     .surface-card {
       background: var(--card-bg);
       border: 1px solid var(--border-subtle);
@@ -346,7 +420,7 @@
     }
 
     .surface-card-header {
-      padding: 0.9rem 1.1rem;
+      padding: 0.95rem 1.15rem;
       border-bottom: 1px solid var(--border-subtle);
       background: #ffffff;
       display: flex;
@@ -361,19 +435,21 @@
     }
 
     .table-custom thead th {
-      background-color: #f8fafc;
+      background-color: var(--surface-subtle);
       color: #475569;
+      font-family: var(--font-heading);
       font-weight: 600;
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       border-bottom: 1px solid var(--border-subtle);
-      padding: 0.75rem 0.65rem;
+      padding: 0.8rem 0.75rem;
       white-space: nowrap;
     }
 
     .table-custom tbody td {
-      padding: 0.75rem 0.65rem;
+      padding: 0.85rem 0.75rem;
       border-bottom: 1px solid #f1f5f9;
       vertical-align: middle;
+      font-size: 0.94rem;
     }
 
     .table-custom tbody tr:last-child td {
@@ -384,13 +460,98 @@
       background-color: #f8fafc;
     }
 
+    /* ตารางปรับเป็นการ์ดอัตโนมัติบนจอมือถือ (< 768px) เพื่อไม่ต้องเลื่อนซ้าย-ขวาขณะใช้งาน */
+    @media (max-width: 767.98px) {
+      .table-mobile-cards thead {
+        display: none;
+      }
+      .table-mobile-cards,
+      .table-mobile-cards tbody {
+        display: block;
+        width: 100%;
+      }
+      .table-mobile-cards tbody tr {
+        display: block;
+        padding: 0.95rem 1rem;
+        border-bottom: 1px solid var(--border-subtle);
+        background: #ffffff;
+      }
+      .table-mobile-cards tbody tr:last-child {
+        border-bottom: none;
+      }
+      .table-mobile-cards tbody td {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 0.75rem;
+        padding: 0.38rem 0 !important;
+        border: none !important;
+        text-align: right !important;
+        min-width: 0 !important;
+        white-space: normal !important;
+      }
+      .table-mobile-cards tbody td::before {
+        content: attr(data-label);
+        font-family: var(--font-heading);
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--ink-muted);
+        text-align: left;
+        flex-shrink: 0;
+        max-width: 42%;
+      }
+      .table-mobile-cards tbody td.td-primary-row {
+        display: block;
+        text-align: left !important;
+        padding-bottom: 0.55rem !important;
+        margin-bottom: 0.35rem;
+        border-bottom: 1px dashed var(--border-subtle) !important;
+      }
+      .table-mobile-cards tbody td.td-primary-row::before {
+        display: none;
+      }
+      .table-mobile-cards tbody td.td-full-block {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: left !important;
+        gap: 0.35rem;
+      }
+      .table-mobile-cards tbody td.td-full-block::before {
+        max-width: 100%;
+      }
+      .table-mobile-cards tbody td.td-actions-row {
+        justify-content: flex-end;
+        padding-top: 0.65rem !important;
+        margin-top: 0.35rem;
+        border-top: 1px dashed var(--border-subtle) !important;
+      }
+      .table-mobile-cards tbody td.td-actions-row::before {
+        display: none;
+      }
+    }
+
+    /* ตารางตัวเลขสรุปแผนกบนจอมือถือ: ล็อกคอลัมน์ชื่อแผนกด้านซ้าย */
+    .unit-summary-table th:first-child,
+    .unit-summary-table td:first-child {
+      position: sticky;
+      left: 0;
+      background-color: #ffffff;
+      z-index: 1;
+    }
+
+    .unit-summary-table thead th:first-child {
+      background-color: var(--surface-subtle);
+      z-index: 2;
+    }
+
     .num-pill {
       display: inline-block;
-      min-width: 30px;
-      padding: 0.18rem 0.5rem;
+      min-width: 32px;
+      padding: 0.2rem 0.55rem;
       border-radius: 50rem;
+      font-family: var(--font-heading);
       font-weight: 600;
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       text-align: center;
     }
 
@@ -402,41 +563,53 @@
       border: 1px solid #e2e8f0;
       color: #334155;
       border-radius: 50rem;
-      padding: 0.2rem 0.65rem;
-      font-size: 0.82rem;
+      padding: 0.24rem 0.7rem;
+      font-size: 0.85rem;
       font-weight: 500;
       margin: 0.15rem 0.2rem 0.15rem 0;
     }
 
-    /* ===== WFH Table ===== */
+    /* ===== WFH Matrix Table ===== */
+    .wfh-scroll-wrap {
+      max-height: 72vh;
+      overflow: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
     .wfh-table {
       margin-bottom: 0;
       border-collapse: separate;
       border-spacing: 0;
+      width: 100%;
     }
 
     .wfh-table th,
     .wfh-table td {
       vertical-align: middle;
       text-align: center;
-      font-size: 0.84rem;
+      font-size: 0.86rem;
       padding: 0.65rem 0.5rem;
       border-bottom: 1px solid var(--border-subtle);
       border-right: 1px solid #f1f5f9;
     }
 
     .wfh-table thead th {
-      background-color: #f8fafc;
+      position: sticky;
+      top: 0;
+      z-index: 3;
+      background-color: var(--surface-subtle);
       color: #334155;
+      font-family: var(--font-heading);
       font-weight: 600;
-      min-width: 84px;
+      min-width: 88px;
+      box-shadow: 0 1px 0 var(--border-subtle);
     }
 
     .wfh-table th.name-col,
     .wfh-table td.name-col {
       text-align: left;
       min-width: 155px;
-      max-width: 210px;
+      max-width: 220px;
       position: sticky;
       left: 0;
       z-index: 2;
@@ -444,10 +617,23 @@
       border-right: 2px solid var(--border-subtle);
     }
 
-    .wfh-table thead th.name-col,
+    .wfh-table thead th.name-col {
+      background-color: var(--surface-subtle);
+      z-index: 4;
+    }
+
+    .wfh-table tfoot td {
+      position: sticky;
+      bottom: 0;
+      background-color: var(--surface-subtle);
+      z-index: 2;
+      border-top: 2px solid var(--border-subtle);
+      font-family: var(--font-heading);
+    }
+
     .wfh-table tfoot td.name-col {
-      background-color: #f8fafc;
-      z-index: 3;
+      background-color: var(--surface-subtle);
+      z-index: 4;
     }
 
     .wfh-table tbody tr:hover td {
@@ -459,14 +645,15 @@
     }
 
     .cell-btn {
-      width: 34px;
-      height: 34px;
-      padding: 0;
+      width: 40px;
+      height: 40px;
+      min-height: 40px !important;
+      padding: 0 !important;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      border-radius: 9px;
-      font-size: 0.95rem;
+      border-radius: 10px;
+      font-size: 1.05rem;
       transition: all 0.15s ease;
     }
 
@@ -494,49 +681,216 @@
     }
 
     .cell-btn.is-changed {
-      outline: 2px solid #f59e0b;
+      outline: 2.5px solid #f59e0b;
       outline-offset: 2px;
     }
 
     .cell-badge {
-      font-size: 0.72rem;
-      padding: 0.22rem 0.45rem;
-      border-radius: 7px;
+      font-family: var(--font-heading);
+      font-size: 0.74rem;
+      padding: 0.25rem 0.5rem;
+      border-radius: 8px;
       display: inline-block;
       white-space: nowrap;
     }
 
-    /* ===== Buttons & Inputs ===== */
-    .btn, .form-control, .form-select {
-      border-radius: 10px;
-      padding: 0.5rem 0.8rem;
+    /* ===== Buttons, Inputs & Mobile Anti-Zoom ===== */
+    .btn {
+      border-radius: 11px;
+      padding: 0.55rem 0.95rem;
       font-size: 0.9rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
     }
 
-    .btn-sm, .form-control-sm, .form-select-sm {
+    .btn:active:not(:disabled) {
+      transform: scale(0.985);
+    }
+
+    .btn-sm {
       border-radius: 9px;
-      padding: 0.42rem 0.7rem;
+      padding: 0.45rem 0.78rem;
       font-size: 0.85rem;
+      min-height: 38px;
+    }
+
+    .form-control, .form-select {
+      border-radius: 11px;
+      padding: 0.58rem 0.85rem;
+      font-size: 0.95rem;
+      border: 1.5px solid var(--border-color);
+      color: var(--ink-main);
+      background-color: #ffffff;
+    }
+
+    .form-control-sm, .form-select-sm {
+      border-radius: 10px;
+      padding: 0.48rem 0.75rem;
+      font-size: 0.9rem;
+      min-height: 40px;
+    }
+
+    /* ป้องกัน iOS Safari / LINE LIFF ซูมหน้าจออัตโนมัติบนจอมือถือ และเพิ่มขนาดปุ่มให้กดง่าย */
+    @media (max-width: 767.98px) {
+      .form-control, .form-select,
+      .form-control-sm, .form-select-sm {
+        font-size: 16px !important;
+        min-height: 44px;
+      }
+      .btn-sm {
+        min-height: 42px;
+        padding: 0.5rem 0.85rem;
+      }
     }
 
     .form-control:focus, .form-select:focus {
       border-color: var(--brand-primary);
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+      box-shadow: 0 0 0 3.5px rgba(29, 78, 216, 0.15);
     }
 
     .btn-primary {
-      background-color: var(--brand-primary);
-      border-color: var(--brand-primary);
+      background: linear-gradient(135deg, #1e40af 0%, #2563eb 100%);
+      border: none;
+      color: #ffffff;
       font-weight: 600;
+      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.22);
     }
 
     .btn-primary:hover {
-      background-color: var(--brand-dark);
-      border-color: var(--brand-dark);
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
     }
 
     .btn-success {
+      background: linear-gradient(135deg, #15803d 0%, #16a34a 100%);
+      border: none;
+      color: #ffffff;
       font-weight: 600;
+      box-shadow: 0 3px 10px rgba(21, 128, 61, 0.22);
+    }
+
+    .btn-success:hover {
+      background: linear-gradient(135deg, #166534 0%, #15803d 100%);
+    }
+
+    /* ===== Search Input Wrapper ===== */
+    .search-input-wrap {
+      position: relative;
+      width: 100%;
+    }
+
+    .search-input-wrap .form-control {
+      padding-left: 2.35rem;
+    }
+
+    .search-input-icon {
+      position: absolute;
+      left: 0.85rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--ink-muted);
+      pointer-events: none;
+      font-size: 0.95rem;
+    }
+
+    /* ===== Inline Switch & Filter Controls (ป้องกันปุ่มสวิตช์ซ้อนทับช่องเลือกด้านซ้าย) ===== */
+    .unit-filter-select {
+      width: 100%;
+    }
+
+    @media (min-width: 576px) {
+      .unit-filter-select {
+        width: auto;
+        min-width: 170px;
+        max-width: 230px;
+      }
+    }
+
+    .form-check.form-switch.switch-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.42rem 0.8rem !important;
+      margin: 0 !important;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      min-height: 40px;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 767.98px) {
+      .form-check.form-switch.switch-inline {
+        min-height: 44px;
+      }
+    }
+
+    .form-check.form-switch.switch-inline .form-check-input {
+      margin: 0 !important;
+      float: none !important;
+      flex-shrink: 0;
+      cursor: pointer;
+      width: 2.2em;
+      height: 1.15em;
+    }
+
+    .form-check.form-switch.switch-inline .form-check-label {
+      margin: 0;
+      cursor: pointer;
+      user-select: none;
+      line-height: 1.25;
+    }
+
+    /* ===== Flatpickr Thai Date Input Enhancement ===== */
+    .flatpickr-input[readonly] {
+      background-color: #ffffff !important;
+      cursor: pointer;
+      padding-right: 2.35rem !important;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%231d4ed8' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h1V.5a.5.5 0 0 1 .5-.5M1 4v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V4z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.75rem center;
+      background-size: 15px 15px;
+    }
+
+    .flatpickr-calendar {
+      z-index: 1085 !important;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.18) !important;
+      border-color: var(--border-subtle) !important;
+      border-radius: 14px !important;
+    }
+
+    @media (max-width: 575.98px) {
+      .flatpickr-calendar {
+        left: 50% !important;
+        right: auto !important;
+        transform: translateX(-50%) !important;
+        max-width: calc(100vw - 20px) !important;
+      }
+      .flatpickr-calendar::before,
+      .flatpickr-calendar::after {
+        display: none !important;
+      }
+    }
+
+    /* ===== Modal Mobile & Desktop Polish ===== */
+    .modal-dialog-scrollable .modal-content {
+      max-height: calc(100vh - 1rem);
+      max-height: calc(100dvh - 1rem);
+    }
+
+    @media (max-width: 575.98px) {
+      .modal-dialog {
+        margin: 0.5rem;
+      }
+      .modal-content {
+        border-radius: 18px !important;
+      }
+      .modal-footer {
+        padding-bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px)) !important;
+      }
     }
 
     /* ===== Empty State ===== */
@@ -547,46 +901,38 @@
     }
 
     .empty-state-icon {
-      width: 54px;
-      height: 54px;
+      width: 56px;
+      height: 56px;
       border-radius: 50%;
       background: #f1f5f9;
       color: #64748b;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.45rem;
+      font-size: 1.5rem;
       margin-bottom: 0.75rem;
     }
   </style>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.css"
-    integrity="sha384-RkASv+6KfBMW9eknReJIJ6b3UnjKOKC5bOUaNgIY778NFbQ8MtWq9Lr/khUgqtTt" crossorigin="anonymous">
-  <script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.js"
-    integrity="sha384-5JqMv4L/Xa0hfvtF06qboNdhvuYXUku9ZrhZh3bSk8VXF0A/RuSLHpLsSV9Zqhl6" crossorigin="anonymous"></script>
-  <script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/l10n/th.js"
-    integrity="sha384-E6OVFg1zUc/pckGxry0YZ6VeZ1E17l7Jl8ZQx58jbEfxxkz9LqknQhiIrA9zg/8b" crossorigin="anonymous"></script>
-  <style>
-    /* M1: ช่องวันที่แบบไทย (วัน/เดือน/ปี) ด้วย flatpickr */
-    .flatpickr-input[readonly] { background-color: #fff; }
-    .flatpickr-calendar.static { z-index: 1065; }
-  </style>
 </head>
-<body>
 
+<body>
   <!-- Navbar ด้านบน -->
   <nav class="navbar navbar-dark app-navbar sticky-top">
     <div class="app-navbar-inner">
       <div class="brand-block">
-        <span class="brand-icon-wrap">
+        <span class="brand-icon-wrap" aria-hidden="true">
           <i class="bi bi-shield-lock-fill"></i>
         </span>
-        <div>
-          <span class="navbar-brand mb-0 h6 fw-bold d-block lh-sm me-0">ธุรการ กปส.</span>
-          <small class="text-white-50 d-none d-sm-block" style="font-size: 0.75rem;">ระบบบริหารจัดการกำลังพล กองประชาสัมพันธ์</small>
+        <div class="min-w-0">
+          <span class="navbar-brand mb-0 h6 fw-bold d-block lh-sm me-0 text-truncate">ธุรการ กปส.</span>
+          <small class="text-white-50 d-none d-sm-block" style="font-size: 0.76rem;">ระบบบริหารจัดการกำลังพล กองประชาสัมพันธ์</small>
         </div>
       </div>
-      <div class="d-flex align-items-center gap-2">
-        <a id="myPageBtn" class="btn btn-light btn-sm rounded-pill px-3 d-none" href="index.html"><i class="bi bi-house-door-fill me-1"></i><span id="myPageLabel">หน้าของฉัน</span></a>
+
+      <div class="header-actions">
+        <button type="button" id="myPageBtn" class="btn btn-light btn-sm rounded-pill px-3 d-none">
+          <i class="bi bi-house-door-fill"></i><span id="myPageLabel">หน้าของฉัน</span>
+        </button>
         <div class="user-pill">
           <i class="bi bi-person-circle flex-shrink-0"></i>
           <div id="who">กำลังโหลด...</div>
@@ -598,15 +944,16 @@
   <!-- เนื้อหาหลัก -->
   <main class="app-container">
     <!-- กล่องแจ้งสถานะ -->
-    <div id="msg" class="alert alert-primary border-0 shadow-sm rounded-4 d-flex align-items-center py-3 px-3" role="alert">
-      <div class="spinner-border spinner-border-sm me-2" role="status"></div> กำลังเชื่อมต่อระบบ...
+    <div id="msg" class="alert alert-primary border-0 shadow-sm rounded-4 d-flex align-items-center gap-2 py-3 px-3 mb-3" role="alert">
+      <div class="spinner-border spinner-border-sm flex-shrink-0" role="status"></div>
+      <div>กำลังเชื่อมต่อระบบ...</div>
     </div>
 
     <!-- ส่วนเนื้อหาหลักหลังโหลดผ่าน -->
     <div id="app" class="d-none">
-      <!-- แถบเมนูแท็บ (ไอคอนตรงระดับเดียวกัน 100% + ตัวหนังสือบรรทัดเดียวสวยงาม) -->
+      <!-- แถบเมนูแท็บ -->
       <div class="nav-shell mb-3 mb-lg-4" id="tabs-container">
-        <ul class="nav" id="tabs">
+        <ul class="nav" id="tabs" role="tablist">
           <li class="nav-item">
             <button type="button" class="nav-link active" data-tab="strength" data-perm="strength.view">
               <span class="tab-icon-box"><i class="bi bi-pie-chart-fill"></i></span>
@@ -637,7 +984,7 @@
               <span class="tab-label">แผนก</span>
             </button>
           </li>
-          <!-- แท็บที่ 6: บุคลากร (ซ่อนเป็นค่าเริ่มต้น จะแสดงเมื่อตรวจพบว่ามีสิทธิ์ ADMIN ใน JS) -->
+          <!-- แท็บที่ 6: บุคลากร (แสดงตามสิทธิ์ people.manage) -->
           <li class="nav-item" id="tab-people-item" style="display: none;">
             <button type="button" class="nav-link" data-tab="people" data-perm="people.manage">
               <span class="tab-icon-box"><i class="bi bi-people-fill"></i></span>
@@ -660,7 +1007,7 @@
           <div class="row g-2 align-items-center justify-content-between">
             <div class="col-12 col-md-auto">
               <div class="d-flex align-items-center gap-2">
-                <i class="bi bi-calendar2-check text-primary fs-5"></i>
+                <i class="bi bi-calendar2-check text-primary fs-5 flex-shrink-0"></i>
                 <div>
                   <div class="fw-bold text-dark lh-sm">รายงานยอดกำลังพลประจำวัน</div>
                   <div class="text-muted small">ตรวจสอบยอดปฏิบัติงาน ณ ที่ตั้ง นอกที่ตั้ง และรายการลาประจำวัน</div>
@@ -669,11 +1016,13 @@
             </div>
             <div class="col-12 col-md-auto mt-2 mt-md-0">
               <div class="row g-2 align-items-center">
-                <div class="col-7 col-sm-auto">
+                <div class="col-12 col-sm-7 col-md-auto" style="min-width: 175px;">
                   <input type="date" id="stDate" class="form-control form-control-sm" aria-label="เลือกวันที่">
                 </div>
-                <div class="col-5 col-sm-auto">
-                  <button id="stGo" class="btn btn-primary btn-sm w-100"><i class="bi bi-search me-1"></i> แสดงข้อมูล</button>
+                <div class="col-12 col-sm-5 col-md-auto">
+                  <button type="button" id="stGo" class="btn btn-primary btn-sm w-100 px-3">
+                    <i class="bi bi-search"></i> แสดงข้อมูล
+                  </button>
                 </div>
               </div>
             </div>
@@ -687,23 +1036,23 @@
         <div class="control-bar mb-3 mb-lg-4">
           <div class="row g-2 align-items-end justify-content-between">
             <div class="col-12 col-md-auto">
-              <label for="wfhDate" class="small text-muted fw-semibold mb-1 d-block">
+              <label for="wfhDate" class="form-label small text-muted fw-semibold mb-1 d-block">
                 <i class="bi bi-calendar-week text-primary me-1"></i>เลือกสัปดาห์ (วันจันทร์)
               </label>
               <div class="row g-2">
-                <div class="col-7 col-sm-auto">
+                <div class="col-12 col-sm-7 col-md-auto" style="min-width: 175px;">
                   <input type="date" id="wfhDate" class="form-control form-control-sm">
                 </div>
-                <div class="col-5 col-sm-auto">
-                  <button id="wfhGo" class="btn btn-primary btn-sm w-100 text-nowrap px-3">
-                    <i class="bi bi-calendar-week me-1"></i> โหลดตาราง
+                <div class="col-12 col-sm-5 col-md-auto">
+                  <button type="button" id="wfhGo" class="btn btn-primary btn-sm w-100 text-nowrap px-3">
+                    <i class="bi bi-calendar-week"></i> โหลดตาราง
                   </button>
                 </div>
               </div>
             </div>
             <div class="col-12 col-md-auto text-md-end mt-2 mt-md-0">
-              <button id="wfhSave" class="btn btn-success btn-sm w-100 w-md-auto px-3">
-                <i class="bi bi-save me-1"></i> บันทึกการเปลี่ยนแปลง
+              <button type="button" id="wfhSave" class="btn btn-success btn-sm w-100 w-md-auto px-3">
+                <i class="bi bi-save"></i> บันทึกการเปลี่ยนแปลง
               </button>
             </div>
           </div>
@@ -715,20 +1064,20 @@
       <section id="pane-duty" class="pane">
         <div class="control-bar mb-3 mb-lg-4">
           <div class="row g-2 align-items-end">
-            <div class="col-6 col-md-3 col-lg-3">
-              <label for="dutyFrom" class="small text-muted fw-semibold mb-1 d-block">ตั้งแต่วันที่</label>
+            <div class="col-12 col-sm-6 col-md-3">
+              <label for="dutyFrom" class="form-label small text-muted fw-semibold mb-1 d-block">ตั้งแต่วันที่</label>
               <input type="date" id="dutyFrom" class="form-control form-control-sm">
             </div>
-            <div class="col-6 col-md-3 col-lg-3">
-              <label for="dutyTo" class="small text-muted fw-semibold mb-1 d-block">ถึงวันที่</label>
+            <div class="col-12 col-sm-6 col-md-3">
+              <label for="dutyTo" class="form-label small text-muted fw-semibold mb-1 d-block">ถึงวันที่</label>
               <input type="date" id="dutyTo" class="form-control form-control-sm">
             </div>
-            <div class="col-12 col-md-6 col-lg-6 d-flex align-items-end justify-content-md-end gap-2 mt-2 mt-md-0">
-              <button id="dutyGo" class="btn btn-primary btn-sm flex-grow-1 flex-md-grow-0 px-3">
-                <i class="bi bi-search me-1"></i> ค้นหา
+            <div class="col-12 col-md-6 d-flex flex-wrap align-items-end justify-content-md-end gap-2 mt-2 mt-md-0">
+              <button type="button" id="dutyGo" class="btn btn-primary btn-sm flex-grow-1 flex-md-grow-0 px-3">
+                <i class="bi bi-search"></i> ค้นหา
               </button>
-              <button id="dutyAddBtn" class="btn btn-success btn-sm flex-grow-1 flex-md-grow-0 px-3">
-                <i class="bi bi-plus-lg me-1"></i> เพิ่มรายการ
+              <button type="button" id="dutyAddBtn" class="btn btn-success btn-sm flex-grow-1 flex-md-grow-0 px-3">
+                <i class="bi bi-plus-lg"></i> เพิ่มรายการ
               </button>
             </div>
           </div>
@@ -740,25 +1089,25 @@
       <section id="pane-holiday" class="pane">
         <div class="control-bar mb-3 mb-lg-4">
           <div class="row g-2 align-items-end justify-content-between">
-            <div class="col-12 col-sm-auto">
-              <label for="holYear" class="small text-muted fw-semibold mb-1 d-block">ปี พ.ศ. </label>
+            <div class="col-12 col-md-auto">
+              <label for="holYear" class="form-label small text-muted fw-semibold mb-1 d-block">ปี พ.ศ.</label>
               <div class="row g-2">
-                <div class="col-7 col-sm-auto">
+                <div class="col-7 col-sm-auto" style="min-width: 145px;">
                   <select id="holYear" class="form-select form-select-sm"></select>
                 </div>
                 <div class="col-5 col-sm-auto">
-                  <button id="holGo" class="btn btn-primary btn-sm w-100 text-nowrap px-3">
-                    <i class="bi bi-search me-1"></i> แสดง
+                  <button type="button" id="holGo" class="btn btn-primary btn-sm w-100 text-nowrap px-3">
+                    <i class="bi bi-search"></i> แสดง
                   </button>
                 </div>
               </div>
             </div>
-            <div class="col-12 col-sm-auto d-flex align-items-end gap-2 mt-2 mt-sm-0">
-              <button id="holSyncBtn" class="btn btn-outline-primary btn-sm flex-grow-1 flex-sm-grow-0">
-                <i class="bi bi-cloud-download me-1"></i> ซิงค์ปฏิทิน
+            <div class="col-12 col-md-auto d-flex flex-wrap align-items-end gap-2 mt-2 mt-md-0">
+              <button type="button" id="holSyncBtn" class="btn btn-outline-primary btn-sm flex-grow-1 flex-md-grow-0 px-3">
+                <i class="bi bi-cloud-download"></i> ซิงค์ปฏิทิน
               </button>
-              <button id="holAddBtn" class="btn btn-success btn-sm flex-grow-1 flex-sm-grow-0">
-                <i class="bi bi-plus-lg me-1"></i> เพิ่มวันหยุด
+              <button type="button" id="holAddBtn" class="btn btn-success btn-sm flex-grow-1 flex-md-grow-0 px-3">
+                <i class="bi bi-plus-lg"></i> เพิ่มวันหยุด
               </button>
             </div>
           </div>
@@ -777,8 +1126,8 @@
               </h6>
               <div class="small text-muted">กำหนดเงื่อนไขเพื่อแจ้งเตือนเมื่อจำนวนคนปฏิบัติงาน ณ ที่ตั้งต่ำกว่าเกณฑ์</div>
             </div>
-            <button id="unitSaveBtn" class="btn btn-success btn-sm px-3 w-100 w-sm-auto text-nowrap">
-              <i class="bi bi-save me-1"></i> บันทึกเกณฑ์
+            <button type="button" id="unitSaveBtn" class="btn btn-success btn-sm px-3 w-100 w-sm-auto text-nowrap">
+              <i class="bi bi-save"></i> บันทึกเกณฑ์
             </button>
           </div>
         </div>
@@ -789,22 +1138,22 @@
       <section id="pane-people" class="pane">
         <div class="control-bar mb-3 mb-lg-4">
           <div class="row g-2 align-items-center justify-content-between">
-            <div class="col-12 col-md-5">
-              <div class="input-group input-group-sm">
-                <span class="input-group-text bg-white"><i class="bi bi-search text-muted"></i></span>
-                <input type="text" id="personSearch" class="form-control" placeholder="ค้นหาชื่อ, เลขประจำตัว, ตำแหน่ง...">
+            <div class="col-12 col-lg-4">
+              <div class="search-input-wrap">
+                <i class="bi bi-search search-input-icon" aria-hidden="true"></i>
+                <input type="text" id="personSearch" class="form-control form-control-sm" placeholder="ค้นหาชื่อ, เลขประจำตัว, ตำแหน่ง...">
               </div>
             </div>
-            <div class="col-12 col-md-7 d-flex justify-content-md-end gap-2 mt-2 mt-md-0">
-              <select id="personUnitFilter" class="form-select form-select-sm" style="max-width: 180px;">
+            <div class="col-12 col-lg-8 d-flex flex-wrap align-items-center justify-content-lg-end gap-2 gap-sm-3 mt-2 mt-lg-0">
+              <select id="personUnitFilter" class="form-select form-select-sm unit-filter-select">
                 <option value="">ทุกแผนก</option>
               </select>
-              <div class="form-check form-switch d-flex align-items-center mb-0 text-nowrap">
-                <input class="form-check-input me-1" type="checkbox" id="personShowInactive">
-                <label class="form-check-label small" for="personShowInactive">แสดงผู้ที่ปิดใช้งาน</label>
+              <div class="form-check form-switch switch-inline flex-grow-1 flex-sm-grow-0 justify-content-center">
+                <input class="form-check-input" type="checkbox" id="personShowInactive">
+                <label class="form-check-label small fw-medium text-secondary" for="personShowInactive">แสดงผู้ที่ปิดใช้งาน</label>
               </div>
-              <button id="personAddBtn" class="btn btn-success btn-sm px-3 text-nowrap">
-                <i class="bi bi-person-plus-fill me-1"></i> เพิ่มบุคลากร
+              <button type="button" id="personAddBtn" class="btn btn-success btn-sm px-3 flex-grow-1 flex-sm-grow-0 text-nowrap">
+                <i class="bi bi-person-plus-fill"></i> เพิ่มบุคลากร
               </button>
             </div>
           </div>
@@ -814,32 +1163,36 @@
 
       <!-- แท็บที่ 7: รักษาราชการแทน -->
       <section id="pane-deleg" class="pane">
-        <div class="surface-card p-3 mb-3">
-          <h6 class="fw-bold mb-2"><i class="bi bi-person-check-fill me-1 text-primary"></i>ตั้งผู้รักษาราชการแทน</h6>
+        <div class="surface-card p-3 p-md-4 mb-3 mb-lg-4">
+          <h6 class="fw-bold mb-1"><i class="bi bi-person-check-fill me-1 text-primary"></i>ตั้งผู้รักษาราชการแทน</h6>
           <div class="small text-muted mb-3">ใช้เมื่อผู้อนุมัติ (หัวหน้าแผนก รอง ผอ. หรือ ผอ.กอง) ไม่อยู่ ผู้รักษาการจะพิจารณาใบลาแทนได้ตามช่วงวันที่ตั้ง และระบบจะแจ้ง ผอ.กอง ทุกครั้ง</div>
-          <div class="row g-2">
+          <div class="row g-3">
             <div class="col-12 col-md-6">
-              <label class="form-label small fw-bold text-secondary">ผู้ถูกแทน (ผู้อนุมัติที่ไม่อยู่)</label>
+              <label for="dgFrom" class="form-label small fw-bold text-secondary">ผู้ถูกแทน (ผู้อนุมัติที่ไม่อยู่)</label>
               <select id="dgFrom" class="form-select form-select-sm"></select>
             </div>
             <div class="col-12 col-md-6">
-              <label class="form-label small fw-bold text-secondary">ผู้รักษาการ</label>
+              <label for="dgTo" class="form-label small fw-bold text-secondary">ผู้รักษาการ</label>
               <select id="dgTo" class="form-select form-select-sm"></select>
             </div>
-            <div class="col-6 col-md-3">
-              <label class="form-label small fw-bold text-secondary">ตั้งแต่วันที่</label>
+            <div class="col-12 col-sm-6 col-md-3">
+              <label for="dgStart" class="form-label small fw-bold text-secondary">ตั้งแต่วันที่</label>
               <input type="date" id="dgStart" class="form-control form-control-sm">
             </div>
-            <div class="col-6 col-md-3">
-              <label class="form-label small fw-bold text-secondary">ถึงวันที่</label>
+            <div class="col-12 col-sm-6 col-md-3">
+              <label for="dgEnd" class="form-label small fw-bold text-secondary">ถึงวันที่</label>
               <input type="date" id="dgEnd" class="form-control form-control-sm">
             </div>
             <div class="col-12 col-md-6">
-              <label class="form-label small fw-bold text-secondary">หมายเหตุ / เลขที่คำสั่ง</label>
-              <input type="text" id="dgNote" class="form-control form-control-sm" maxlength="200">
+              <label for="dgNote" class="form-label small fw-bold text-secondary">หมายเหตุ / เลขที่คำสั่ง</label>
+              <input type="text" id="dgNote" class="form-control form-control-sm" maxlength="200" placeholder="เช่น คำสั่ง กปส. ที่ ...">
             </div>
           </div>
-          <div class="text-end mt-3"><button id="dgSaveBtn" class="btn btn-primary btn-sm px-4"><i class="bi bi-check2-circle me-1"></i>บันทึก</button></div>
+          <div class="text-end mt-3">
+            <button type="button" id="dgSaveBtn" class="btn btn-primary btn-sm px-4 w-100 w-sm-auto">
+              <i class="bi bi-check2-circle"></i> บันทึก
+            </button>
+          </div>
         </div>
         <div id="delegOut"></div>
       </section>
@@ -847,17 +1200,17 @@
   </main>
 
   <!-- Modal จัดการข้อมูลบุคลากร -->
-  <div class="modal fade" id="personModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-lg">
+  <div class="modal fade" id="personModal" tabindex="-1" data-bs-focus="false" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
       <div class="modal-content border-0 shadow-lg rounded-4">
-        <div class="modal-header border-bottom-0 pb-0 px-4 pt-4">
+        <div class="modal-header border-bottom px-4 py-3">
           <h5 class="modal-title fw-bold" id="personModalTitle">ข้อมูลบุคลากร</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="ปิด"></button>
         </div>
-        <div class="modal-body px-4 py-3">
+        <div class="modal-body px-3 px-sm-4 py-3">
           <input type="hidden" id="pFormPid">
 
-          <h6 class="fw-bold text-primary border-bottom pb-1 mb-3"><i class="bi bi-person-lines-fill me-1"></i> 1. ข้อมูลส่วนบุคคล</h6>
+          <h6 class="fw-bold text-primary border-bottom pb-2 mb-3"><i class="bi bi-person-lines-fill me-1"></i> 1. ข้อมูลส่วนบุคคล</h6>
           <div class="row g-2 mb-3">
             <div class="col-12 col-sm-3">
               <label for="pFormTitle" class="form-label small fw-bold text-secondary">คำนำหน้า/ยศ</label>
@@ -880,7 +1233,7 @@
             </div>
             <div class="col-12 col-sm-4">
               <label for="pFormPhone" class="form-label small fw-bold text-secondary">เบอร์โทรศัพท์</label>
-              <input type="tel" id="pFormPhone" class="form-control form-control-sm" placeholder="เช่น 0812345678">
+              <input type="tel" id="pFormPhone" class="form-control form-control-sm" inputmode="tel" placeholder="เช่น 0812345678">
             </div>
             <div class="col-12 col-sm-4">
               <label for="pFormGender" class="form-label small fw-bold text-secondary">เพศ</label>
@@ -891,7 +1244,7 @@
             </div>
           </div>
 
-          <h6 class="fw-bold text-primary border-bottom pb-1 mb-3 mt-4"><i class="bi bi-building me-1"></i> 2. การทำงานและสังกัด</h6>
+          <h6 class="fw-bold text-primary border-bottom pb-2 mb-3 mt-4"><i class="bi bi-building me-1"></i> 2. การทำงานและสังกัด</h6>
           <div class="row g-2 mb-3">
             <div class="col-12 col-sm-4">
               <label for="pFormUnit" class="form-label small fw-bold text-secondary">แผนก/สังกัด</label>
@@ -916,20 +1269,20 @@
               <label for="pFormWfhGroup" class="form-label small fw-bold text-secondary">กลุ่ม WFH</label>
               <input type="text" id="pFormWfhGroup" class="form-control form-control-sm" placeholder="เช่น A หรือ B" maxlength="5">
             </div>
-            <div class="col-12 col-sm-4 d-flex align-items-center mt-3 mt-sm-0">
-              <div class="form-check form-switch mt-2">
+            <div class="col-12 col-sm-4 d-flex align-items-center mt-2 mt-sm-0">
+              <div class="form-check form-switch mt-sm-3">
                 <input class="form-check-input" type="checkbox" id="pFormActive" checked>
                 <label class="form-check-label small fw-bold" for="pFormActive">เปิดใช้งานในระบบ</label>
               </div>
             </div>
           </div>
 
-          <h6 class="fw-bold text-primary border-bottom pb-1 mb-3 mt-4"><i class="bi bi-shield-lock me-1"></i> 3. บทบาทและวันลาสะสม</h6>
+          <h6 class="fw-bold text-primary border-bottom pb-2 mb-3 mt-4"><i class="bi bi-shield-lock me-1"></i> 3. บทบาทและวันลาสะสม</h6>
           <div class="mb-3">
-            <label class="form-label small fw-bold text-secondary d-block mb-2">บทบาทและสิทธิ์พิเศษ</label>
+            <label class="form-label small fw-bold text-secondary d-block mb-1">บทบาทและสิทธิ์พิเศษ</label>
             <div id="pFormRoleNote" class="small text-muted mb-2">หัวหน้าแผนกกำหนดที่ช่อง head_pid ในชีต Units (สายอนุมัติอ่านจากช่องนั้น) · ถอดหรือปิดใช้งานผู้ดูแลระบบคนสุดท้ายไม่ได้</div>
             <div id="pFormRoleLocked" class="small text-warning-emphasis mb-2 d-none">บทบาทกำหนดได้เฉพาะผู้ดูแลระบบ (ADMIN)</div>
-            <div class="d-flex flex-wrap gap-3">
+            <div class="d-flex flex-wrap gap-3 pt-1">
               <div class="form-check">
                 <input class="form-check-input role-check" type="checkbox" value="DEPUTY" id="roleDeputy">
                 <label class="form-check-label small" for="roleDeputy">รอง ผอ.กอง (DEPUTY)</label>
@@ -949,7 +1302,7 @@
             </div>
           </div>
 
-          <div class="row g-2 mb-2">
+          <div class="row g-2 mb-1">
             <div class="col-12 col-sm-6">
               <label for="pFormCarried" class="form-label small fw-bold text-secondary">วันลาพักผ่อนสะสมยกมา (ปีนี้)</label>
               <div class="input-group input-group-sm">
@@ -966,33 +1319,33 @@
             </div>
           </div>
         </div>
-        <div class="modal-footer border-top-0 pt-0 px-4 pb-4">
-          <button type="button" class="btn btn-light btn-sm px-3" data-bs-dismiss="modal">ยกเลิก</button>
-          <button type="button" class="btn btn-primary btn-sm px-4" id="personSaveBtn">บันทึกข้อมูล</button>
+        <div class="modal-footer border-top px-4 py-3">
+          <button type="button" class="btn btn-light btn-sm px-3 flex-grow-1 flex-sm-grow-0" data-bs-dismiss="modal">ยกเลิก</button>
+          <button type="button" class="btn btn-primary btn-sm px-4 flex-grow-1 flex-sm-grow-0" id="personSaveBtn">บันทึกข้อมูล</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Modal สถานะพิเศษ (สำหรับธุรการบันทึก ปฏิบัติงานนอกที่ตั้ง / ไปศึกษาอบรม / ช่วยราชการ / อื่น ๆ พร้อมระบุช่วงวันที่ยาวได้) -->
-  <div class="modal fade" id="dutyModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
+  <!-- Modal สถานะพิเศษ -->
+  <div class="modal fade" id="dutyModal" tabindex="-1" data-bs-focus="false" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
       <div class="modal-content border-0 shadow-lg rounded-4">
-        <div class="modal-header border-bottom-0 pb-0 px-4 pt-4">
+        <div class="modal-header border-bottom px-4 py-3">
           <h5 class="modal-title fw-bold d-flex align-items-center gap-2">
             <i class="bi bi-journal-plus text-primary"></i>
             <span>บันทึกการไปราชการนอกที่ตั้ง</span>
           </h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="ปิด"></button>
         </div>
-        <div class="modal-body px-4 py-3">
+        <div class="modal-body px-3 px-sm-4 py-3">
           <input type="hidden" id="dDutyId">
           <div class="mb-3">
             <label for="dPid" class="form-label small fw-bold text-secondary">กำลังพล</label>
             <select id="dPid" class="form-select"></select>
           </div>
           <div class="mb-3">
-            <label for="dType" class="form-label small fw-bold text-secondary">ราชการนอกที่ตั้งะ</label>
+            <label for="dType" class="form-label small fw-bold text-secondary">ราชการนอกที่ตั้ง</label>
             <select id="dType" class="form-select"></select>
           </div>
           <div class="row g-2 mb-2">
@@ -1018,23 +1371,23 @@
           </div>
           <div id="dModalAlert" class="d-none alert alert-warning small mt-3 mb-0"></div>
         </div>
-        <div class="modal-footer border-top-0 pt-0 px-4 pb-4">
-          <button type="button" class="btn btn-light btn-sm px-3" data-bs-dismiss="modal">ยกเลิก</button>
-          <button type="button" class="btn btn-primary btn-sm px-4" id="dSaveBtn">บันทึก</button>
+        <div class="modal-footer border-top px-4 py-3">
+          <button type="button" class="btn btn-light btn-sm px-3 flex-grow-1 flex-sm-grow-0" data-bs-dismiss="modal">ยกเลิก</button>
+          <button type="button" class="btn btn-primary btn-sm px-4 flex-grow-1 flex-sm-grow-0" id="dSaveBtn">บันทึก</button>
         </div>
       </div>
     </div>
   </div>
 
   <!-- Modal วันหยุด -->
-  <div class="modal fade" id="holModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
+  <div class="modal fade" id="holModal" tabindex="-1" data-bs-focus="false" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
       <div class="modal-content border-0 shadow-lg rounded-4">
-        <div class="modal-header border-bottom-0 pb-0 px-4 pt-4">
+        <div class="modal-header border-bottom px-4 py-3">
           <h5 class="modal-title fw-bold" id="holModalTitle">เพิ่มวันหยุด</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="ปิด"></button>
         </div>
-        <div class="modal-body px-4 py-3">
+        <div class="modal-body px-3 px-sm-4 py-3">
           <input type="hidden" id="holOrigDate">
           <div class="mb-3">
             <label for="holDate" class="form-label small fw-bold text-secondary">วันที่</label>
@@ -1049,9 +1402,9 @@
             <input type="text" id="holNote" class="form-control" placeholder="รายละเอียดเพิ่มเติม (ถ้ามี)">
           </div>
         </div>
-        <div class="modal-footer border-top-0 pt-0 px-4 pb-4">
-          <button type="button" class="btn btn-light btn-sm px-3" data-bs-dismiss="modal">ยกเลิก</button>
-          <button type="button" class="btn btn-primary btn-sm px-4" id="holSaveBtn">บันทึก</button>
+        <div class="modal-footer border-top px-4 py-3">
+          <button type="button" class="btn btn-light btn-sm px-3 flex-grow-1 flex-sm-grow-0" data-bs-dismiss="modal">ยกเลิก</button>
+          <button type="button" class="btn btn-primary btn-sm px-4 flex-grow-1 flex-sm-grow-0" id="holSaveBtn">บันทึก</button>
         </div>
       </div>
     </div>
@@ -1065,10 +1418,10 @@
           <div id="sysDialogIcon" class="mb-2 fs-2 text-primary">
             <i class="bi bi-info-circle-fill"></i>
           </div>
-          <div id="sysDialogMsg" class="fw-medium text-dark mb-3"></div>
+          <div id="sysDialogMsg" class="fw-medium text-dark mb-3" style="white-space: pre-line; word-break: break-word;"></div>
           <div class="d-flex justify-content-center gap-2">
-            <button type="button" id="sysDialogCancel" class="btn btn-light btn-sm px-3" data-bs-dismiss="modal">ยกเลิก</button>
-            <button type="button" id="sysDialogOk" class="btn btn-primary btn-sm px-4">ตกลง</button>
+            <button type="button" id="sysDialogCancel" class="btn btn-light btn-sm px-3 flex-grow-1" data-bs-dismiss="modal">ยกเลิก</button>
+            <button type="button" id="sysDialogOk" class="btn btn-primary btn-sm px-4 flex-grow-1">ตกลง</button>
           </div>
         </div>
       </div>
@@ -1080,8 +1433,8 @@
   <script>
     const LIFF_ID = '2012347393-9duzGDMx';
     const API_URL = 'https://script.google.com/macros/s/AKfycbyxdXyW1pmlMHSNvhkHqd3NUuEloJLOd1cx1uozQ4wU4fz1gAl_evliPHAmsstzxtjg/exec';
-    const $ = id => document.getElementById(id);
 
+    const $ = id => document.getElementById(id);
     const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g,
       c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -1091,16 +1444,29 @@
     };
 
     const addDays = (dStr, days) => {
-      const d = new Date(dStr);
-      d.setDate(d.getDate() + days);
+      const [y, m, day] = String(dStr || today()).split('-').map(Number);
+      const d = new Date(y, m - 1, day + days);
       return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
     };
 
     const say = (type, text) => {
       const m = $('msg');
-      m.className = 'alert alert-' + type + ' border-0 shadow-sm rounded-4 py-3 px-3';
+      m.className = 'alert alert-' + type + ' border-0 shadow-sm rounded-4 d-flex align-items-center gap-2 py-3 px-3 mb-3';
       m.innerHTML = text;
     };
+
+    // รอให้แอนิเมชันปิด Modal เสร็จก่อน resolve เพื่อไม่ให้ showConfirm -> showAlert ซ้อนกันจนค้าง
+    function hideModalAndResolve(modalEl, modal, resolve, value) {
+      let done = false;
+      const finish = () => {
+        if (done) return;
+        done = true;
+        resolve(value);
+      };
+      modalEl.addEventListener('hidden.bs.modal', finish, { once: true });
+      modal.hide();
+      setTimeout(finish, 360);
+    }
 
     function showAlert(message, isError = false) {
       return new Promise(resolve => {
@@ -1113,10 +1479,7 @@
         $('sysDialogCancel').classList.add('d-none');
         const okBtn = $('sysDialogOk');
         okBtn.textContent = 'ตกลง';
-        okBtn.onclick = () => {
-          modal.hide();
-          resolve(true);
-        };
+        okBtn.onclick = () => hideModalAndResolve(modalEl, modal, resolve, true);
         modal.show();
       });
     }
@@ -1134,13 +1497,11 @@
         let settled = false;
         okBtn.onclick = () => {
           settled = true;
-          modal.hide();
-          resolve(true);
+          hideModalAndResolve(modalEl, modal, resolve, true);
         };
         cancelBtn.onclick = () => {
           settled = true;
-          modal.hide();
-          resolve(false);
+          hideModalAndResolve(modalEl, modal, resolve, false);
         };
         modalEl.addEventListener('hidden.bs.modal', function onHide() {
           modalEl.removeEventListener('hidden.bs.modal', onHide);
@@ -1151,8 +1512,8 @@
     }
 
     let ME = null;
+    let IS_PREVIEW_MODE = false;
 
-    // ตรวจสอบสิทธิ์ สำหรับแท็บ 'admin.only' จะอนุญาตเฉพาะผู้ที่เป็น ADMIN เท่านั้น
     const isAdminUser = () => {
       if (!ME) return false;
       if (Array.isArray(ME.roles) && ME.roles.some(r => (r && r.code ? r.code : r) === 'ADMIN')) return true;
@@ -1169,15 +1530,21 @@
 
     // M18: เมื่อ ID Token หมดอายุ ให้เข้าสู่ระบบใหม่อัตโนมัติ (กันวนซ้ำด้วยการจำเวลาไว้ 1 นาที)
     function relogin() {
+      if (IS_PREVIEW_MODE) return false;
       try {
         const last = Number(sessionStorage.getItem('pr_relogin') || 0);
         if (Date.now() - last < 60000) return false;
         sessionStorage.setItem('pr_relogin', String(Date.now()));
       } catch (_) {}
-      if (liff.isInClient()) location.reload();   // ในแอป LINE ใช้ liff.login ไม่ได้ การโหลดหน้าใหม่จะได้ token ใหม่
-      else { try { liff.logout(); } catch (_) {} liff.login({ redirectUri: location.href }); }
+      if (typeof liff !== 'undefined' && liff.isInClient()) {
+        location.reload();
+      } else if (typeof liff !== 'undefined' && window.self === window.top) {
+        try { liff.logout(); } catch (_) {}
+        liff.login({ redirectUri: location.href });
+      }
       return true;
     }
+
     function idTokenOrRelogin() {
       try {
         const d = liff.getDecodedIDToken && liff.getDecodedIDToken();
@@ -1189,6 +1556,7 @@
     }
 
     async function api(action, payload) {
+      if (IS_PREVIEW_MODE) return previewMockApi(action, payload);
       let res, j;
       const idToken = idTokenOrRelogin();
       try {
@@ -1203,15 +1571,54 @@
         if (j.error && j.error.code === 'UNAUTHENTICATED' && relogin()) {
           throw Object.assign(new Error('การยืนยันตัวตนหมดอายุ กำลังเข้าสู่ระบบใหม่...'), { code: 'RELOGIN' });
         }
-        const e = new Error(j.error.message); e.code = j.error.code; throw e;
+        const e = new Error(j.error.message);
+        e.code = j.error.code;
+        throw e;
       }
       return j.data;
+    }
+
+    // โหมดแสดงตัวอย่างโครงสร้างหน้าจอเฉพาะเมื่อเปิดใน Cross-origin Iframe ที่ไม่ใช่ LINE
+    function previewMockApi(action, payload) {
+      if (action === 'strength.get') {
+        const d = (payload && payload.date) || today();
+        return Promise.resolve({
+          label: `ข้อมูลวันที่ ${thDateBe(d)} (ตัวอย่างหน้าจอ)`,
+          workday: true,
+          unit_word: 'นาย',
+          total: '-',
+          groups: { ONSITE: '-', OUTSIDE: '-', ABSENT: '-' },
+          by_type: [],
+          by_unit: []
+        });
+      }
+      if (action === 'wfh.week') {
+        const start = (payload && payload.start) || today();
+        const names = ['จ.', 'อ.', 'พ.', 'พฤ.', 'ศ.'];
+        const days = [0, 1, 2, 3, 4].map(i => {
+          const dt = addDays(start, i);
+          return { date: dt, label: `${names[i]} ${dt.slice(8, 10)}/${dt.slice(5, 7)}`, workday: true, holiday: '' };
+        });
+        return Promise.resolve({
+          warnings: [],
+          days,
+          rows: [],
+          summary: days.map(() => ({ wfh: '-', onsite: '-' }))
+        });
+      }
+      if (action === 'duty.list') return Promise.resolve([]);
+      if (action === 'duty.types') return Promise.resolve(FALLBACK_DUTY_TYPES);
+      if (action === 'holiday.list') return Promise.resolve([]);
+      if (action === 'unit.list') return Promise.resolve([]);
+      if (action === 'people.list') return Promise.resolve([]);
+      if (action === 'config.public') return Promise.resolve({});
+      if (action === 'deleg.list') return Promise.resolve([]);
+      return Promise.reject(new Error('ขณะนี้อยู่ในโหมดแสดงตัวอย่างหน้าจอ กรุณาเปิดผ่านแอป LINE เพื่อบันทึกข้อมูลจริง'));
     }
 
     function openTab(name) {
       document.querySelectorAll('#tabs .nav-link').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
       document.querySelectorAll('.pane').forEach(p => p.classList.toggle('on', p.id === 'pane-' + name));
-
       if (name === 'strength' && !$('stOut').dataset.loaded) loadStrength();
       if (name === 'wfh' && !$('wfhOut').dataset.loaded) { $('wfhDate').value = today(); loadWfh(); }
       if (name === 'duty' && !$('dutyOut').dataset.loaded) {
@@ -1221,7 +1628,9 @@
       if (name === 'holiday' && !$('holOut').dataset.loaded) {
         const curYear = new Date().getFullYear();
         let opt = '';
-        for (let y = curYear - 1; y <= curYear + 2; y++) opt += `<option value="${y}" ${y === curYear ? 'selected' : ''}>พ.ศ. ${y + 543}</option>`;
+        for (let y = curYear - 1; y <= curYear + 2; y++) {
+          opt += `<option value="${y}" ${y === curYear ? 'selected' : ''}>พ.ศ. ${y + 543}</option>`;
+        }
         $('holYear').innerHTML = opt;
         loadHoliday();
       }
@@ -1248,15 +1657,15 @@
           ABSENT: 'bg-danger-subtle text-danger-emphasis border-danger-subtle'
         };
         const card = (t, n, c, icon) => `
-          <div class="col-6 col-md-3">
+          <div class="col-6 col-lg-3">
             <div class="stat-card stat-${c}">
               <div class="d-flex align-items-start justify-content-between gap-2 mb-2">
                 <div class="small text-muted fw-medium">${t}</div>
                 <div class="stat-icon-box"><i class="bi bi-${icon}"></i></div>
               </div>
               <div class="d-flex align-items-baseline gap-2">
-                <div class="big-num text-${c}">${n}</div>
-                <div class="text-secondary" style="font-size: 0.82rem;">${w}</div>
+                <div class="big-num text-${c}">${esc(n)}</div>
+                <div class="text-secondary" style="font-size: 0.84rem;">${w}</div>
               </div>
             </div>
           </div>`;
@@ -1302,21 +1711,23 @@
                   <div class="fw-bold text-dark"><i class="bi bi-buildings me-2 text-primary"></i>สรุปแยกตามแผนก</div>
                   <span class="badge rounded-pill bg-light text-secondary border">${s.by_unit.length} แผนก</span>
                 </div>
-                <div class="table-responsive">
-                  <table class="table table-custom align-middle mb-0 small text-center">
-                    <thead><tr><th class="text-start ps-3">แผนก</th><th>ทั้งหมด</th><th>ณ ที่ตั้ง</th><th>นอกที่ตั้ง</th><th class="pe-3">ไม่อยู่</th></tr></thead>
-                    <tbody>
-                      ${s.by_unit.map(u => `
-                        <tr>
-                          <td class="text-start ps-3 fw-semibold text-dark">${esc(u.name)}</td>
-                          <td><span class="num-pill bg-secondary bg-opacity-10 text-secondary">${u.total}</span></td>
-                          <td><span class="num-pill bg-success bg-opacity-10 text-success">${u.ONSITE}</span></td>
-                          <td><span class="num-pill bg-primary bg-opacity-10 text-primary">${u.OUTSIDE}</span></td>
-                          <td class="pe-3"><span class="num-pill ${u.ABSENT > 0 ? 'bg-danger bg-opacity-10 text-danger' : 'text-muted'}">${u.ABSENT}</span></td>
-                        </tr>`).join('')}
-                    </tbody>
-                  </table>
-                </div>
+                ${s.by_unit.length ? `
+                  <div class="table-responsive">
+                    <table class="table table-custom unit-summary-table align-middle mb-0 small text-center">
+                      <thead><tr><th class="text-start ps-3">แผนก</th><th>ทั้งหมด</th><th>ณ ที่ตั้ง</th><th>นอกที่ตั้ง</th><th class="pe-3">ไม่อยู่</th></tr></thead>
+                      <tbody>
+                        ${s.by_unit.map(u => `
+                          <tr>
+                            <td class="text-start ps-3 fw-semibold text-dark">${esc(u.name)}</td>
+                            <td><span class="num-pill bg-secondary bg-opacity-10 text-secondary">${u.total}</span></td>
+                            <td><span class="num-pill bg-success bg-opacity-10 text-success">${u.ONSITE}</span></td>
+                            <td><span class="num-pill bg-primary bg-opacity-10 text-primary">${u.OUTSIDE}</span></td>
+                            <td class="pe-3"><span class="num-pill ${u.ABSENT > 0 ? 'bg-danger bg-opacity-10 text-danger' : 'text-muted'}">${u.ABSENT}</span></td>
+                          </tr>`).join('')}
+                      </tbody>
+                    </table>
+                  </div>`
+                : '<div class="empty-state py-5"><div class="small">ไม่มีข้อมูลสรุปรายแผนก</div></div>'}
               </div>
             </div>
           </div>`;
@@ -1333,9 +1744,9 @@
       const btn = $('wfhSave');
       if (!btn) return;
       if (WFH_CHANGES.size > 0) {
-        btn.innerHTML = `<i class="bi bi-save me-1"></i> บันทึกการเปลี่ยนแปลง <span class="badge rounded-pill bg-white text-success ms-1">${WFH_CHANGES.size}</span>`;
+        btn.innerHTML = `<i class="bi bi-save"></i> บันทึกการเปลี่ยนแปลง <span class="badge rounded-pill bg-white text-success ms-1">${WFH_CHANGES.size}</span>`;
       } else {
-        btn.innerHTML = '<i class="bi bi-save me-1"></i> บันทึกการเปลี่ยนแปลง';
+        btn.innerHTML = '<i class="bi bi-save"></i> บันทึกการเปลี่ยนแปลง';
       }
     }
 
@@ -1347,7 +1758,9 @@
       try {
         WFH_DATA = await api('wfh.week', { start: $('wfhDate').value });
         renderWfhTable();
-      } catch (e) { out.innerHTML = `<div class="alert alert-danger border-0 shadow-sm rounded-4">${esc(e.message)}</div>`; }
+      } catch (e) {
+        out.innerHTML = `<div class="alert alert-danger border-0 shadow-sm rounded-4">${esc(e.message)}</div>`;
+      }
     }
 
     function renderWfhTable() {
@@ -1355,6 +1768,7 @@
       out.dataset.loaded = '1';
       const d = WFH_DATA;
       updateWfhSaveButtonState();
+
       let html = '';
       if (d.warnings && d.warnings.length) {
         html += `<div class="alert alert-warning border-0 shadow-sm rounded-4 small mb-3">
@@ -1362,6 +1776,7 @@
           <ul class="mb-0 ps-3">${d.warnings.map(w => `<li>${esc(w)}</li>`).join('')}</ul>
         </div>`;
       }
+
       html += `
         <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2 px-1 small text-muted">
           <div class="d-flex flex-wrap align-items-center gap-3">
@@ -1369,17 +1784,27 @@
             <span class="d-inline-flex align-items-center gap-1"><span class="badge bg-secondary bg-opacity-25 text-secondary"><i class="bi bi-dash"></i></span> ปฏิบัติงาน ณ ที่ตั้ง</span>
             <span class="d-inline-flex align-items-center gap-1"><span class="badge bg-danger bg-opacity-10 text-danger">สถานะพิเศษ</span> มีรายการลา/ราชการ</span>
           </div>
-          <span class="d-md-none text-secondary" style="font-size: 0.78rem;"><i class="bi bi-arrows-expand-vertical me-1"></i>เลื่อนตารางซ้าย-ขวาได้</span>
+          <span class="d-md-none text-secondary" style="font-size: 0.78rem;"><i class="bi bi-arrows-move me-1"></i>เลื่อนตารางซ้าย-ขวาได้</span>
         </div>`;
 
-      html += `<div class="surface-card mb-4"><div class="table-responsive">
+      if (!d.rows.length) {
+        html += `<div class="surface-card empty-state mb-4">
+          <div class="empty-state-icon"><i class="bi bi-table"></i></div>
+          <div class="fw-semibold text-dark mb-1">ไม่มีข้อมูลตาราง WFH</div>
+          <div class="small">เลือกวันจันทร์ของสัปดาห์ที่ต้องการตรวจสอบแล้วกด "โหลดตาราง"</div>
+        </div>`;
+        out.innerHTML = html;
+        return;
+      }
+
+      html += `<div class="surface-card mb-4"><div class="wfh-scroll-wrap">
         <table class="table wfh-table mb-0"><thead><tr>
         <th class="name-col ps-3">กำลังพล / แผนก</th>
-        ${d.days.map(day => `<th><div class="fw-bold text-dark">${esc(day.label)}</div><span class="text-muted fw-normal" style="font-size:0.74rem;">${day.holiday ? '<span class="text-danger fw-medium">หยุด: '+esc(day.holiday)+'</span>' : (day.workday ? 'วันทำงาน' : 'วันหยุด')}</span></th>`).join('')}
+        ${d.days.map(day => `<th><div class="fw-bold text-dark">${esc(day.label)}</div><span class="text-muted fw-normal" style="font-size:0.74rem;">${day.holiday ? '<span class="text-danger fw-medium">หยุด: ' + esc(day.holiday) + '</span>' : (day.workday ? 'วันทำงาน' : 'วันหยุด')}</span></th>`).join('')}
         </tr></thead><tbody>`;
 
       d.rows.forEach(p => {
-        html += `<tr><td class="name-col ps-3"><div class="fw-bold text-dark">${esc(p.name)}</div><div class="text-muted" style="font-size:0.76rem;">${esc(p.unit)} ${p.group ? '• กลุ่ม '+esc(p.group) : ''}</div></td>`;
+        html += `<tr><td class="name-col ps-3"><div class="fw-bold text-dark">${esc(p.name)}</div><div class="text-muted" style="font-size:0.76rem;">${esc(p.unit)} ${p.group ? '• กลุ่ม ' + esc(p.group) : ''}</div></td>`;
         p.cells.forEach((c, idx) => {
           const day = d.days[idx];
           const key = p.pid + '|' + day.date;
@@ -1390,20 +1815,20 @@
           } else if (!day.workday) {
             html += `<td><span class="text-muted" style="font-size:0.75rem;">-</span></td>`;
           } else {
-            html += `<td><button type="button" class="btn btn-sm cell-btn ${isWfhNow ? 'is-wfh' : 'is-off'} ${isChanged ? 'is-changed' : ''}" data-act="wfh-toggle" data-id="${esc(p.pid)}" data-date="${esc(day.date)}" title="คลิกเพื่อสลับ WFH"><i class="bi ${isWfhNow ? 'bi-house-fill' : 'bi-dash'}"></i></button></td>`;
+            html += `<td><button type="button" class="btn btn-sm cell-btn ${isWfhNow ? 'is-wfh' : 'is-off'} ${isChanged ? 'is-changed' : ''}" data-act="wfh-toggle" data-id="${esc(p.pid)}" data-date="${esc(day.date)}" title="คลิกเพื่อสลับ WFH" aria-label="สลับ WFH ${esc(p.name)} ${esc(day.label)}"><i class="bi ${isWfhNow ? 'bi-house-fill' : 'bi-dash'}"></i></button></td>`;
           }
         });
         html += `</tr>`;
       });
 
-      html += `</tbody><tfoot class="table-light text-center fw-bold"><tr>
+      html += `</tbody><tfoot class="text-center fw-bold"><tr>
         <td class="name-col ps-3 text-start">ยอด WFH / ณ ที่ตั้ง</td>
         ${d.summary.map(s => `<td><span class="text-info">${s.wfh}</span> / <span class="text-success">${s.onsite}</span></td>`).join('')}
       </tr></tfoot></table></div></div>`;
       out.innerHTML = html;
     }
 
-    window.toggleWfh = function(pid, date) {
+    window.toggleWfh = function (pid, date) {
       const key = pid + '|' + date;
       const row = WFH_DATA.rows.find(r => r.pid === pid);
       const dayIdx = WFH_DATA.days.findIndex(d => d.date === date);
@@ -1411,7 +1836,8 @@
       const originalState = row.cells[dayIdx].wfh;
       const currentState = WFH_CHANGES.has(key) ? WFH_CHANGES.get(key) : originalState;
       const newState = !currentState;
-      if (newState === originalState) WFH_CHANGES.delete(key); else WFH_CHANGES.set(key, newState);
+      if (newState === originalState) WFH_CHANGES.delete(key);
+      else WFH_CHANGES.set(key, newState);
       renderWfhTable();
     };
 
@@ -1431,7 +1857,12 @@
         const res = await api('wfh.set', { changes });
         await showAlert(`บันทึกสำเร็จ: เพิ่ม WFH ${res.added} วัน, ยกเลิก WFH ${res.removed} วัน`);
         loadWfh();
-      } catch (e) { await showAlert('บันทึกไม่สำเร็จ: ' + e.message, true); } finally { btn.disabled = false; updateWfhSaveButtonState(); }
+      } catch (e) {
+        await showAlert('บันทึกไม่สำเร็จ: ' + e.message, true);
+      } finally {
+        btn.disabled = false;
+        updateWfhSaveButtonState();
+      }
     }
 
     const TH_MONTHS = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
@@ -1459,28 +1890,37 @@
           return;
         }
         out.innerHTML = `<div class="surface-card mb-4"><div class="table-responsive">
-          <table class="table table-custom align-middle mb-0 small">
+          <table class="table table-custom table-mobile-cards align-middle mb-0 small">
             <thead><tr><th class="ps-3">วันที่</th><th>กำลังพล</th><th>ราชการนอกที่ตั้ง</th><th>คำสั่ง / หมายเหตุ</th><th class="text-end pe-3">จัดการ</th></tr></thead>
             <tbody>
               ${list.map(d => `
                 <tr>
-                  <td class="ps-3 fw-medium text-nowrap"><i class="bi bi-calendar-range text-primary me-1"></i>${esc(d.range)}</td>
-                  <td class="fw-semibold text-dark">${esc(d.name)}</td>
-                  <td><span class="badge rounded-pill bg-primary bg-opacity-10 text-primary px-2 py-1">${esc(d.type)}</span></td>
-                  <td><div>${d.order_no ? '<span class="text-dark fw-bold">คำสั่ง: ' + esc(d.order_no) + '</span>' : ''}</div><div class="text-muted" style="font-size:0.8rem;">${esc(d.note)}</div></td>
-                  <td class="text-end pe-3 text-nowrap">
-                    <button type="button" class="btn btn-outline-primary btn-sm me-1" data-act="duty-edit" data-id="${esc(d.duty_id)}" title="แก้ไขรายการ"><i class="bi bi-pencil"></i></button>
-                    <button type="button" class="btn btn-outline-danger btn-sm" data-act="duty-del" data-id="${esc(d.duty_id)}" title="ลบรายการ"><i class="bi bi-trash"></i></button>
+                  <td class="ps-3 fw-semibold text-dark td-primary-row">
+                    <div class="d-flex flex-wrap align-items-center justify-content-between gap-1">
+                      <span><i class="bi bi-calendar-range text-primary me-1"></i>${esc(d.range)}</span>
+                      <span class="badge rounded-pill bg-primary bg-opacity-10 text-primary px-2 py-1 d-md-none">${esc(d.type)}</span>
+                    </div>
+                  </td>
+                  <td data-label="กำลังพล" class="fw-semibold text-dark">${esc(d.name)}</td>
+                  <td data-label="ประเภท" class="d-none d-md-table-cell"><span class="badge rounded-pill bg-primary bg-opacity-10 text-primary px-2 py-1">${esc(d.type)}</span></td>
+                  <td data-label="คำสั่ง / หมายเหตุ">
+                    <div>${d.order_no ? '<span class="text-dark fw-bold">คำสั่ง: ' + esc(d.order_no) + '</span>' : (d.note ? '' : '-')}</div>
+                    ${d.note ? `<div class="text-muted" style="font-size:0.82rem;">${esc(d.note)}</div>` : ''}
+                  </td>
+                  <td class="text-end pe-3 text-nowrap td-actions-row">
+                    <button type="button" class="btn btn-outline-primary btn-sm me-1" data-act="duty-edit" data-id="${esc(d.duty_id)}" title="แก้ไขรายการ"><i class="bi bi-pencil"></i> <span class="d-md-none">แก้ไข</span></button>
+                    <button type="button" class="btn btn-outline-danger btn-sm" data-act="duty-del" data-id="${esc(d.duty_id)}" title="ลบรายการ"><i class="bi bi-trash"></i> <span class="d-md-none">ลบ</span></button>
                   </td>
                 </tr>`).join('')}
             </tbody>
           </table>
         </div></div>`;
-      } catch (e) { out.innerHTML = `<div class="alert alert-danger border-0 shadow-sm rounded-4">${esc(e.message)}</div>`; }
+      } catch (e) {
+        out.innerHTML = `<div class="alert alert-danger border-0 shadow-sm rounded-4">${esc(e.message)}</div>`;
+      }
     }
 
     let META_LOADED = false;
-    // กรองเฉพาะสถานะที่ธุรการเป็นคนบันทึก (ตัดการลา LEAVE และตัด WFH ออก)
     const ALLOWED_DUTY_IDS = ['TRAVEL', 'STUDY', 'ATTACH', 'OTHER'];
     const FALLBACK_DUTY_TYPES = [
       { type_id: 'TRAVEL', name: 'ปฏิบัติงานนอกที่ตั้ง' },
@@ -1493,24 +1933,21 @@
       if (META_LOADED) return;
       try {
         const [types, people] = await Promise.all([api('duty.types'), api('people.list')]);
-        // กรองเอาเฉพาะ 4 ประเภทสถานะของธุรการ (หรือหมวด DUTY ที่ไม่ใช่ WFH)
         let dutyOnly = (types || []).filter(t =>
           ALLOWED_DUTY_IDS.includes(t.type_id) ||
           (t.category === 'DUTY' && t.type_id !== 'WFH')
         );
-        if (!dutyOnly.length) {
-          dutyOnly = FALLBACK_DUTY_TYPES;
-        }
-        $('dType').innerHTML = dutyOnly.map(t => `<option value="${t.type_id}">${esc(t.name)}</option>`).join('');
-        $('dPid').innerHTML = (people || []).filter(p => p.active !== false).map(p => `<option value="${p.pid}">${esc(p.name)} (${esc(p.unit || '')})</option>`).join('');
+        if (!dutyOnly.length) dutyOnly = FALLBACK_DUTY_TYPES;
+        $('dType').innerHTML = dutyOnly.map(t => `<option value="${esc(t.type_id)}">${esc(t.name)}</option>`).join('');
+        $('dPid').innerHTML = (people || []).filter(p => p.active !== false).map(p => `<option value="${esc(p.pid)}">${esc(p.name)} (${esc(p.unit || '')})</option>`).join('');
         META_LOADED = true;
       } catch (e) {
         console.error('Failed to load form meta', e);
-        $('dType').innerHTML = FALLBACK_DUTY_TYPES.map(t => `<option value="${t.type_id}">${esc(t.name)}</option>`).join('');
+        $('dType').innerHTML = FALLBACK_DUTY_TYPES.map(t => `<option value="${esc(t.type_id)}">${esc(t.name)}</option>`).join('');
       }
     }
 
-    window.editDuty = async function(dutyId) {
+    window.editDuty = async function (dutyId) {
       await initDutyFormMeta();
       const d = (window.DUTY_LIST || []).find(x => x.duty_id === dutyId);
       if (!d) return;
@@ -1525,10 +1962,15 @@
       bootstrap.Modal.getOrCreateInstance($('dutyModal')).show();
     };
 
-    window.deleteDuty = async function(dutyId) {
+    window.deleteDuty = async function (dutyId) {
       const ok = await showConfirm('ยืนยันลบรายการนี้ใช่หรือไม่?');
       if (!ok) return;
-      try { await api('duty.delete', { duty_id: dutyId }); loadDuty(); } catch (e) { await showAlert('ลบไม่สำเร็จ: ' + e.message, true); }
+      try {
+        await api('duty.delete', { duty_id: dutyId });
+        loadDuty();
+      } catch (e) {
+        await showAlert('ลบไม่สำเร็จ: ' + e.message, true);
+      }
     };
 
     // ===== แท็บที่ 4: วันหยุด =====
@@ -1550,36 +1992,51 @@
           return;
         }
         out.innerHTML = `<div class="surface-card mb-4"><div class="table-responsive">
-          <table class="table table-custom align-middle mb-0 small">
+          <table class="table table-custom table-mobile-cards align-middle mb-0 small">
             <thead><tr><th class="ps-3">วันที่</th><th>วัน</th><th>ชื่อวันหยุด</th><th>หมายเหตุ</th><th class="text-end pe-3">จัดการ</th></tr></thead>
             <tbody>
               ${list.map(h => `
                 <tr>
-                  <td class="ps-3 fw-medium text-nowrap"><i class="bi bi-calendar-event text-primary me-1"></i>${esc(thDateBe(h.date))}</td>
-                  <td class="text-nowrap"><span class="badge rounded-pill bg-light text-secondary border">วัน${DOW[h.dow] || ''}</span></td>
-                  <td class="fw-bold text-dark" style="min-width: 120px;">${esc(h.name)}</td>
-                  <td class="text-muted" style="min-width: 130px;">${esc(h.note)}</td>
-                  <td class="text-end pe-3 text-nowrap">
-                    <button type="button" class="btn btn-outline-primary btn-sm me-1" data-act="hol-edit" data-date="${esc(h.date)}" data-name="${esc(h.name)}" data-note="${esc(h.note)}" title="แก้ไข"><i class="bi bi-pencil"></i></button>
-                    <button type="button" class="btn btn-outline-danger btn-sm" data-act="hol-del" data-date="${esc(h.date)}" title="ลบ"><i class="bi bi-trash"></i></button>
+                  <td class="ps-3 fw-medium text-nowrap td-primary-row">
+                    <div class="d-flex align-items-center justify-content-between gap-2">
+                      <span class="fw-bold text-dark"><i class="bi bi-calendar-event text-primary me-1"></i>${esc(thDateBe(h.date))}</span>
+                      <span class="badge rounded-pill bg-light text-secondary border d-md-none">วัน${DOW[h.dow] || ''}</span>
+                    </div>
+                  </td>
+                  <td class="text-nowrap d-none d-md-table-cell"><span class="badge rounded-pill bg-light text-secondary border">วัน${DOW[h.dow] || ''}</span></td>
+                  <td data-label="ชื่อวันหยุด" class="fw-bold text-dark">${esc(h.name)}</td>
+                  <td data-label="หมายเหตุ" class="text-muted">${esc(h.note || '-')}</td>
+                  <td class="text-end pe-3 text-nowrap td-actions-row">
+                    <button type="button" class="btn btn-outline-primary btn-sm me-1" data-act="hol-edit" data-date="${esc(h.date)}" data-name="${esc(h.name)}" data-note="${esc(h.note)}" title="แก้ไข"><i class="bi bi-pencil"></i> <span class="d-md-none">แก้ไข</span></button>
+                    <button type="button" class="btn btn-outline-danger btn-sm" data-act="hol-del" data-date="${esc(h.date)}" title="ลบ"><i class="bi bi-trash"></i> <span class="d-md-none">ลบ</span></button>
                   </td>
                 </tr>`).join('')}
             </tbody>
           </table>
         </div></div>`;
-      } catch (e) { out.innerHTML = `<div class="alert alert-danger border-0 shadow-sm rounded-4">${esc(e.message)}</div>`; }
+      } catch (e) {
+        out.innerHTML = `<div class="alert alert-danger border-0 shadow-sm rounded-4">${esc(e.message)}</div>`;
+      }
     }
 
-    window.editHoliday = function(date, name, note) {
+    window.editHoliday = function (date, name, note) {
       $('holModalTitle').textContent = 'แก้ไขวันหยุด';
-      $('holOrigDate').value = date; $('holDate').value = date; $('holName').value = name; $('holNote').value = note;
+      $('holOrigDate').value = date;
+      $('holDate').value = date;
+      $('holName').value = name;
+      $('holNote').value = note;
       bootstrap.Modal.getOrCreateInstance($('holModal')).show();
     };
 
-    window.deleteHoliday = async function(date) {
+    window.deleteHoliday = async function (date) {
       const ok = await showConfirm(`ยืนยันลบวันหยุดวันที่ ${thDateBe(date)} ใช่หรือไม่?`);
       if (!ok) return;
-      try { await api('holiday.delete', { date }); loadHoliday(); } catch (e) { await showAlert('ลบไม่สำเร็จ: ' + e.message, true); }
+      try {
+        await api('holiday.delete', { date });
+        loadHoliday();
+      } catch (e) {
+        await showAlert('ลบไม่สำเร็จ: ' + e.message, true);
+      }
     };
 
     // ===== แท็บที่ 5: ตั้งค่าแผนก =====
@@ -1589,26 +2046,40 @@
       out.innerHTML = '<div class="surface-card text-center py-5"><div class="spinner-border text-primary" role="status"></div><div class="small text-muted mt-2">กำลังโหลดตั้งค่าแผนก...</div></div>';
       try {
         const units = await api('unit.list');
+        if (!units.length) {
+          out.innerHTML = `
+            <div class="surface-card empty-state">
+              <div class="empty-state-icon"><i class="bi bi-building"></i></div>
+              <div class="fw-semibold text-dark mb-1">ไม่พบข้อมูลแผนก</div>
+              <div class="small">เมื่อเชื่อมต่อฐานข้อมูล ระบบจะแสดงรายชื่อแผนกเพื่อกำหนดเกณฑ์ขั้นต่ำ ณ ที่ตั้ง</div>
+            </div>`;
+          return;
+        }
         out.innerHTML = `<div class="surface-card mb-4"><div class="table-responsive">
-          <table class="table table-custom align-middle mb-0 small">
-            <thead><tr><th class="ps-3" style="min-width: 170px;">แผนก</th><th class="text-center" style="min-width: 105px;">กำลังพลทั้งหมด</th><th class="text-center" style="min-width: 165px;">รูปแบบเกณฑ์</th><th class="pe-3" style="min-width: 200px;">ค่าขั้นต่ำ (คน หรือ %)</th></tr></thead>
+          <table class="table table-custom table-mobile-cards align-middle mb-0 small">
+            <thead><tr><th class="ps-3" style="min-width: 170px;">แผนก</th><th class="text-center" style="min-width: 115px;">กำลังพลทั้งหมด</th><th class="text-center" style="min-width: 175px;">รูปแบบเกณฑ์</th><th class="pe-3" style="min-width: 220px;">ค่าขั้นต่ำ (คน หรือ %)</th></tr></thead>
             <tbody>
               ${units.map(u => `
-                <tr data-unit="${u.unit_id}">
-                  <td class="ps-3 fw-bold text-dark">${esc(u.name)}</td>
-                  <td class="text-center"><span class="badge rounded-pill bg-secondary bg-opacity-10 text-secondary px-3 py-1">${u.members} คน</span></td>
-                  <td class="text-center">
+                <tr data-unit="${esc(u.unit_id)}">
+                  <td class="ps-3 fw-bold text-dark td-primary-row">
+                    <div class="d-flex align-items-center justify-content-between gap-2">
+                      <span>${esc(u.name)}</span>
+                      <span class="badge rounded-pill bg-secondary bg-opacity-10 text-secondary px-3 py-1 d-md-none">${u.members} คน</span>
+                    </div>
+                  </td>
+                  <td class="text-center d-none d-md-table-cell"><span class="badge rounded-pill bg-secondary bg-opacity-10 text-secondary px-3 py-1">${u.members} คน</span></td>
+                  <td data-label="รูปแบบเกณฑ์" class="td-full-block">
                     <select class="form-select form-select-sm unit-mode" onchange="toggleUnitMode(this)">
                       <option value="COUNT" ${u.mode === 'COUNT' ? 'selected' : ''}>ระบุจำนวนคน</option>
                       <option value="PCT" ${u.mode === 'PCT' ? 'selected' : ''}>ระบุเป็นเปอร์เซ็นต์</option>
                     </select>
                   </td>
-                  <td class="pe-3">
+                  <td data-label="ค่าขั้นต่ำ" class="pe-3 td-full-block">
                     <div class="input-group input-group-sm">
                       <input type="number" min="0" class="form-control unit-val" value="${u.mode === 'PCT' ? u.min_pct : u.min_onsite}">
                       <span class="input-group-text unit-unit-lbl">${u.mode === 'PCT' ? '%' : 'คน'}</span>
                     </div>
-                    <div class="text-muted mt-1" style="font-size:0.76rem;">เทียบเท่า ณ ที่ตั้งอย่างน้อย <span class="fw-bold text-success calc-onsite">${u.min_onsite}</span> คน</div>
+                    <div class="text-muted mt-1" style="font-size:0.78rem;">เทียบเท่า ณ ที่ตั้งอย่างน้อย <span class="fw-bold text-success calc-onsite">${u.min_onsite}</span> คน</div>
                   </td>
                 </tr>`).join('')}
             </tbody>
@@ -1629,10 +2100,12 @@
             }
           };
         });
-      } catch (e) { out.innerHTML = `<div class="alert alert-danger border-0 shadow-sm rounded-4">${esc(e.message)}</div>`; }
+      } catch (e) {
+        out.innerHTML = `<div class="alert alert-danger border-0 shadow-sm rounded-4">${esc(e.message)}</div>`;
+      }
     }
 
-    window.toggleUnitMode = function(sel) {
+    window.toggleUnitMode = function (sel) {
       const tr = sel.closest('tr');
       const valInp = tr.querySelector('.unit-val');
       const lbl = tr.querySelector('.unit-unit-lbl');
@@ -1665,24 +2138,33 @@
         await api('unit.save', { units });
         await showAlert('บันทึกเกณฑ์ขั้นต่ำของแผนกเรียบร้อยแล้ว');
         loadUnitSettings();
-      } catch (e) { await showAlert('บันทึกไม่สำเร็จ: ' + e.message, true); } finally { btn.disabled = false; btn.innerHTML = '<i class="bi bi-save me-1"></i> บันทึกเกณฑ์'; }
+      } catch (e) {
+        await showAlert('บันทึกไม่สำเร็จ: ' + e.message, true);
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="bi bi-save"></i> บันทึกเกณฑ์';
+      }
     }
 
-    // ===== แท็บที่ 6: จัดการบุคลากร (เฉพาะ ADMIN) =====
+    // ===== แท็บที่ 6: จัดการบุคลากร =====
     let ALL_PEOPLE = [];
-    let PERSON_ROLES = [];   // บทบาทของบุคคลที่เปิดแก้ไขอยู่ (จาก person.detail)
+    let PERSON_ROLES = [];
 
-    // H1 + แบบ ข: ADMIN แก้ได้ทุกบทบาท ธุรการที่มีสิทธิ์ roles.manage แก้ได้เฉพาะ รอง ผอ. และธุรการ ผู้อื่นเห็นแต่แก้ไม่ได้
     const canRoles = () => isAdminUser() || !!(ME && ME.can_roles);
     const LIMITED_ROLES = ['DEPUTY', 'HR'];
+
     function lockRoleInputs() {
       const admin = isAdminUser(), lim = !admin && canRoles();
-      document.querySelectorAll('.role-check').forEach(cb => { cb.disabled = !(admin || (lim && LIMITED_ROLES.includes(cb.value))); });
-      $('pFormRoleLocked').textContent = lim ? 'ธุรการตั้งได้เฉพาะ รอง ผอ. และธุรการ (ADMIN และ ผอ.กอง ให้ผู้ดูแลระบบตั้ง) ระบบจะแจ้ง ผอ.กอง ทุกครั้ง' : 'บทบาทกำหนดได้เฉพาะผู้ดูแลระบบ (ADMIN)';
+      document.querySelectorAll('.role-check').forEach(cb => {
+        cb.disabled = !(admin || (lim && LIMITED_ROLES.includes(cb.value)));
+      });
+      $('pFormRoleLocked').textContent = lim
+        ? 'ธุรการตั้งได้เฉพาะ รอง ผอ. และธุรการ (ADMIN และ ผอ.กอง ให้ผู้ดูแลระบบตั้ง) ระบบจะแจ้ง ผอ.กอง ทุกครั้ง'
+        : 'บทบาทกำหนดได้เฉพาะผู้ดูแลระบบ (ADMIN)';
       $('pFormRoleLocked').classList.toggle('d-none', admin);
     }
 
-    // L14: จับปุ่มในตารางที่จุดเดียวด้วย data-* แทนการต่อข้อความลงใน onclick (ชื่อที่มี ' ทำให้ปุ่มเสียและเป็นช่องแทรกโค้ด)
+    // L14: จับปุ่มในตารางที่จุดเดียวด้วย data-act
     document.addEventListener('click', ev => {
       const b = ev.target.closest('[data-act]');
       if (!b) return;
@@ -1705,7 +2187,6 @@
       out.dataset.loaded = '1';
       out.innerHTML = '<div class="surface-card text-center py-5"><div class="spinner-border text-primary" role="status"></div><div class="small text-muted mt-2">กำลังโหลดรายชื่อ...</div></div>';
       try {
-        // M19: ขอรวมคนที่ปิดใช้งาน เพื่อเปิดใช้งานกลับผ่านเว็บได้ (หลังบ้านตอบเฉพาะผู้มีสิทธิ์ people.manage)
         ALL_PEOPLE = await api('people.list', { include_inactive: $('personShowInactive').checked });
         renderPeopleTable();
       } catch (e) {
@@ -1722,7 +2203,6 @@
         const matchU = !uFilter || p.unit_id === uFilter;
         return matchQ && matchU;
       });
-
       if (!filtered.length) {
         out.innerHTML = `
           <div class="surface-card empty-state">
@@ -1732,9 +2212,8 @@
           </div>`;
         return;
       }
-
       out.innerHTML = `<div class="surface-card mb-4"><div class="table-responsive">
-        <table class="table table-custom align-middle mb-0 small">
+        <table class="table table-custom table-mobile-cards align-middle mb-0 small">
           <thead>
             <tr>
               <th class="ps-3">ชื่อ-นามสกุล</th>
@@ -1747,26 +2226,28 @@
           <tbody>
             ${filtered.map(p => `
               <tr>
-                <td class="ps-3">
+                <td class="ps-3 td-primary-row">
                   <div class="fw-bold ${p.active === false ? 'text-muted text-decoration-line-through' : 'text-dark'}">${esc(p.name)}</div>
-                  <div class="text-muted" style="font-size:0.75rem;">PID: ${esc(p.pid)}${p.active === false ? ' · <span class="badge bg-secondary">ปิดใช้งาน</span> กดแก้ไขเพื่อเปิดใช้งานกลับ' : ''}</div>
+                  <div class="text-muted" style="font-size:0.76rem;">PID: ${esc(p.pid)}${p.active === false ? ' · <span class="badge bg-secondary">ปิดใช้งาน</span> กดแก้ไขเพื่อเปิดใช้งานกลับ' : ''}</div>
                 </td>
-                <td>
-                  <div class="fw-medium text-dark">${esc(p.unit || '-')}</div>
-                  <div class="text-muted" style="font-size:0.75rem;">${esc(p.position || '-')}</div>
+                <td data-label="แผนก/ตำแหน่ง">
+                  <div>
+                    <div class="fw-medium text-dark">${esc(p.unit || '-')}</div>
+                    <div class="text-muted" style="font-size:0.76rem;">${esc(p.position || '-')}</div>
+                  </div>
                 </td>
-                <td class="text-center">
+                <td data-label="กลุ่ม WFH" class="text-md-center">
                   ${p.wfh_group ? `<span class="badge bg-info text-dark">กลุ่ม ${esc(p.wfh_group)}</span>` : '<span class="text-muted">-</span>'}
                 </td>
-                <td class="text-center">
-                  ${p.linked 
+                <td data-label="สถานะ LINE" class="text-md-center">
+                  ${p.linked
                     ? `<span class="badge bg-success-subtle text-success border border-success-subtle px-2 py-1"><i class="bi bi-check-circle-fill me-1"></i>ผูกแล้ว</span>`
                     : `<span class="badge bg-secondary bg-opacity-10 text-secondary px-2 py-1">ยังไม่ผูก</span>`}
                 </td>
-                <td class="text-end pe-3 text-nowrap">
-                  <button type="button" class="btn btn-outline-primary btn-sm me-1" data-act="person-edit" data-id="${esc(p.pid)}" title="แก้ไขข้อมูล/สิทธิ์"><i class="bi bi-pencil-square"></i></button>
-                  ${p.linked ? `<button type="button" class="btn btn-outline-warning btn-sm me-1" data-act="person-unlink" data-id="${esc(p.pid)}" title="ยกเลิกผูก LINE"><i class="bi bi-link-45deg"></i></button>` : ''}
-                  ${p.active === false ? '' : `<button type="button" class="btn btn-outline-danger btn-sm" data-act="person-off" data-id="${esc(p.pid)}" data-name="${esc(p.name)}" title="ปิดใช้งาน"><i class="bi bi-person-x"></i></button>`}
+                <td class="text-end pe-3 text-nowrap td-actions-row">
+                  <button type="button" class="btn btn-outline-primary btn-sm me-1" data-act="person-edit" data-id="${esc(p.pid)}" title="แก้ไขข้อมูล/สิทธิ์"><i class="bi bi-pencil-square"></i> <span class="d-md-none">แก้ไข</span></button>
+                  ${p.linked ? `<button type="button" class="btn btn-outline-warning btn-sm me-1" data-act="person-unlink" data-id="${esc(p.pid)}" title="ยกเลิกผูก LINE"><i class="bi bi-link-45deg"></i> <span class="d-md-none">ยกเลิก LINE</span></button>` : ''}
+                  ${p.active === false ? '' : `<button type="button" class="btn btn-outline-danger btn-sm" data-act="person-off" data-id="${esc(p.pid)}" data-name="${esc(p.name)}" title="ปิดใช้งาน"><i class="bi bi-person-x"></i> <span class="d-md-none">ปิดใช้งาน</span></button>`}
                 </td>
               </tr>`).join('')}
           </tbody>
@@ -1776,12 +2257,11 @@
 
     async function initPersonFormMeta() {
       try {
-        const [units, ptypes] = await Promise.all([api('unit.list'), api('config.public')]);
+        const [units] = await Promise.all([api('unit.list'), api('config.public')]);
         const uSelect = $('pFormUnit');
         const uFilter = $('personUnitFilter');
-        if (uSelect) uSelect.innerHTML = units.map(u => `<option value="${u.unit_id}">${esc(u.name)}</option>`).join('');
-        if (uFilter) uFilter.innerHTML = '<option value="">ทุกแผนก</option>' + units.map(u => `<option value="${u.unit_id}">${esc(u.name)}</option>`).join('');
-
+        if (uSelect) uSelect.innerHTML = units.map(u => `<option value="${esc(u.unit_id)}">${esc(u.name)}</option>`).join('');
+        if (uFilter) uFilter.innerHTML = '<option value="">ทุกแผนก</option>' + units.map(u => `<option value="${esc(u.unit_id)}">${esc(u.name)}</option>`).join('');
         const ptSelect = $('pFormPt');
         if (ptSelect) {
           ptSelect.innerHTML = `
@@ -1790,10 +2270,12 @@
             <option value="GOV">พนักงานราชการ (GOV)</option>
             <option value="EMP">ลูกจ้าง (EMP)</option>`;
         }
-      } catch (e) { console.error('Meta load failed', e); }
+      } catch (e) {
+        console.error('Meta load failed', e);
+      }
     }
 
-    window.editPerson = async function(pid) {
+    window.editPerson = async function (pid) {
       await initPersonFormMeta();
       try {
         const d = await api('person.detail', { pid });
@@ -1812,42 +2294,46 @@
         $('pFormPhone').value = p.phone;
         $('pFormWfhGroup').value = p.wfh_group;
         $('pFormActive').checked = p.active;
-
         PERSON_ROLES = d.roles || [];
         document.querySelectorAll('.role-check').forEach(cb => {
           cb.checked = PERSON_ROLES.includes(cb.value);
         });
         lockRoleInputs();
-
         $('pFormCarried').value = d.balance ? d.balance.carried : 0;
         $('pFormAdjust').value = d.balance ? d.balance.adjust : 0;
-
         bootstrap.Modal.getOrCreateInstance($('personModal')).show();
-      } catch (e) { await showAlert('ดึงข้อมูลไม่สำเร็จ: ' + e.message, true); }
+      } catch (e) {
+        await showAlert('ดึงข้อมูลไม่สำเร็จ: ' + e.message, true);
+      }
     };
 
-    window.unlinkPersonLine = async function(pid) {
+    window.unlinkPersonLine = async function (pid) {
       const ok = await showConfirm('ยืนยันยกเลิกการผูกบัญชี LINE ของบุคลากรนี้ใช่หรือไม่?');
       if (!ok) return;
       try {
         await api('reg.unlink', { pid });
         await showAlert('ยกเลิกการผูก LINE สำเร็จ');
         loadPeople();
-      } catch (e) { await showAlert('ทำรายการไม่สำเร็จ: ' + e.message, true); }
+      } catch (e) {
+        await showAlert('ทำรายการไม่สำเร็จ: ' + e.message, true);
+      }
     };
 
-    window.deactivatePerson = async function(pid, name) {
+    window.deactivatePerson = async function (pid, name) {
       const ok = await showConfirm(`ยืนยันปิดการใช้งาน ${name} ในระบบใช่หรือไม่?`);
       if (!ok) return;
       try {
         await api('person.delete', { pid });
         await showAlert('ปิดการใช้งานเรียบร้อยแล้ว');
         loadPeople();
-      } catch (e) { await showAlert('ปิดการใช้งานไม่สำเร็จ: ' + e.message, true); }
+      } catch (e) {
+        await showAlert('ปิดการใช้งานไม่สำเร็จ: ' + e.message, true);
+      }
     };
 
-    // ===== การตั้งค่าแอปพลิเคชันและการแสดงแท็บ =====
     // ===== แท็บที่ 7: รักษาราชการแทน (C2) =====
+    const thd = s => s ? `${s.slice(8, 10)}/${s.slice(5, 7)}/${s.slice(0, 4)}` : '';
+
     async function loadDeleg() {
       const out = $('delegOut');
       out.dataset.loaded = '1';
@@ -1856,46 +2342,118 @@
         if (!$('dgFrom').options.length) {
           const people = await api('people.list');
           const opts = '<option value="">- เลือก -</option>' + people.map(p => `<option value="${esc(p.pid)}">${esc(p.name)} (${esc(p.unit || '-')})</option>`).join('');
-          $('dgFrom').innerHTML = opts; $('dgTo').innerHTML = opts;
-          $('dgStart').value = today(); $('dgEnd').value = today();
+          $('dgFrom').innerHTML = opts;
+          $('dgTo').innerHTML = opts;
+          $('dgStart').value = today();
+          $('dgEnd').value = today();
         }
         const list = await api('deleg.list');
-        if (!list.length) { out.innerHTML = '<div class="surface-card text-center text-muted py-4">ยังไม่มีการรักษาราชการแทนที่มีผลอยู่</div>'; return; }
-        out.innerHTML = '<div class="surface-card p-0"><div class="table-responsive"><table class="table table-sm align-middle mb-0"><thead><tr><th>ผู้ถูกแทน</th><th>ผู้รักษาการ</th><th>ช่วงวันที่</th><th>หมายเหตุ</th><th></th></tr></thead><tbody>' +
-          list.map(d => `<tr><td>${esc(d.from)}</td><td>${esc(d.to)}</td><td class="text-nowrap">${esc(thd(d.start))} – ${esc(thd(d.end))} ${d.now ? '<span class="badge bg-success-subtle text-success-emphasis">มีผลอยู่</span>' : '<span class="badge bg-secondary-subtle text-secondary-emphasis">รอเริ่ม</span>'}</td><td class="small">${esc(d.note)}</td>` +
-            `<td class="text-end"><button class="btn btn-outline-danger btn-sm" data-act="deleg-end" data-id="${esc(d.id)}">ยุติ</button></td></tr>`).join('') +
-          '</tbody></table></div></div>';
-      } catch (e) { out.innerHTML = `<div class="alert alert-danger">${esc(e.message)}</div>`; }
+        if (!list.length) {
+          out.innerHTML = `
+            <div class="surface-card empty-state">
+              <div class="empty-state-icon"><i class="bi bi-person-check"></i></div>
+              <div class="fw-semibold text-dark mb-1">ยังไม่มีการรักษาราชการแทนที่มีผลอยู่</div>
+              <div class="small">สามารถกำหนดผู้รักษาราชการแทนตามช่วงวันที่จากแบบฟอร์มด้านบน</div>
+            </div>`;
+          return;
+        }
+        out.innerHTML = `<div class="surface-card mb-4"><div class="table-responsive">
+          <table class="table table-custom table-mobile-cards align-middle mb-0 small">
+            <thead><tr><th class="ps-3">ผู้ถูกแทน</th><th>ผู้รักษาการ</th><th>ช่วงวันที่</th><th>หมายเหตุ</th><th class="text-end pe-3">จัดการ</th></tr></thead>
+            <tbody>
+              ${list.map(d => `
+                <tr>
+                  <td class="ps-3 fw-bold text-dark td-primary-row">
+                    <div class="d-flex align-items-center justify-content-between gap-2">
+                      <span><i class="bi bi-person-badge text-primary me-1"></i>${esc(d.from)}</span>
+                      ${d.now
+                        ? '<span class="badge bg-success-subtle text-success-emphasis d-md-none">มีผลอยู่</span>'
+                        : '<span class="badge bg-secondary-subtle text-secondary-emphasis d-md-none">รอเริ่ม</span>'}
+                    </div>
+                  </td>
+                  <td data-label="ผู้รักษาการ" class="fw-medium text-dark">${esc(d.to)}</td>
+                  <td data-label="ช่วงวันที่" class="text-nowrap">
+                    ${esc(thd(d.start))} – ${esc(thd(d.end))}
+                    <span class="d-none d-md-inline ms-1">
+                      ${d.now
+                        ? '<span class="badge bg-success-subtle text-success-emphasis">มีผลอยู่</span>'
+                        : '<span class="badge bg-secondary-subtle text-secondary-emphasis">รอเริ่ม</span>'}
+                    </span>
+                  </td>
+                  <td data-label="หมายเหตุ" class="text-muted">${esc(d.note || '-')}</td>
+                  <td class="text-end pe-3 td-actions-row">
+                    <button type="button" class="btn btn-outline-danger btn-sm" data-act="deleg-end" data-id="${esc(d.id)}">
+                      <i class="bi bi-stop-circle"></i> ยุติ
+                    </button>
+                  </td>
+                </tr>`).join('')}
+            </tbody>
+          </table>
+        </div></div>`;
+      } catch (e) {
+        out.innerHTML = `<div class="alert alert-danger border-0 shadow-sm rounded-4">${esc(e.message)}</div>`;
+      }
     }
-    const thd = s => s ? `${s.slice(8, 10)}/${s.slice(5, 7)}/${s.slice(0, 4)}` : '';
+
     async function saveDeleg() {
-      const payload = { from_pid: $('dgFrom').value, to_pid: $('dgTo').value, start_date: $('dgStart').value, end_date: $('dgEnd').value, note: $('dgNote').value };
-      const btn = $('dgSaveBtn'); btn.disabled = true;
+      const payload = {
+        from_pid: $('dgFrom').value,
+        to_pid: $('dgTo').value,
+        start_date: $('dgStart').value,
+        end_date: $('dgEnd').value,
+        note: $('dgNote').value
+      };
+      const btn = $('dgSaveBtn');
+      btn.disabled = true;
       try {
         await api('deleg.save', payload);
         await showAlert('ตั้งผู้รักษาราชการแทนแล้ว ระบบแจ้ง ผอ.กอง ทาง LINE');
-        $('dgNote').value = ''; loadDeleg();
-      } catch (e) { await showAlert('บันทึกไม่สำเร็จ: ' + e.message, true); } finally { btn.disabled = false; }
-    }
-    async function endDeleg(id) {
-      if (!(await showConfirm('ต้องการยุติการรักษาราชการแทนรายการนี้ใช่หรือไม่?'))) return;
-      try { await api('deleg.end', { id }); loadDeleg(); } catch (e) { await showAlert('ยุติไม่สำเร็จ: ' + e.message, true); }
+        $('dgNote').value = '';
+        loadDeleg();
+      } catch (e) {
+        await showAlert('บันทึกไม่สำเร็จ: ' + e.message, true);
+      } finally {
+        btn.disabled = false;
+      }
     }
 
-    // M1: ช่องวันที่แสดงแบบ วัน/เดือน/ปี (เดิมเป็นแบบเครื่อง เช่น 12/05/2026 อ่านเป็น 12 พ.ค. ได้)
-    //     ค่าที่ส่งหลังบ้านยังเป็น ปปปป-ดด-วว และการตั้งค่าด้วย .value จากโค้ดเดิมจะอัปเดตช่องแสดงผลให้ด้วย
+    async function endDeleg(id) {
+      if (!(await showConfirm('ต้องการยุติการรักษาราชการแทนรายการนี้ใช่หรือไม่?'))) return;
+      try {
+        await api('deleg.end', { id });
+        loadDeleg();
+      } catch (e) {
+        await showAlert('ยุติไม่สำเร็จ: ' + e.message, true);
+      }
+    }
+
+    // M1: ช่องวันที่แสดงแบบ วัน/เดือน/ปี โดยค่าที่ส่งหลังบ้านยังเป็น ปปปป-ดด-วว
     function initThaiDates() {
       if (typeof flatpickr !== 'function') return;
-      const base = { dateFormat: 'Y-m-d', altInput: true, altFormat: 'd/m/Y', disableMobile: true, static: true };
+      const base = {
+        dateFormat: 'Y-m-d',
+        altInput: true,
+        altFormat: 'd/m/Y',
+        disableMobile: true
+      };
       if (flatpickr.l10ns && flatpickr.l10ns.th) base.locale = 'th';
       const desc = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
       document.querySelectorAll('input[type="date"]').forEach(el => {
+        if (el._fpWrapped) return;
+        el._fpWrapped = true;
         const fp = flatpickr(el, base);
         let busy = false;
         Object.defineProperty(el, 'value', {
           configurable: true,
           get() { return desc.get.call(el); },
-          set(v) { desc.set.call(el, v); if (!busy) { busy = true; try { fp.setDate(v || null, false); } finally { busy = false; } } },
+          set(v) {
+            desc.set.call(el, v);
+            const cur = fp.selectedDates[0] ? fp.formatDate(fp.selectedDates[0], 'Y-m-d') : '';
+            if (!busy && cur !== String(v || '')) {
+              busy = true;
+              try { fp.setDate(v || null, false); } finally { busy = false; }
+            }
+          }
         });
       });
     }
@@ -1903,14 +2461,30 @@
     function setupAppUI() {
       initThaiDates();
       $('dgSaveBtn').onclick = saveDeleg;
+
       // H3: ปุ่มไปหน้าส่วนตัว (ผู้ที่ไม่ลา เช่น ผอ.กอง ไปหน้าอนุมัติใบลาแทน)
+      let myPageTarget = 'index.html';
       const own = ('can_view_own' in ME) ? ME.can_view_own : can('leave.view_own');
-      if (own) $('myPageBtn').classList.remove('d-none');
-      else if (can('leave.approve')) { $('myPageBtn').href = 'index.html?p=approve'; $('myPageLabel').textContent = 'อนุมัติใบลา'; $('myPageBtn').classList.remove('d-none'); }
+      if (own) {
+        $('myPageBtn').classList.remove('d-none');
+      } else if (can('leave.approve')) {
+        myPageTarget = 'index.html?p=approve';
+        $('myPageLabel').textContent = 'อนุมัติใบลา';
+        $('myPageBtn').classList.remove('d-none');
+      }
+      $('myPageBtn').onclick = () => {
+        if (IS_PREVIEW_MODE) {
+          showAlert('เมื่อนำไปใช้งานจริง ปุ่มนี้จะเปิดไปยัง "' + myPageTarget + '"');
+          return;
+        }
+        location.href = myPageTarget;
+      };
+
       // สำหรับแท็บคน (People)
       $('personSearch').oninput = renderPeopleTable;
       $('personUnitFilter').onchange = renderPeopleTable;
       $('personShowInactive').onchange = loadPeople;
+
       $('personAddBtn').onclick = async () => {
         await initPersonFormMeta();
         $('personModalTitle').textContent = 'เพิ่มบุคลากรใหม่';
@@ -1933,11 +2507,10 @@
       };
 
       $('personSaveBtn').onclick = async () => {
-        // H1/H2: ส่งบทบาทเฉพาะเมื่อเป็น ADMIN (ธุรการไม่ส่ง หลังบ้านจะคงบทบาทเดิม)
-        //        และคงบทบาทที่ไม่มีช่องให้ติ๊ก (เช่น ACTING) ไว้ตามเดิม ไม่ให้หายเพราะหน้าเว็บไม่ได้แสดง
         const shown = [...document.querySelectorAll('.role-check')].map(cb => cb.value);
         const roles = PERSON_ROLES.filter(r => !shown.includes(r));
         document.querySelectorAll('.role-check:checked').forEach(cb => roles.push(cb.value));
+
         const payload = {
           pid: $('pFormPid').value,
           code: $('pFormCode').value,
@@ -1956,6 +2529,7 @@
           adjust: parseFloat($('pFormAdjust').value) || 0
         };
         if (canRoles()) payload.roles = roles;
+
         const btn = $('personSaveBtn');
         btn.disabled = true;
         try {
@@ -1972,20 +2546,24 @@
 
       $('who').textContent = ME.person.name;
 
-      // ตรวจสอบสิทธิ์การแสดงแท็บต่างๆ
+      // ตรวจสอบสิทธิ์การแสดงแท็บต่างๆ และรองรับพารามิเตอร์ ?p=... จาก LINE
       let first = '';
+      const allowedTabs = [];
       document.querySelectorAll('#tabs .nav-item').forEach(li => {
         const btn = li.querySelector('.nav-link');
         if (!btn) return;
-
         if (!can(btn.dataset.perm)) {
-          li.style.display = 'none'; // ซ่อนแท็บที่ไม่มีสิทธิ์
+          li.style.display = 'none';
         } else {
-          li.style.display = 'block'; // แสดงแท็บที่มีสิทธิ์
+          li.style.display = 'block';
+          allowedTabs.push(btn.dataset.tab);
           btn.onclick = () => openTab(btn.dataset.tab);
           if (!first) first = btn.dataset.tab;
         }
       });
+
+      const reqTab = new URLSearchParams(location.search).get('p');
+      if (reqTab && allowedTabs.includes(reqTab)) first = reqTab;
 
       // จัดการอีเวนต์อื่นๆ
       $('stDate').value = today();
@@ -1994,94 +2572,173 @@
       $('wfhGo').onclick = loadWfh;
       $('wfhSave').onclick = saveWfhChanges;
       $('dutyGo').onclick = loadDuty;
+
       $('dutyAddBtn').onclick = () => {
         initDutyFormMeta();
-        $('dDutyId').value = ''; $('dStart').value = today(); $('dEnd').value = today();
-        $('dOrder').value = ''; $('dNote').value = ''; $('dModalAlert').className = 'd-none';
+        $('dDutyId').value = '';
+        $('dStart').value = today();
+        $('dEnd').value = today();
+        $('dOrder').value = '';
+        $('dNote').value = '';
+        $('dModalAlert').className = 'd-none';
         bootstrap.Modal.getOrCreateInstance($('dutyModal')).show();
       };
-      // เมื่อเปลี่ยนวันเริ่มต้น หากวันสิ้นสุดน้อยกว่าวันเริ่มต้น ให้ปรับตามอัตโนมัติ
+
       $('dStart').onchange = () => {
         if ($('dEnd').value && $('dEnd').value < $('dStart').value) {
           $('dEnd').value = $('dStart').value;
         }
       };
+
+      $('dgStart').onchange = () => {
+        if ($('dgEnd').value && $('dgEnd').value < $('dgStart').value) {
+          $('dgEnd').value = $('dgStart').value;
+        }
+      };
+
       $('dSaveBtn').onclick = async () => {
         const payload = {
-          duty_id: $('dDutyId').value, pid: $('dPid').value, type_id: $('dType').value,
-          start_date: $('dStart').value, end_date: $('dEnd').value, order_no: $('dOrder').value, note: $('dNote').value
+          duty_id: $('dDutyId').value,
+          pid: $('dPid').value,
+          type_id: $('dType').value,
+          start_date: $('dStart').value,
+          end_date: $('dEnd').value,
+          order_no: $('dOrder').value,
+          note: $('dNote').value
         };
-        const btn = $('dSaveBtn'); btn.disabled = true;
+        const btn = $('dSaveBtn');
+        btn.disabled = true;
         try {
           const res = await api('duty.save', payload);
           if (res && res.warnings && res.warnings.length) {
             $('dModalAlert').className = 'alert alert-warning small mt-3 mb-0';
             $('dModalAlert').innerHTML = res.warnings.join('<br>');
-            setTimeout(() => { bootstrap.Modal.getOrCreateInstance($('dutyModal')).hide(); loadDuty(); }, 2500);
+            setTimeout(() => {
+              bootstrap.Modal.getOrCreateInstance($('dutyModal')).hide();
+              loadDuty();
+            }, 2500);
           } else {
-            bootstrap.Modal.getOrCreateInstance($('dutyModal')).hide(); loadDuty();
+            bootstrap.Modal.getOrCreateInstance($('dutyModal')).hide();
+            loadDuty();
           }
-        } catch (e) { await showAlert('บันทึกไม่สำเร็จ: ' + e.message, true); } finally { btn.disabled = false; }
+        } catch (e) {
+          await showAlert('บันทึกไม่สำเร็จ: ' + e.message, true);
+        } finally {
+          btn.disabled = false;
+        }
       };
 
       $('holGo').onclick = loadHoliday;
       $('holYear').onchange = loadHoliday;
+
       $('holAddBtn').onclick = () => {
         $('holModalTitle').textContent = 'เพิ่มวันหยุด';
-        $('holOrigDate').value = ''; $('holDate').value = today(); $('holName').value = ''; $('holNote').value = '';
+        $('holOrigDate').value = '';
+        $('holDate').value = today();
+        $('holName').value = '';
+        $('holNote').value = '';
         bootstrap.Modal.getOrCreateInstance($('holModal')).show();
       };
+
       $('holSyncBtn').onclick = async () => {
         const year = $('holYear').value;
         const ok = await showConfirm(`ต้องการซิงค์วันหยุดราชการประจำปี พ.ศ. ${Number(year) + 543} จาก Google Calendar ใช่หรือไม่?`);
         if (!ok) return;
-        const btn = $('holSyncBtn'); btn.disabled = true;
+        const btn = $('holSyncBtn');
+        btn.disabled = true;
         try {
           const res = await api('holiday.sync', { year: Number(year) });
           await showAlert(`ซิงค์สำเร็จ เพิ่มวันหยุดใหม่ ${res.added} วัน`);
           loadHoliday();
-        } catch (e) { await showAlert('ซิงค์ไม่สำเร็จ: ' + e.message, true); } finally { btn.disabled = false; }
+        } catch (e) {
+          await showAlert('ซิงค์ไม่สำเร็จ: ' + e.message, true);
+        } finally {
+          btn.disabled = false;
+        }
       };
+
       $('holSaveBtn').onclick = async () => {
-        const payload = { original_date: $('holOrigDate').value, date: $('holDate').value, name: $('holName').value, note: $('holNote').value };
-        const btn = $('holSaveBtn'); btn.disabled = true;
+        const payload = {
+          original_date: $('holOrigDate').value,
+          date: $('holDate').value,
+          name: $('holName').value,
+          note: $('holNote').value
+        };
+        const btn = $('holSaveBtn');
+        btn.disabled = true;
         try {
           await api('holiday.save', payload);
           bootstrap.Modal.getOrCreateInstance($('holModal')).hide();
           loadHoliday();
-        } catch (e) { await showAlert('บันทึกไม่สำเร็จ: ' + e.message, true); } finally { btn.disabled = false; }
+        } catch (e) {
+          await showAlert('บันทึกไม่สำเร็จ: ' + e.message, true);
+        } finally {
+          btn.disabled = false;
+        }
       };
 
       $('unitSaveBtn').onclick = saveUnitSettings;
 
-      $('msg').className = 'd-none';
+      if (!IS_PREVIEW_MODE) {
+        $('msg').className = 'd-none';
+      }
       $('app').classList.remove('d-none');
-
       if (first) openTab(first);
+    }
+
+    function startIframePreviewFallback() {
+      IS_PREVIEW_MODE = true;
+      ME = {
+        registered: true,
+        person: { name: 'เจ้าหน้าที่ธุรการ (ตัวอย่างหน้าจอ)' },
+        roles: ['ADMIN'],
+        permissions: ['*'],
+        can_view_own: true,
+        can_roles: true
+      };
+      say('info', '<i class="bi bi-display flex-shrink-0"></i> <div><b>ตัวอย่างการแสดงผลหน้าจอระบบธุรการ (Preview)</b> — เมื่อใช้งานจริงผ่าน LINE LIFF ระบบจะตรวจสอบสิทธิ์และดึงข้อมูลกำลังพลจากฐานข้อมูลจริงอัตโนมัติ</div>');
+      setupAppUI();
     }
 
     // ===== เริ่มทำงาน =====
     async function main() {
+      const inCrossFrame = (function () {
+        try { return window.self !== window.top; } catch (_) { return true; }
+      })();
+
       try {
+        if (typeof liff === 'undefined') throw new Error('ไม่สามารถโหลดชุดคำสั่ง LINE LIFF ได้');
         await liff.init({ liffId: LIFF_ID });
-        if (!liff.isLoggedIn()) { liff.login({ redirectUri: location.href }); return; }
 
-        ME = await api('me.get');
-        if (!ME.registered) { say('warning', '<i class="bi bi-exclamation-triangle-fill me-1"></i> บัญชี LINE นี้ยังไม่ได้ลงทะเบียนในระบบ'); return; }
-
-        if (!can('strength.view') && !can('duty.manage') && !can('holiday.manage') && !can('people.manage') && !can('admin.only')) { 
-          say('danger', '<i class="bi bi-slash-circle-fill me-1"></i> บัญชีนี้ไม่มีสิทธิ์เข้าใช้งานหน้าธุรการ'); 
-          return; 
+        if (!liff.isLoggedIn()) {
+          if (inCrossFrame && !liff.isInClient()) {
+            startIframePreviewFallback();
+            return;
+          }
+          liff.login({ redirectUri: location.href });
+          return;
         }
 
+        ME = await api('me.get');
+        if (!ME.registered) {
+          say('warning', '<i class="bi bi-exclamation-triangle-fill flex-shrink-0"></i> <div>บัญชี LINE นี้ยังไม่ได้ลงทะเบียนในระบบ</div>');
+          return;
+        }
+        if (!can('strength.view') && !can('duty.manage') && !can('holiday.manage') && !can('people.manage') && !can('admin.only')) {
+          say('danger', '<i class="bi bi-slash-circle-fill flex-shrink-0"></i> <div>บัญชีนี้ไม่มีสิทธิ์เข้าใช้งานหน้าธุรการ</div>');
+          return;
+        }
         setupAppUI();
       } catch (e) {
-        say('danger', '<i class="bi bi-wifi-off me-1"></i> เชื่อมต่อระบบไม่สำเร็จ: ' + e.message);
+        if (inCrossFrame && (typeof liff === 'undefined' || !liff.isInClient || !liff.isInClient())) {
+          startIframePreviewFallback();
+        } else {
+          say('danger', '<i class="bi bi-wifi-off flex-shrink-0"></i> <div>เชื่อมต่อระบบไม่สำเร็จ: ' + esc(e.message) + '</div>');
+        }
       }
     }
 
     main();
-
   </script>
 </body>
 </html>
