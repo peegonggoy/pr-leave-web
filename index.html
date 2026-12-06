@@ -103,13 +103,18 @@
       cursor: pointer;
     }
 
-    /* ===================== App Shell & Header ===================== */
+    /* ===================== App Shell & Header (แสดงข้อความครบ 100% ทั้งมือถือและคอม) ===================== */
+    .app-top-shell {
+      position: sticky;
+      top: 0;
+      z-index: 1030;
+    }
+
     .navbar {
       background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 55%, #0284c7 100%);
       box-shadow: 0 4px 16px rgba(15, 23, 42, 0.12);
-      padding-top: max(0.65rem, env(safe-area-inset-top, 0.65rem));
-      padding-bottom: 0.65rem;
-      z-index: 1030;
+      padding-top: max(0.6rem, env(safe-area-inset-top, 0.6rem));
+      padding-bottom: 0.6rem;
     }
 
     .app-container {
@@ -118,11 +123,21 @@
       margin: 0 auto;
     }
 
+    .navbar-inner {
+      padding: 0 0.85rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.45rem 0.75rem;
+    }
+
     .brand-wrap {
       display: flex;
       align-items: center;
       gap: 0.6rem;
       min-width: 0;
+      flex: 1 1 auto;
     }
 
     .brand-icon {
@@ -135,7 +150,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       flex-shrink: 0;
     }
 
@@ -145,42 +160,45 @@
       margin: 0;
       line-height: 1.25;
       color: #ffffff;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      white-space: normal;
+      word-break: break-word;
     }
 
     .brand-subtitle {
-      display: none;
-      font-size: 0.76rem;
+      display: block;
+      font-size: 0.74rem;
+      line-height: 1.25;
       color: rgba(255, 255, 255, 0.82);
       font-weight: 400;
     }
 
-    #who {
+    .user-pill {
       background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      color: #ffffff !important;
-      border-radius: 999px;
-      padding: 0.32rem 0.85rem;
-      font-size: 0.82rem;
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 0.36rem 0.75rem;
+      font-size: 0.83rem;
       font-family: var(--font-heading);
       font-weight: 500;
-      max-width: 48%;
+      display: flex;
+      align-items: center;
+      gap: 0.42rem;
+      width: 100%;
+      flex: 0 0 100%;
       min-width: 0;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      display: inline-block;
+      max-width: 100%;
+    }
+
+    #who {
+      color: #ffffff !important;
+      white-space: normal;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+      line-height: 1.35;
     }
 
     /* ===================== Desktop Navigation Bar ===================== */
-    .app-top-shell {
-      position: sticky;
-      top: 0;
-      z-index: 1030;
-    }
-
     .desktop-nav-wrap {
       display: none;
       background: var(--surface);
@@ -240,7 +258,7 @@
       -webkit-backdrop-filter: blur(12px);
       border-top: 1px solid var(--border-soft);
       box-shadow: 0 -4px 18px rgba(15, 23, 42, 0.06);
-      padding: 0.35rem 0.4rem calc(0.35rem + env(safe-area-inset-bottom, 0px));
+      padding: 0.35rem 0.35rem calc(0.35rem + env(safe-area-inset-bottom, 0px));
       display: flex;
       align-items: stretch;
       justify-content: space-around;
@@ -255,12 +273,12 @@
       background: transparent;
       color: var(--muted);
       border-radius: 12px;
-      padding: 0.25rem 0.2rem;
+      padding: 0.25rem 0.12rem;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 0.12rem;
+      gap: 0.14rem;
       font-size: 0.72rem;
       font-weight: 500;
       line-height: 1.15;
@@ -302,7 +320,7 @@
       flex: 1;
       width: 100%;
       max-width: 1140px;
-      padding: 1rem 0.9rem 1.75rem;
+      padding: 1rem 0.85rem 1.75rem;
     }
 
     .pane {
@@ -406,6 +424,7 @@
     .date-input-wrap .form-control {
       padding-right: 2.6rem;
       cursor: pointer;
+      background-color: #ffffff;
     }
 
     .date-input-icon {
@@ -416,6 +435,27 @@
       color: var(--brand-primary);
       pointer-events: none;
       font-size: 1.05rem;
+    }
+
+    /* ปฏิทิน Flatpickr ไม่ล้นขอบจอมือถือ */
+    .flatpickr-calendar {
+      z-index: 1085 !important;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.18) !important;
+      border-color: var(--border-soft) !important;
+      border-radius: 14px !important;
+    }
+
+    @media (max-width: 575.98px) {
+      .flatpickr-calendar {
+        left: 50% !important;
+        right: auto !important;
+        transform: translateX(-50%) !important;
+        max-width: calc(100vw - 20px) !important;
+      }
+      .flatpickr-calendar::before,
+      .flatpickr-calendar::after {
+        display: none !important;
+      }
     }
 
     textarea.form-control {
@@ -436,8 +476,7 @@
       font-size: 0.85rem;
       font-weight: 600;
       color: var(--brand-primary);
-      text-transform: uppercase;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.01em;
       margin-bottom: 0.75rem;
       display: flex;
       align-items: center;
@@ -510,6 +549,69 @@
 
     .btn:active:not(:disabled) {
       transform: scale(0.985);
+    }
+
+    /* ===== แถวปุ่มดำเนินการในการ์ด (แบ่งคอลัมน์เท่ากัน แสดงข้อความครบทั้งบนมือถือและคอม) ===== */
+    .card-actions-grid {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(0, 1fr);
+      align-items: stretch;
+      gap: 0.45rem;
+      width: 100%;
+    }
+
+    .card-actions-grid .btn {
+      width: 100%;
+      min-width: 0;
+      margin: 0 !important;
+      padding: 0.48rem 0.5rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      line-height: 1.2;
+      white-space: nowrap;
+      border-radius: 10px;
+    }
+
+    .card-actions-grid .btn-outline-primary {
+      color: #1d4ed8;
+      border-color: #93c5fd;
+      background-color: #eff6ff;
+    }
+
+    .card-actions-grid .btn-outline-primary:hover {
+      color: #ffffff;
+      background-color: #1d4ed8;
+      border-color: #1d4ed8;
+    }
+
+    .card-actions-grid .btn-outline-danger {
+      color: #dc2626;
+      border-color: #fca5a5;
+      background-color: #fef2f2;
+    }
+
+    .card-actions-grid .btn-outline-danger:hover {
+      color: #ffffff;
+      background-color: #dc2626;
+      border-color: #dc2626;
+    }
+
+    /* บนจอมือถือแนวตั้ง (< 480px): จัดไอคอนอยู่บนและข้อความเต็มบรรทัดอยู่ล่างในปุ่มขนาดเท่ากัน */
+    @media (max-width: 479.98px) {
+      .card-actions-grid .btn {
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        min-height: 52px;
+        padding: 0.42rem 0.2rem !important;
+        font-size: 0.78rem;
+        gap: 0.2rem;
+      }
+      .card-actions-grid .btn i {
+        font-size: 1.05rem;
+        line-height: 1;
+      }
     }
 
     /* ===================== Unregistered View ===================== */
@@ -701,6 +803,11 @@
       color: var(--ink);
       line-height: 1.35;
       word-break: break-word;
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.25rem;
     }
 
     /* ===================== Lists: History, Approval, WFH, Detail ===================== */
@@ -711,7 +818,7 @@
     }
 
     .req-item-card {
-      padding: 1.15rem;
+      padding: 1.1rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -897,12 +1004,8 @@
     }
 
     @media (min-width: 576px) {
-      .brand-subtitle {
-        display: block;
-      }
-      #who {
-        max-width: 300px;
-        font-size: 0.85rem;
+      .navbar-inner {
+        padding: 0 1.25rem;
       }
       main.container {
         padding: 1.35rem 1.25rem 2.25rem;
@@ -945,8 +1048,32 @@
       .desktop-nav-wrap.nav-ready {
         display: block;
       }
+      .navbar-inner {
+        flex-wrap: nowrap;
+      }
       .navbar-brand {
         font-size: 1.08rem;
+      }
+      .user-pill {
+        width: auto;
+        flex: 0 1 auto;
+        max-width: 420px;
+        border-radius: 999px;
+        padding: 0.32rem 0.85rem;
+        font-size: 0.85rem;
+      }
+      .card-actions-grid {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+      .card-actions-grid.stretch-desktop .btn {
+        flex: 1 1 0;
+      }
+      .card-actions-grid:not(.stretch-desktop) .btn {
+        width: auto;
+        flex: 0 0 auto;
+        padding: 0.48rem 0.9rem;
       }
     }
 
@@ -971,7 +1098,7 @@
   <header class="app-top-shell">
     <!-- ส่วนหัวเว็บไซต์ -->
     <nav class="navbar navbar-dark">
-      <div class="app-container px-3 d-flex align-items-center justify-content-between gap-2">
+      <div class="app-container navbar-inner">
         <div class="brand-wrap">
           <span class="brand-icon" aria-hidden="true"><i class="bi bi-calendar-check-fill"></i></span>
           <div class="min-w-0">
@@ -979,7 +1106,10 @@
             <div class="brand-subtitle">กองประชาสัมพันธ์ (กปส.)</div>
           </div>
         </div>
-        <span id="who" class="text-white-50 small">กำลังโหลด...</span>
+        <div class="user-pill">
+          <i class="bi bi-person-circle flex-shrink-0" aria-hidden="true"></i>
+          <span id="who">กำลังโหลด...</span>
+        </div>
       </div>
     </nav>
 
@@ -1124,7 +1254,7 @@
                   <i class="bi bi-check2-circle"></i>
                 </div>
                 <div class="menu-title text-dark">
-                  อนุมัติใบลา <span id="pendingBadge" class="badge rounded-pill bg-danger ms-1">0</span>
+                  <span>อนุมัติใบลา</span> <span id="pendingBadge" class="badge rounded-pill bg-danger">0</span>
                 </div>
               </div>
             </div>
@@ -1945,13 +2075,13 @@
               </div>
               <div class="reason-box mb-3">${esc(item.reason)}</div>
             </div>
-            <div class="d-flex flex-wrap justify-content-end gap-2 pt-1">
-              <button type="button" class="btn btn-outline-primary btn-sm flex-grow-1 flex-sm-grow-0" data-act="detail" data-id="${esc(item.id)}">
-                <i class="bi bi-eye"></i> ${item.status === 'RETURNED' ? 'ดูและแก้ไข' : 'ดูรายละเอียด'}
+            <div class="card-actions-grid pt-2 border-top">
+              <button type="button" class="btn btn-outline-primary btn-sm" data-act="detail" data-id="${esc(item.id)}">
+                <i class="bi bi-eye"></i> <span>${item.status === 'RETURNED' ? 'ดูและแก้ไข' : 'ดูรายละเอียด'}</span>
               </button>
               ${['PENDING', 'RETURNED', 'APPROVED'].includes(item.status) ? `
-                <button type="button" class="btn btn-outline-danger btn-sm flex-grow-1 flex-sm-grow-0" data-act="cancel" data-id="${esc(item.id)}" data-status="${esc(item.status)}">
-                  <i class="bi bi-x-circle"></i> ${item.status === 'APPROVED' ? 'ขอยกเลิกใบลา' : 'ถอนใบลา'}
+                <button type="button" class="btn btn-outline-danger btn-sm" data-act="cancel" data-id="${esc(item.id)}" data-status="${esc(item.status)}">
+                  <i class="bi bi-x-circle"></i> <span>${item.status === 'APPROVED' ? 'ขอยกเลิกใบลา' : 'ถอนใบลา'}</span>
                 </button>` : ''}
             </div>
           </div>`).join('') + '</div>';
@@ -2084,7 +2214,7 @@
                 </div>` : '<div class="small text-muted mb-3"><i class="bi bi-paperclip me-1"></i>ไม่มีเอกสารแนบ</div>'}
             </div>
 
-            <div>${decideButtons(item)}</div>
+            <div class="pt-2 border-top">${decideButtons(item)}</div>
           </div>`).join('') + '</div>';
 
         list.forEach(item => {
@@ -2144,16 +2274,16 @@
     function decideButtons(item) {
       const cancelReq = item.status === 'CANCEL_REQ';
       const a = `data-id="${esc(item.id)}" data-stamp="${esc(item.stamp || '')}"`;
-      return `<div class="d-flex flex-wrap gap-2">
-        <button type="button" class="btn btn-success btn-sm flex-grow-1" data-act="decide" data-decision="APPROVE" ${a}>
-          <i class="bi bi-check-lg"></i> ${cancelReq ? 'อนุมัติให้ยกเลิก' : 'อนุมัติ'}
+      return `<div class="card-actions-grid stretch-desktop">
+        <button type="button" class="btn btn-success btn-sm" data-act="decide" data-decision="APPROVE" ${a}>
+          <i class="bi bi-check-lg"></i> <span>${cancelReq ? 'อนุมัติให้ยกเลิก' : 'อนุมัติ'}</span>
         </button>
-        <button type="button" class="btn btn-outline-danger btn-sm flex-grow-1" data-act="decide" data-decision="REJECT" ${a}>
-          <i class="bi bi-x-lg"></i> ไม่อนุมัติ
+        <button type="button" class="btn btn-outline-danger btn-sm" data-act="decide" data-decision="REJECT" ${a}>
+          <i class="bi bi-x-lg"></i> <span>ไม่อนุมัติ</span>
         </button>
         ${cancelReq ? '' : `
-          <button type="button" class="btn btn-outline-primary btn-sm flex-grow-1" data-act="decide" data-decision="RETURN" ${a}>
-            <i class="bi bi-arrow-return-left"></i> ส่งกลับแก้ไข
+          <button type="button" class="btn btn-outline-primary btn-sm" data-act="decide" data-decision="RETURN" ${a}>
+            <i class="bi bi-arrow-return-left"></i> <span>ส่งกลับแก้ไข</span>
           </button>`}
       </div>`;
     }
@@ -2173,7 +2303,7 @@
             title: `${LABEL[decision]}ใบลา`,
             placeholder: `พิมพ์เหตุผลที่${LABEL[decision]}...`,
             required: true,
-            requiredMessage: `กรุณาระบุเหตุผลก่อนกดยืนยัน`,
+            requiredMessage: 'กรุณาระบุเหตุผลก่อนกดยืนยัน',
             okText: `ยืนยัน${LABEL[decision]}`,
             okClass: isReject ? 'btn-danger' : 'btn-primary',
             variant: isReject ? 'danger' : 'warning'
@@ -2238,10 +2368,10 @@
         const can = v.can || {};
         let act = '';
         if (can.edit) {
-          act += `<button type="button" class="btn btn-primary btn-sm flex-grow-1" data-act="edit" data-id="${esc(v.id)}"><i class="bi bi-pencil"></i> แก้ไขและส่งใหม่</button>`;
+          act += `<button type="button" class="btn btn-primary btn-sm" data-act="edit" data-id="${esc(v.id)}"><i class="bi bi-pencil"></i> <span>แก้ไขและส่งใหม่</span></button>`;
         }
         if (can.cancel) {
-          act += `<button type="button" class="btn btn-outline-danger btn-sm flex-grow-1" data-act="cancel" data-id="${esc(v.id)}" data-status="${esc(v.status)}"><i class="bi bi-x-circle"></i> ${v.status === 'APPROVED' ? 'ขอยกเลิกใบลา' : 'ถอนใบลา'}</button>`;
+          act += `<button type="button" class="btn btn-outline-danger btn-sm" data-act="cancel" data-id="${esc(v.id)}" data-status="${esc(v.status)}"><i class="bi bi-x-circle"></i> <span>${v.status === 'APPROVED' ? 'ขอยกเลิกใบลา' : 'ถอนใบลา'}</span></button>`;
         }
 
         let leftCol = `<div class="card p-3 p-sm-4 bg-white mb-3">
@@ -2262,7 +2392,7 @@
             ${v.flags && v.flags.length ? row('ข้อสังเกต', esc(v.flags.join(', '))) : ''}
           </div>
           ${v.has_attach ? `<button type="button" class="btn btn-outline-primary btn-sm w-100 mt-3" data-act="file" data-id="${esc(v.id)}"><i class="bi bi-paperclip"></i> เปิดดูเอกสารแนบ</button>` : ''}
-          ${act ? `<div class="d-flex flex-wrap gap-2 mt-3 pt-2 border-top">${act}</div>` : ''}
+          ${act ? `<div class="card-actions-grid stretch-desktop mt-3 pt-2 border-top">${act}</div>` : ''}
         </div>`;
 
         if (can.decide) {
@@ -2338,7 +2468,7 @@
       col.className = 'col-6 col-md-6 col-lg';
       col.id = 'menuAdminPortal';
       col.innerHTML = `
-        <div class="card menu-card text-center bg-white h-100 cursor-pointer" role="button" tabindex="0" onclick="location.href='admin.html'" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();location.href='admin.html';}">
+        <div class="card menu-card text-center bg-white h-100 cursor-pointer" role="button" tabindex="0" onclick="if(!IS_PREVIEW_MODE){location.href='admin.html';}else{uiAlert('เมื่อนำไปใช้งานจริง ปุ่มนี้จะเปิดไปยังหน้าระบบธุรการ (admin.html)');}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
           <div class="menu-icon-wrap" style="background:#e0e7ff;color:#1e40af;">
             <i class="bi bi-shield-lock-fill"></i>
           </div>
@@ -2452,11 +2582,12 @@
       say('info', '<i class="bi bi-display me-1 flex-shrink-0"></i> <div><b>ตัวอย่างการแสดงผลหน้าจอ (Preview)</b> — เมื่อเปิดใช้งานจริงผ่าน LINE LIFF ระบบจะดึงข้อมูลผู้ใช้งานและวันลาจากฐานข้อมูลจริงโดยอัตโนมัติ</div>');
       $('app').classList.remove('d-none');
       $('view-reg').classList.remove('d-none');
-      $('who').textContent = 'ตัวอย่างผู้ใช้งาน';
+      $('who').textContent = 'ตัวอย่างผู้ใช้งาน (แสดงยศ-ชื่อ-นามสกุลเต็ม)';
       $('pName').textContent = 'ชื่อ-นามสกุล (ตัวอย่างหน้าจอ)';
       $('pMeta').textContent = 'ตำแหน่ง • สังกัดกองประชาสัมพันธ์';
       $('pRoleBadge').textContent = 'กำลังพล (ตัวอย่างการแสดงผล)';
       $('menuApproval').classList.remove('d-none');
+      addAdminCardIfAllowed(['*']);
       syncPendingBadges(0);
       enableRegisteredNavigation(true, true);
       $('balanceOut').innerHTML = ['ลาพักผ่อน', 'ลาป่วย', 'ลากิจส่วนตัว'].map(name => `
