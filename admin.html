@@ -520,13 +520,28 @@
         max-width: 100%;
       }
       .table-mobile-cards tbody td.td-actions-row {
-        justify-content: flex-end;
-        padding-top: 0.65rem !important;
-        margin-top: 0.35rem;
+        display: flex !important;
+        flex-wrap: wrap;
+        align-items: stretch !important;
+        justify-content: flex-start !important;
+        gap: 0.45rem !important;
+        width: 100%;
+        padding: 0.7rem 0 0.1rem 0 !important;
+        margin-top: 0.4rem;
         border-top: 1px dashed var(--border-subtle) !important;
       }
       .table-mobile-cards tbody td.td-actions-row::before {
         display: none;
+      }
+      .table-mobile-cards tbody td.td-actions-row .btn {
+        flex: 1 1 auto;
+        margin: 0 !important;
+        min-height: 40px;
+        padding: 0.45rem 0.5rem;
+        font-size: 0.82rem;
+        line-height: 1.2;
+        gap: 0.28rem;
+        white-space: nowrap;
       }
     }
 
@@ -774,6 +789,19 @@
 
     .btn-success:hover {
       background: linear-gradient(135deg, #166534 0%, #15803d 100%);
+    }
+
+    .btn-outline-warning {
+      color: #b45309;
+      border-color: #f59e0b;
+      background-color: #fffbeb;
+    }
+
+    .btn-outline-warning:hover,
+    .btn-outline-warning:active {
+      color: #92400e !important;
+      border-color: #d97706 !important;
+      background-color: #fef3c7 !important;
     }
 
     /* ===== Search Input Wrapper ===== */
