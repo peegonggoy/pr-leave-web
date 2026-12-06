@@ -26,29 +26,40 @@
     :root {
       --bs-primary: #1d4ed8;
       --bs-primary-rgb: 29, 78, 216;
+      --brand-navy: #0f2557;
       --brand-dark: #1e3a8a;
       --brand-primary: #1d4ed8;
       --brand-bright: #2563eb;
-      --brand-cyan: #0284c7;
+      --brand-sky: #0284c7;
       --brand-light: #eff6ff;
+      --brand-soft: #dbeafe;
+
       --surface-bg: #f1f5f9;
       --card-bg: #ffffff;
       --surface-subtle: #f8fafc;
+      --surface-hover: #f1f5f9;
+
       --ink-main: #0f172a;
       --ink-secondary: #334155;
       --ink-muted: #64748b;
+
       --border-color: #cbd5e1;
       --border-subtle: #e2e8f0;
-      --radius-lg: 18px;
+
+      --radius-xl: 20px;
+      --radius-lg: 16px;
       --radius-md: 12px;
-      --shadow-xs: 0 1px 3px rgba(15, 23, 42, 0.05);
-      --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.05);
-      --shadow-md: 0 10px 25px rgba(15, 23, 42, 0.08);
-      --font-heading: 'Prompt', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      --font-body: 'Sarabun', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --radius-sm: 10px;
+
+      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.05), 0 1px 3px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.04);
+
+      --font-heading: 'Prompt', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Tahoma, sans-serif;
+      --font-body: 'Sarabun', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Tahoma, sans-serif;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
     }
@@ -57,23 +68,30 @@
       display: none !important;
     }
 
-    html, body {
+    html {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
       width: 100%;
       max-width: 100%;
       overflow-x: hidden;
       margin: 0;
       padding: 0;
-    }
-
-    body {
       background-color: var(--surface-bg);
+      background-image: radial-gradient(ellipse 90% 320px at 50% 0%, rgba(37, 99, 235, 0.07), transparent 75%);
+      background-repeat: no-repeat;
       font-family: var(--font-body);
       font-size: 1rem;
       color: var(--ink-main);
       line-height: 1.6;
       min-height: 100vh;
       min-height: 100dvh;
-      padding-bottom: env(safe-area-inset-bottom, 0px);
+      padding-bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
     }
 
     h1, h2, h3, h4, h5, h6,
@@ -81,13 +99,14 @@
       font-family: var(--font-heading);
     }
 
-    /* ===== Navbar ด้านบน ===== */
+    /* ===== Top App Navbar ===== */
     .navbar.app-navbar {
       width: 100%;
-      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 55%, #0284c7 100%);
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.12);
-      padding-top: max(0.6rem, env(safe-area-inset-top, 0.6rem));
-      padding-bottom: 0.6rem;
+      background: linear-gradient(135deg, var(--brand-navy) 0%, var(--brand-dark) 48%, var(--brand-primary) 100%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.14);
+      padding-top: max(0.65rem, env(safe-area-inset-top, 0.65rem));
+      padding-bottom: 0.65rem;
       z-index: 1030;
     }
 
@@ -95,12 +114,12 @@
       max-width: 1280px;
       width: 100%;
       margin: 0 auto;
-      padding: 0 0.85rem;
+      padding: 0 0.9rem;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 0.45rem 0.6rem;
+      gap: 0.5rem 0.65rem;
     }
 
     @media (min-width: 576px) {
@@ -112,33 +131,51 @@
     @media (min-width: 768px) {
       .app-navbar-inner {
         flex-wrap: nowrap;
-        gap: 0.75rem;
+        gap: 1rem;
+        padding: 0.1rem 1.5rem;
       }
     }
 
     .brand-block {
       display: flex;
       align-items: center;
-      gap: 0.55rem;
+      gap: 0.65rem;
       min-width: 0;
       flex: 1 1 auto;
     }
 
     .brand-icon-wrap {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.18);
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.1));
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.05rem;
-      color: #fff;
+      font-size: 1.15rem;
+      color: #ffffff;
       flex-shrink: 0;
     }
 
-    /* บนจอมือถือ: แยกปุ่มนำทางไว้มุมขวาบน และแสดงป้ายชื่อผู้ใช้เต็มความกว้างด้านล่างเพื่อไม่ให้ข้อความขาด */
+    .brand-title {
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 1.04rem;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+      margin: 0;
+    }
+
+    .brand-subtitle {
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 0.76rem;
+      line-height: 1.35;
+      display: block;
+    }
+
+    /* บนมือถือ: ปุ่มหน้าของฉันอยู่มุมขวาบน และแถบชื่อผู้ใช้อยู่บรรทัดล่างเต็มความกว้างอย่างเป็นระเบียบ */
     .header-actions {
       display: contents;
     }
@@ -148,34 +185,42 @@
         display: flex;
         align-items: center;
         justify-content: flex-end;
-        gap: 0.6rem;
+        gap: 0.65rem;
         min-width: 0;
         flex-shrink: 0;
       }
     }
 
     #myPageBtn {
-      min-height: 36px !important;
-      padding: 0.35rem 0.8rem !important;
-      font-size: 0.82rem;
+      min-height: 38px !important;
+      padding: 0.38rem 0.9rem !important;
+      font-size: 0.83rem;
       font-weight: 600;
+      color: var(--brand-navy);
+      background: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.9);
       white-space: nowrap;
       flex-shrink: 0;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.14);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.16);
+    }
+
+    #myPageBtn:hover {
+      background: var(--brand-light);
+      color: var(--brand-primary);
     }
 
     .user-pill {
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.26);
-      color: #fff;
-      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      border-radius: 11px;
       padding: 0.36rem 0.75rem;
-      font-size: 0.83rem;
+      font-size: 0.82rem;
       font-family: var(--font-heading);
       font-weight: 500;
       display: flex;
       align-items: center;
-      gap: 0.42rem;
+      gap: 0.45rem;
       width: 100%;
       flex: 0 0 100%;
       min-width: 0;
@@ -186,10 +231,10 @@
       .user-pill {
         width: auto;
         flex: 0 1 auto;
-        max-width: 420px;
+        max-width: 380px;
         border-radius: 50rem;
-        padding: 0.32rem 0.85rem;
-        font-size: 0.85rem;
+        padding: 0.38rem 0.9rem;
+        font-size: 0.84rem;
       }
     }
 
@@ -197,7 +242,7 @@
       white-space: normal;
       word-break: break-word;
       overflow-wrap: anywhere;
-      line-height: 1.35;
+      line-height: 1.4;
     }
 
     /* ===== Main Responsive Container ===== */
@@ -206,27 +251,29 @@
       width: 100%;
       min-width: 0;
       margin: 0 auto;
-      padding: 0.95rem 0.85rem 2.5rem;
+      padding: 0.95rem 0.85rem 2.25rem;
     }
 
     @media (min-width: 576px) {
       .app-container {
-        padding: 1.35rem 1.35rem 2.75rem;
+        padding: 1.25rem 1.35rem 2.75rem;
       }
     }
 
     @media (min-width: 992px) {
       .app-container {
-        padding: 1.75rem 1.5rem 3.25rem;
+        padding: 1.6rem 1.5rem 3.25rem;
       }
     }
 
-    /* ===== แถบเมนูแท็บ (ไอคอนตรงระดับเดียวกัน 100% + รองรับทั้งมือถือและคอม) ===== */
+    /* ===== Navigation Tabs Shell (รองรับทั้งจอมือถือ แท็บเล็ต และคอมพิวเตอร์ 100%) ===== */
     .nav-shell {
-      background: var(--card-bg);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
-      padding: 0.45rem;
+      padding: 0.42rem;
       box-shadow: var(--shadow-sm);
       width: 100%;
     }
@@ -234,14 +281,16 @@
     @media (min-width: 992px) {
       .nav-shell {
         position: sticky;
-        top: 68px;
+        top: 70px;
         z-index: 1015;
+        padding: 0.45rem;
       }
     }
 
     #tabs {
-      display: grid !important;
-      grid-template-columns: repeat(auto-fit, minmax(74px, 1fr));
+      display: flex !important;
+      flex-wrap: wrap;
+      align-items: stretch;
       gap: 0.35rem;
       width: 100%;
       margin: 0;
@@ -249,32 +298,53 @@
       list-style: none;
     }
 
-    @media (min-width: 576px) {
+    #tabs .nav-item {
+      flex: 1 1 calc(25% - 0.35rem);
+      min-width: 72px;
+    }
+
+    @media (max-width: 359.98px) {
+      #tabs .nav-item {
+        flex: 1 1 calc(33.333% - 0.35rem);
+      }
+    }
+
+    @media (min-width: 576px) and (max-width: 767.98px) {
       #tabs {
-        grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+        gap: 0.4rem;
+      }
+      #tabs .nav-item {
+        flex: 1 1 calc(25% - 0.4rem);
+        min-width: 96px;
+      }
+    }
+
+    @media (min-width: 768px) {
+      #tabs {
+        gap: 0.4rem;
+      }
+      #tabs .nav-item {
+        flex: 1 1 0;
+        min-width: 94px;
       }
     }
 
     @media (min-width: 992px) {
-      #tabs {
-        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-        gap: 0.45rem;
+      #tabs .nav-item {
+        flex: 1 1 0;
+        min-width: 112px;
       }
-    }
-
-    #tabs .nav-item {
-      min-width: 0;
-      width: 100%;
     }
 
     #tabs .nav-link {
       width: 100%;
+      height: 100%;
       min-height: 58px;
       border-radius: 12px;
       padding: 0.45rem 0.25rem;
       font-weight: 500;
-      font-size: 0.78rem;
-      line-height: 1.2;
+      font-size: 0.79rem;
+      line-height: 1.4;
       color: var(--ink-secondary);
       background: transparent;
       border: 1px solid transparent;
@@ -283,22 +353,25 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      gap: 0.22rem;
-      transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+      gap: 0.2rem;
+      transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease, transform 0.12s ease;
       margin: 0;
       cursor: pointer;
     }
 
     #tabs .nav-link .tab-icon-box {
-      height: 24px;
+      width: 28px;
+      height: 26px;
+      border-radius: 8px;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      transition: background-color 0.16s ease;
     }
 
     #tabs .nav-link i {
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       line-height: 1;
     }
 
@@ -308,15 +381,20 @@
       text-overflow: ellipsis;
       max-width: 100%;
       display: block;
+      padding: 0.05rem 0.1rem;
     }
 
     @media (min-width: 768px) {
       #tabs .nav-link {
         flex-direction: row;
         min-height: 46px;
-        padding: 0.55rem 0.85rem;
-        font-size: 0.9rem;
-        gap: 0.45rem;
+        padding: 0.55rem 0.75rem;
+        font-size: 0.88rem;
+        gap: 0.42rem;
+      }
+      #tabs .nav-link .tab-icon-box {
+        width: auto;
+        height: auto;
       }
       #tabs .nav-link i {
         font-size: 1.05rem;
@@ -336,26 +414,26 @@
     #tabs .nav-link.active {
       color: #ffffff;
       font-weight: 600;
-      background: linear-gradient(135deg, #1e40af 0%, #2563eb 100%);
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.26);
+      background: linear-gradient(135deg, var(--brand-dark) 0%, var(--brand-bright) 100%);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
     }
 
     /* ===== Panes ===== */
     .pane {
       display: none;
-      animation: fadeIn 0.18s ease-out;
+      animation: paneFadeIn 0.2s ease-out;
     }
 
     .pane.on {
       display: block;
     }
 
-    @keyframes fadeIn {
+    @keyframes paneFadeIn {
       from { opacity: 0; transform: translateY(4px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* ===== Control & Filter Cards ===== */
+    /* ===== Control & Toolbar Cards ===== */
     .control-bar {
       background: var(--card-bg);
       border: 1px solid var(--border-subtle);
@@ -367,8 +445,22 @@
 
     @media (min-width: 768px) {
       .control-bar {
-        padding: 1.15rem 1.4rem;
+        padding: 1.2rem 1.45rem;
       }
+    }
+
+    .section-icon-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--brand-light);
+      color: var(--brand-primary);
+      border: 1px solid var(--brand-soft);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      flex-shrink: 0;
     }
 
     /* ===== KPI Stat Cards ===== */
@@ -377,16 +469,18 @@
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
       box-shadow: var(--shadow-sm);
-      padding: 1.1rem 1.15rem;
+      padding: 1.1rem 1.2rem;
       height: 100%;
       position: relative;
       overflow: hidden;
       transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
 
-    .stat-card:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-md);
+    @media (hover: hover) {
+      .stat-card:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-md);
+      }
     }
 
     .stat-icon-box {
@@ -396,11 +490,11 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.2rem;
+      font-size: 1.22rem;
       flex-shrink: 0;
     }
 
-    .stat-dark .stat-icon-box { background: #f1f5f9; color: #0f172a; }
+    .stat-dark .stat-icon-box { background: #f1f5f9; color: #1e293b; }
     .stat-success .stat-icon-box { background: #dcfce7; color: #15803d; }
     .stat-primary .stat-icon-box { background: #dbeafe; color: #1d4ed8; }
     .stat-danger .stat-icon-box { background: #fee2e2; color: #b91c1c; }
@@ -412,27 +506,29 @@
 
     .big-num {
       font-family: var(--font-heading);
-      font-size: 1.95rem;
+      font-size: 2rem;
       font-weight: 700;
-      line-height: 1.1;
+      line-height: 1.15;
       letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
     }
 
     @media (max-width: 575.98px) {
       .big-num {
-        font-size: 1.55rem;
+        font-size: 1.6rem;
       }
       .stat-card {
-        padding: 0.9rem 0.95rem;
+        padding: 0.95rem 1rem;
       }
       .stat-icon-box {
         width: 36px;
         height: 36px;
         font-size: 1.05rem;
+        border-radius: 10px;
       }
     }
 
-    /* ===== Surface Cards & Modern Responsive Tables ===== */
+    /* ===== Surface Cards & Responsive Tables ===== */
     .surface-card {
       background: var(--card-bg);
       border: 1px solid var(--border-subtle);
@@ -444,7 +540,7 @@
     }
 
     .surface-card-header {
-      padding: 0.95rem 1.15rem;
+      padding: 0.95rem 1.2rem;
       border-bottom: 1px solid var(--border-subtle);
       background: #ffffff;
       display: flex;
@@ -464,57 +560,85 @@
       font-family: var(--font-heading);
       font-weight: 600;
       font-size: 0.84rem;
+      line-height: 1.45;
       border-bottom: 1px solid var(--border-subtle);
-      padding: 0.8rem 0.75rem;
+      padding: 0.85rem 0.85rem;
       white-space: nowrap;
     }
 
     .table-custom tbody td {
-      padding: 0.85rem 0.75rem;
+      padding: 0.9rem 0.85rem;
       border-bottom: 1px solid #f1f5f9;
       vertical-align: middle;
       font-size: 0.94rem;
+      line-height: 1.5;
     }
 
     .table-custom tbody tr:last-child td {
       border-bottom: none;
     }
 
-    .table-custom tbody tr:hover {
-      background-color: #f8fafc;
+    @media (min-width: 768px) {
+      .table-custom tbody tr {
+        transition: background-color 0.12s ease;
+      }
+      .table-custom tbody tr:hover td {
+        background-color: #f8fafc;
+      }
     }
 
-    /* ตารางปรับเป็นการ์ดอัตโนมัติบนจอมือถือ (< 768px) เพื่อไม่ต้องเลื่อนซ้าย-ขวาขณะใช้งาน */
+    /* ตารางปรับเป็นการ์ดแยกใบสวยงามอัตโนมัติบนจอมือถือ (< 768px) ไม่ต้องเลื่อนซ้าย-ขวา */
     @media (max-width: 767.98px) {
+      .surface-card.mobile-card-list {
+        background: transparent;
+        border: none;
+        box-shadow: none;
+        overflow: visible;
+      }
+
+      .surface-card.mobile-card-list > .table-responsive {
+        overflow: visible;
+      }
+
       .table-mobile-cards thead {
         display: none;
       }
+
       .table-mobile-cards,
-      .table-mobile-cards tbody,
-      .table-mobile-cards tbody tr {
+      .table-mobile-cards tbody {
         display: block;
         width: 100%;
         max-width: 100%;
       }
+
       .table-mobile-cards tbody tr {
-        padding: 0.9rem 0.9rem;
-        border-bottom: 1px solid var(--border-subtle);
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        padding: 1rem 1.05rem;
+        margin-bottom: 0.75rem;
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-lg);
         background: #ffffff;
+        box-shadow: var(--shadow-xs);
       }
+
       .table-mobile-cards tbody tr:last-child {
-        border-bottom: none;
+        margin-bottom: 0;
       }
+
       .table-mobile-cards tbody td {
         display: flex;
         align-items: flex-start;
         justify-content: space-between;
         gap: 0.75rem;
-        padding: 0.38rem 0 !important;
+        padding: 0.42rem 0 !important;
         border: none !important;
         text-align: right !important;
         min-width: 0 !important;
         white-space: normal !important;
       }
+
       .table-mobile-cards tbody td::before {
         content: attr(data-label);
         font-family: var(--font-heading);
@@ -523,93 +647,106 @@
         color: var(--ink-muted);
         text-align: left;
         flex-shrink: 0;
-        max-width: 42%;
+        max-width: 44%;
+        line-height: 1.45;
       }
+
       .table-mobile-cards tbody td.td-primary-row {
         display: block;
         text-align: left !important;
-        padding-bottom: 0.55rem !important;
+        padding-top: 0 !important;
+        padding-bottom: 0.6rem !important;
         margin-bottom: 0.35rem;
         border-bottom: 1px dashed var(--border-subtle) !important;
       }
+
       .table-mobile-cards tbody td.td-primary-row::before {
         display: none !important;
         content: none !important;
       }
+
       .table-mobile-cards tbody td.td-full-block {
         flex-direction: column;
         align-items: stretch;
         text-align: left !important;
-        gap: 0.35rem;
+        gap: 0.38rem;
       }
+
       .table-mobile-cards tbody td.td-full-block::before {
         max-width: 100%;
       }
+
       .table-mobile-cards tbody td.td-actions-row {
         display: grid !important;
         grid-auto-flow: column;
         grid-auto-columns: minmax(0, 1fr);
         align-items: stretch !important;
-        gap: 0.42rem !important;
+        gap: 0.45rem !important;
         width: 100%;
         max-width: 100%;
-        padding: 0.7rem 0 0.1rem 0 !important;
-        margin-top: 0.4rem;
+        padding: 0.75rem 0 0 0 !important;
+        margin-top: 0.45rem;
         border-top: 1px dashed var(--border-subtle) !important;
         text-align: center !important;
       }
+
       .table-mobile-cards tbody td.td-actions-row::before {
         display: none !important;
         content: none !important;
       }
+
       .table-mobile-cards tbody td.td-actions-row .btn {
         width: 100%;
         min-width: 0;
         margin: 0 !important;
         min-height: 42px;
-        padding: 0.45rem 0.4rem !important;
+        padding: 0.48rem 0.45rem !important;
         font-size: 0.82rem;
         font-weight: 600;
-        line-height: 1.2;
-        gap: 0.3rem;
+        line-height: 1.3;
+        gap: 0.32rem;
         white-space: nowrap !important;
         border-radius: 10px;
       }
+
       .table-mobile-cards tbody td.td-actions-row .btn-outline-primary {
         color: #1d4ed8;
-        border-color: #93c5fd;
+        border-color: #bfdbfe;
         background-color: #eff6ff;
       }
+
       .table-mobile-cards tbody td.td-actions-row .btn-outline-warning {
         color: #b45309;
-        border-color: #fcd34d;
+        border-color: #fde68a;
         background-color: #fffbeb;
       }
+
       .table-mobile-cards tbody td.td-actions-row .btn-outline-danger {
         color: #dc2626;
-        border-color: #fca5a5;
+        border-color: #fecaca;
         background-color: #fef2f2;
       }
     }
 
-    /* บนจอมือถือแนวตั้ง (< 480px): จัดไอคอนอยู่ด้านบนและข้อความอยู่ด้านล่างในปุ่มขนาดเท่ากัน เพื่อให้แสดงครบทุกตัวอักษรแม้ตั้งค่าฟอนต์ใหญ่ */
-    @media (max-width: 479.98px) {
+    /* บนจอมือถือแนวตั้งขนาดเล็ก (< 440px): จัดไอคอนและข้อความให้ไม่เบียดกันแม้ตั้งค่าฟอนต์ใหญ่ */
+    @media (max-width: 439.98px) {
       .table-mobile-cards tbody td.td-actions-row .btn {
         flex-direction: column;
         justify-content: center;
         align-items: center;
         min-height: 52px;
-        padding: 0.42rem 0.2rem !important;
+        padding: 0.42rem 0.25rem !important;
         font-size: 0.78rem;
         gap: 0.2rem;
       }
+
       .table-mobile-cards tbody td.td-actions-row .btn i {
         font-size: 1.05rem;
         line-height: 1;
       }
     }
 
-    /* ตารางตัวเลขสรุปแผนกบนจอมือถือ: ล็อกคอลัมน์ชื่อแผนกด้านซ้าย */
+    /* ตารางสรุปแผนก: ล็อกคอลัมน์ชื่อแผนกด้านซ้ายเมื่อเลื่อนบนจอเล็ก */
     .unit-summary-table th:first-child,
     .unit-summary-table td:first-child {
       position: sticky;
@@ -625,27 +762,30 @@
 
     .num-pill {
       display: inline-block;
-      min-width: 32px;
-      padding: 0.2rem 0.55rem;
+      min-width: 34px;
+      padding: 0.22rem 0.6rem;
       border-radius: 50rem;
       font-family: var(--font-heading);
       font-weight: 600;
       font-size: 0.84rem;
+      line-height: 1.35;
       text-align: center;
+      font-variant-numeric: tabular-nums;
     }
 
     .person-chip {
       display: inline-flex;
       align-items: center;
-      gap: 0.3rem;
+      gap: 0.35rem;
       background: #f8fafc;
       border: 1px solid #e2e8f0;
       color: #334155;
       border-radius: 50rem;
-      padding: 0.24rem 0.7rem;
+      padding: 0.28rem 0.75rem;
       font-size: 0.85rem;
       font-weight: 500;
-      margin: 0.15rem 0.2rem 0.15rem 0;
+      line-height: 1.4;
+      margin: 0.18rem 0.22rem 0.18rem 0;
     }
 
     /* ===== WFH Matrix Table ===== */
@@ -667,7 +807,7 @@
       vertical-align: middle;
       text-align: center;
       font-size: 0.86rem;
-      padding: 0.65rem 0.5rem;
+      padding: 0.68rem 0.55rem;
       border-bottom: 1px solid var(--border-subtle);
       border-right: 1px solid #f1f5f9;
     }
@@ -680,20 +820,29 @@
       color: #334155;
       font-family: var(--font-heading);
       font-weight: 600;
-      min-width: 88px;
+      min-width: 92px;
       box-shadow: 0 1px 0 var(--border-subtle);
     }
 
     .wfh-table th.name-col,
     .wfh-table td.name-col {
       text-align: left;
-      min-width: 155px;
-      max-width: 220px;
+      min-width: 165px;
+      max-width: 240px;
       position: sticky;
       left: 0;
       z-index: 2;
       background-color: #ffffff;
       border-right: 2px solid var(--border-subtle);
+      box-shadow: 3px 0 8px rgba(15, 23, 42, 0.03);
+    }
+
+    @media (max-width: 575.98px) {
+      .wfh-table th.name-col,
+      .wfh-table td.name-col {
+        min-width: 145px;
+        max-width: 175px;
+      }
     }
 
     .wfh-table thead th.name-col {
@@ -708,6 +857,7 @@
       z-index: 2;
       border-top: 2px solid var(--border-subtle);
       font-family: var(--font-heading);
+      font-variant-numeric: tabular-nums;
     }
 
     .wfh-table tfoot td.name-col {
@@ -724,28 +874,28 @@
     }
 
     .cell-btn {
-      width: 40px;
-      height: 40px;
-      min-height: 40px !important;
+      width: 42px;
+      height: 42px;
+      min-height: 42px !important;
       padding: 0 !important;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      border-radius: 10px;
-      font-size: 1.05rem;
+      border-radius: 11px;
+      font-size: 1.08rem;
       transition: all 0.15s ease;
     }
 
     .cell-btn.is-wfh {
-      background-color: #0284c7;
-      color: #fff;
-      border-color: #0284c7;
+      background-color: var(--brand-sky);
+      color: #ffffff;
+      border-color: var(--brand-sky);
       box-shadow: 0 2px 6px rgba(2, 132, 199, 0.28);
     }
 
     .cell-btn.is-wfh:hover {
       background-color: #0369a1;
-      color: #fff;
+      color: #ffffff;
     }
 
     .cell-btn.is-off {
@@ -766,8 +916,9 @@
 
     .cell-badge {
       font-family: var(--font-heading);
-      font-size: 0.74rem;
-      padding: 0.25rem 0.5rem;
+      font-size: 0.75rem;
+      line-height: 1.4;
+      padding: 0.28rem 0.55rem;
       border-radius: 8px;
       display: inline-block;
       white-space: nowrap;
@@ -779,11 +930,12 @@
       padding: 0.55rem 0.95rem;
       font-size: 0.9rem;
       font-weight: 500;
+      line-height: 1.4;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.35rem;
-      transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+      gap: 0.38rem;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease, border-color 0.14s ease;
     }
 
     .btn:active:not(:disabled) {
@@ -791,61 +943,81 @@
     }
 
     .btn-sm {
-      border-radius: 9px;
-      padding: 0.45rem 0.78rem;
+      border-radius: 10px;
+      padding: 0.45rem 0.82rem;
       font-size: 0.85rem;
-      min-height: 38px;
+      min-height: 40px;
     }
 
-    .form-control, .form-select {
+    .form-label {
+      line-height: 1.45;
+    }
+
+    .form-control,
+    .form-select {
       border-radius: 11px;
-      padding: 0.58rem 0.85rem;
+      padding: 0.56rem 0.85rem;
       font-size: 0.95rem;
+      line-height: 1.45;
       border: 1.5px solid var(--border-color);
       color: var(--ink-main);
       background-color: #ffffff;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
-    .form-control-sm, .form-select-sm {
+    .form-select {
+      padding-right: 2.25rem;
+    }
+
+    .form-control-sm,
+    .form-select-sm {
       border-radius: 10px;
-      padding: 0.48rem 0.75rem;
+      padding: 0.46rem 0.78rem;
       font-size: 0.9rem;
       min-height: 40px;
     }
 
-    /* ป้องกัน iOS Safari / LINE LIFF ซูมหน้าจออัตโนมัติบนจอมือถือ และเพิ่มขนาดปุ่มให้กดง่าย */
+    .form-select-sm {
+      padding-right: 2.15rem;
+    }
+
+    /* ป้องกัน iOS Safari / LINE LIFF ซูมหน้าจออัตโนมัติบนจอมือถือ และเพิ่มพื้นที่กดให้ใช้งานถนัดมือ */
     @media (max-width: 767.98px) {
-      .form-control, .form-select,
-      .form-control-sm, .form-select-sm {
+      .form-control,
+      .form-select,
+      .form-control-sm,
+      .form-select-sm {
         font-size: 16px !important;
         min-height: 44px;
       }
       .btn-sm {
-        min-height: 42px;
-        padding: 0.5rem 0.85rem;
+        min-height: 44px;
+        padding: 0.5rem 0.88rem;
       }
     }
 
-    .form-control:focus, .form-select:focus {
+    .form-control:focus,
+    .form-select:focus {
       border-color: var(--brand-primary);
-      box-shadow: 0 0 0 3.5px rgba(29, 78, 216, 0.15);
+      box-shadow: 0 0 0 3.5px rgba(29, 78, 216, 0.14);
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, #1e40af 0%, #2563eb 100%);
-      border: none;
+      background: linear-gradient(135deg, var(--brand-dark) 0%, var(--brand-bright) 100%);
+      border: 1px solid transparent;
       color: #ffffff;
       font-weight: 600;
       box-shadow: 0 3px 10px rgba(37, 99, 235, 0.22);
     }
 
     .btn-primary:hover {
-      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+      background: linear-gradient(135deg, var(--brand-navy) 0%, var(--brand-primary) 100%);
+      color: #ffffff;
     }
 
     .btn-success {
       background: linear-gradient(135deg, #15803d 0%, #16a34a 100%);
-      border: none;
+      border: 1px solid transparent;
       color: #ffffff;
       font-weight: 600;
       box-shadow: 0 3px 10px rgba(21, 128, 61, 0.22);
@@ -853,6 +1025,7 @@
 
     .btn-success:hover {
       background: linear-gradient(135deg, #166534 0%, #15803d 100%);
+      color: #ffffff;
     }
 
     .btn-outline-warning {
@@ -868,6 +1041,11 @@
       background-color: #fef3c7 !important;
     }
 
+    .badge {
+      line-height: 1.35;
+      font-weight: 600;
+    }
+
     /* ===== Search Input Wrapper ===== */
     .search-input-wrap {
       position: relative;
@@ -875,12 +1053,12 @@
     }
 
     .search-input-wrap .form-control {
-      padding-left: 2.35rem;
+      padding-left: 2.4rem;
     }
 
     .search-input-icon {
       position: absolute;
-      left: 0.85rem;
+      left: 0.88rem;
       top: 50%;
       transform: translateY(-50%);
       color: var(--ink-muted);
@@ -888,7 +1066,7 @@
       font-size: 0.95rem;
     }
 
-    /* ===== Inline Switch & Filter Controls (ป้องกันปุ่มสวิตช์ซ้อนทับช่องเลือกด้านซ้าย) ===== */
+    /* ===== Inline Switch & Filter Controls ===== */
     .unit-filter-select {
       width: 100%;
     }
@@ -896,16 +1074,16 @@
     @media (min-width: 576px) {
       .unit-filter-select {
         width: auto;
-        min-width: 170px;
-        max-width: 230px;
+        min-width: 175px;
+        max-width: 240px;
       }
     }
 
     .form-check.form-switch.switch-inline {
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
-      padding: 0.42rem 0.8rem !important;
+      gap: 0.55rem;
+      padding: 0.42rem 0.85rem !important;
       margin: 0 !important;
       background: var(--surface-subtle);
       border: 1px solid var(--border-subtle);
@@ -925,33 +1103,78 @@
       float: none !important;
       flex-shrink: 0;
       cursor: pointer;
-      width: 2.2em;
-      height: 1.15em;
+      width: 2.25em;
+      height: 1.18em;
     }
 
     .form-check.form-switch.switch-inline .form-check-label {
       margin: 0;
       cursor: pointer;
       user-select: none;
-      line-height: 1.25;
+      line-height: 1.35;
+    }
+
+    /* ===== Role Option Cards inside Modal ===== */
+    .role-option-grid {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: 0.5rem;
+    }
+
+    @media (min-width: 576px) {
+      .role-option-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .role-option-card {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.55rem 0.8rem;
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      background: var(--surface-subtle);
+      margin: 0;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .role-option-card:has(.form-check-input:checked) {
+      background: var(--brand-light);
+      border-color: #93c5fd;
+    }
+
+    .role-option-card .form-check-input {
+      margin: 0;
+      float: none;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .role-option-card .form-check-label {
+      cursor: pointer;
+      line-height: 1.4;
+      width: 100%;
     }
 
     /* ===== Flatpickr Thai Date Input Enhancement ===== */
     .flatpickr-input[readonly] {
       background-color: #ffffff !important;
       cursor: pointer;
-      padding-right: 2.35rem !important;
+      width: 100%;
+      padding-right: 2.4rem !important;
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%231d4ed8' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h1V.5a.5.5 0 0 1 .5-.5M1 4v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V4z'/%3E%3C/svg%3E");
       background-repeat: no-repeat;
-      background-position: right 0.75rem center;
+      background-position: right 0.78rem center;
       background-size: 15px 15px;
     }
 
     .flatpickr-calendar {
       z-index: 1085 !important;
-      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.18) !important;
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.18) !important;
       border-color: var(--border-subtle) !important;
       border-radius: 14px !important;
+      font-family: var(--font-heading) !important;
     }
 
     @media (max-width: 575.98px) {
@@ -968,6 +1191,15 @@
     }
 
     /* ===== Modal Mobile & Desktop Polish ===== */
+    .modal-content {
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+    }
+
+    .modal-header {
+      background: var(--surface-subtle);
+    }
+
     .modal-dialog-scrollable .modal-content {
       max-height: calc(100vh - 1rem);
       max-height: calc(100dvh - 1rem);
@@ -977,32 +1209,43 @@
       .modal-dialog {
         margin: 0.5rem;
       }
-      .modal-content {
-        border-radius: 18px !important;
-      }
       .modal-footer {
-        padding-bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px)) !important;
+        padding-bottom: calc(0.85rem + env(safe-area-inset-bottom, 0px)) !important;
       }
+    }
+
+    /* ===== Form Section Divider ===== */
+    .form-section-title {
+      font-family: var(--font-heading);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--brand-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding-bottom: 0.55rem;
+      margin-bottom: 0.9rem;
+      border-bottom: 1px solid var(--border-subtle);
     }
 
     /* ===== Empty State ===== */
     .empty-state {
-      padding: 2.75rem 1.25rem;
+      padding: 3rem 1.25rem;
       text-align: center;
       color: var(--ink-muted);
     }
 
     .empty-state-icon {
-      width: 56px;
-      height: 56px;
+      width: 60px;
+      height: 60px;
       border-radius: 50%;
-      background: #f1f5f9;
-      color: #64748b;
+      background: var(--brand-light);
+      color: var(--brand-primary);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.5rem;
-      margin-bottom: 0.75rem;
+      font-size: 1.55rem;
+      margin-bottom: 0.85rem;
     }
   </style>
 </head>
@@ -1016,14 +1259,15 @@
           <i class="bi bi-shield-lock-fill"></i>
         </span>
         <div class="min-w-0">
-          <span class="navbar-brand mb-0 h6 fw-bold d-block lh-sm me-0">ธุรการ กปส.</span>
-          <small class="text-white-50 d-none d-sm-block" style="font-size: 0.76rem;">ระบบบริหารจัดการกำลังพล กองประชาสัมพันธ์</small>
+          <h1 class="brand-title text-truncate">ธุรการ กปส.</h1>
+          <span class="brand-subtitle text-truncate">ระบบบริหารจัดการกำลังพล กองประชาสัมพันธ์</span>
         </div>
       </div>
 
       <div class="header-actions">
-        <button type="button" id="myPageBtn" class="btn btn-light btn-sm rounded-pill px-3 d-none">
-          <i class="bi bi-house-door-fill"></i><span id="myPageLabel">หน้าของฉัน</span>
+        <button type="button" id="myPageBtn" class="btn btn-light btn-sm rounded-pill d-none">
+          <i class="bi bi-house-door-fill"></i>
+          <span id="myPageLabel">หน้าของฉัน</span>
         </button>
         <div class="user-pill">
           <i class="bi bi-person-circle flex-shrink-0"></i>
@@ -1096,26 +1340,29 @@
       <!-- แท็บที่ 1: ยอดกำลังพล -->
       <section id="pane-strength" class="pane">
         <div class="control-bar mb-3 mb-lg-4">
-          <div class="row g-2 align-items-center justify-content-between">
-            <div class="col-12 col-md-auto">
-              <div class="d-flex align-items-center gap-2">
-                <i class="bi bi-calendar2-check text-primary fs-5 flex-shrink-0"></i>
+          <div class="row g-3 align-items-center justify-content-between">
+            <div class="col-12 col-lg-auto">
+              <div class="d-flex align-items-center gap-3">
+                <span class="section-icon-badge" aria-hidden="true">
+                  <i class="bi bi-calendar2-check"></i>
+                </span>
                 <div>
                   <div class="fw-bold text-dark lh-sm">รายงานยอดกำลังพลประจำวัน</div>
-                  <div class="text-muted small">ตรวจสอบยอดปฏิบัติงาน ณ ที่ตั้ง นอกที่ตั้ง และรายการลาประจำวัน</div>
+                  <div class="text-muted small mt-1">ตรวจสอบยอดปฏิบัติงาน ณ ที่ตั้ง นอกที่ตั้ง และรายการลาประจำวัน</div>
                 </div>
               </div>
             </div>
-            <div class="col-12 col-md-auto mt-2 mt-md-0">
-              <div class="row g-2 align-items-center">
-                <div class="col-12 col-sm-7 col-md-auto" style="min-width: 175px;">
+            <div class="col-12 col-lg-auto">
+              <div class="d-flex flex-wrap flex-sm-nowrap align-items-center gap-2">
+                <div class="w-100 flex-sm-grow-1" style="min-width: 175px;">
                   <input type="date" id="stDate" class="form-control form-control-sm" aria-label="เลือกวันที่">
                 </div>
-                <div class="col-12 col-sm-5 col-md-auto">
-                  <button type="button" id="stGo" class="btn btn-primary btn-sm w-100 px-3">
-                    <i class="bi bi-search"></i> แสดงข้อมูล
-                  </button>
-                </div>
+                <button type="button" id="stGo" class="btn btn-primary btn-sm flex-grow-1 flex-sm-grow-0 text-nowrap px-3">
+                  <i class="bi bi-search"></i> แสดงข้อมูล
+                </button>
+                <button type="button" id="stCopy" class="btn btn-outline-primary btn-sm flex-grow-1 flex-sm-grow-0 text-nowrap px-3" disabled>
+                  <i class="bi bi-copy"></i> คัดลอกสรุปยอด
+                </button>
               </div>
             </div>
           </div>
@@ -1126,13 +1373,13 @@
       <!-- แท็บที่ 2: ตาราง WFH -->
       <section id="pane-wfh" class="pane">
         <div class="control-bar mb-3 mb-lg-4">
-          <div class="row g-2 align-items-end justify-content-between">
+          <div class="row g-3 align-items-end justify-content-between">
             <div class="col-12 col-md-auto">
               <label for="wfhDate" class="form-label small text-muted fw-semibold mb-1 d-block">
                 <i class="bi bi-calendar-week text-primary me-1"></i>เลือกสัปดาห์ (วันจันทร์)
               </label>
               <div class="row g-2">
-                <div class="col-12 col-sm-7 col-md-auto" style="min-width: 175px;">
+                <div class="col-12 col-sm-7 col-md-auto" style="min-width: 185px;">
                   <input type="date" id="wfhDate" class="form-control form-control-sm">
                 </div>
                 <div class="col-12 col-sm-5 col-md-auto">
@@ -1142,7 +1389,7 @@
                 </div>
               </div>
             </div>
-            <div class="col-12 col-md-auto text-md-end mt-2 mt-md-0">
+            <div class="col-12 col-md-auto text-md-end">
               <button type="button" id="wfhSave" class="btn btn-success btn-sm w-100 w-md-auto px-3">
                 <i class="bi bi-save"></i> บันทึกการเปลี่ยนแปลง
               </button>
@@ -1180,11 +1427,11 @@
       <!-- แท็บที่ 4: วันหยุด -->
       <section id="pane-holiday" class="pane">
         <div class="control-bar mb-3 mb-lg-4">
-          <div class="row g-2 align-items-end justify-content-between">
+          <div class="row g-3 align-items-end justify-content-between">
             <div class="col-12 col-md-auto">
               <label for="holYear" class="form-label small text-muted fw-semibold mb-1 d-block">ปี พ.ศ.</label>
               <div class="row g-2">
-                <div class="col-7 col-sm-auto" style="min-width: 145px;">
+                <div class="col-7 col-sm-auto" style="min-width: 150px;">
                   <select id="holYear" class="form-select form-select-sm"></select>
                 </div>
                 <div class="col-5 col-sm-auto">
@@ -1194,7 +1441,7 @@
                 </div>
               </div>
             </div>
-            <div class="col-12 col-md-auto d-flex flex-wrap align-items-end gap-2 mt-2 mt-md-0">
+            <div class="col-12 col-md-auto d-flex flex-wrap align-items-end gap-2">
               <button type="button" id="holSyncBtn" class="btn btn-outline-primary btn-sm flex-grow-1 flex-md-grow-0 px-3">
                 <i class="bi bi-cloud-download"></i> ซิงค์ปฏิทิน
               </button>
@@ -1211,12 +1458,14 @@
       <section id="pane-unit" class="pane">
         <div class="control-bar mb-3 mb-lg-4">
           <div class="d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center gap-3">
-            <div>
-              <h6 class="fw-bold mb-1 text-dark d-flex align-items-center gap-2">
-                <i class="bi bi-building-gear text-primary fs-5"></i>
-                <span>เกณฑ์ขั้นต่ำ ณ ที่ตั้งของแต่ละแผนก</span>
-              </h6>
-              <div class="small text-muted">กำหนดเงื่อนไขเพื่อแจ้งเตือนเมื่อจำนวนคนปฏิบัติงาน ณ ที่ตั้งต่ำกว่าเกณฑ์</div>
+            <div class="d-flex align-items-center gap-3">
+              <span class="section-icon-badge" aria-hidden="true">
+                <i class="bi bi-building-gear"></i>
+              </span>
+              <div>
+                <h6 class="fw-bold mb-1 text-dark">เกณฑ์ขั้นต่ำ ณ ที่ตั้งของแต่ละแผนก</h6>
+                <div class="small text-muted">กำหนดเงื่อนไขเพื่อแจ้งเตือนเมื่อจำนวนคนปฏิบัติงาน ณ ที่ตั้งต่ำกว่าเกณฑ์</div>
+              </div>
             </div>
             <button type="button" id="unitSaveBtn" class="btn btn-success btn-sm px-3 w-100 w-sm-auto text-nowrap">
               <i class="bi bi-save"></i> บันทึกเกณฑ์
@@ -1236,7 +1485,7 @@
                 <input type="text" id="personSearch" class="form-control form-control-sm" placeholder="ค้นหาชื่อ, เลขประจำตัว, ตำแหน่ง...">
               </div>
             </div>
-            <div class="col-12 col-lg-8 d-flex flex-wrap align-items-center justify-content-lg-end gap-2 gap-sm-3 mt-2 mt-lg-0">
+            <div class="col-12 col-lg-8 d-flex flex-wrap align-items-center justify-content-lg-end gap-2 mt-2 mt-lg-0">
               <select id="personUnitFilter" class="form-select form-select-sm unit-filter-select">
                 <option value="">ทุกแผนก</option>
               </select>
@@ -1256,8 +1505,15 @@
       <!-- แท็บที่ 7: รักษาราชการแทน -->
       <section id="pane-deleg" class="pane">
         <div class="surface-card p-3 p-md-4 mb-3 mb-lg-4">
-          <h6 class="fw-bold mb-1"><i class="bi bi-person-check-fill me-1 text-primary"></i>ตั้งผู้รักษาราชการแทน</h6>
-          <div class="small text-muted mb-3">ใช้เมื่อผู้อนุมัติ (หัวหน้าแผนก รอง ผอ. หรือ ผอ.กอง) ไม่อยู่ ผู้รักษาการจะพิจารณาใบลาแทนได้ตามช่วงวันที่ตั้ง และระบบจะแจ้ง ผอ.กอง ทุกครั้ง</div>
+          <div class="d-flex align-items-start gap-3 mb-3">
+            <span class="section-icon-badge" aria-hidden="true">
+              <i class="bi bi-person-check-fill"></i>
+            </span>
+            <div>
+              <h6 class="fw-bold mb-1 text-dark">ตั้งผู้รักษาราชการแทน</h6>
+              <div class="small text-muted">ใช้เมื่อผู้อนุมัติ (หัวหน้าแผนก รอง ผอ. หรือ ผอ.กอง) ไม่อยู่ ผู้รักษาการจะพิจารณาใบลาแทนได้ตามช่วงวันที่ตั้ง และระบบจะแจ้ง ผอ.กอง ทุกครั้ง</div>
+            </div>
+          </div>
           <div class="row g-3">
             <div class="col-12 col-md-6">
               <label for="dgFrom" class="form-label small fw-bold text-secondary">ผู้ถูกแทน (ผู้อนุมัติที่ไม่อยู่)</label>
@@ -1280,7 +1536,7 @@
               <input type="text" id="dgNote" class="form-control form-control-sm" maxlength="200" placeholder="เช่น คำสั่ง กปส. ที่ ...">
             </div>
           </div>
-          <div class="text-end mt-3">
+          <div class="text-end mt-3 pt-1">
             <button type="button" id="dgSaveBtn" class="btn btn-primary btn-sm px-4 w-100 w-sm-auto">
               <i class="bi bi-check2-circle"></i> บันทึก
             </button>
@@ -1294,15 +1550,21 @@
   <!-- Modal จัดการข้อมูลบุคลากร -->
   <div class="modal fade" id="personModal" tabindex="-1" data-bs-focus="false" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
-      <div class="modal-content border-0 shadow-lg rounded-4">
+      <div class="modal-content border-0 shadow-lg">
         <div class="modal-header border-bottom px-4 py-3">
-          <h5 class="modal-title fw-bold" id="personModalTitle">ข้อมูลบุคลากร</h5>
+          <h5 class="modal-title fw-bold d-flex align-items-center gap-2">
+            <i class="bi bi-person-vcard text-primary"></i>
+            <span id="personModalTitle">ข้อมูลบุคลากร</span>
+          </h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="ปิด"></button>
         </div>
         <div class="modal-body px-3 px-sm-4 py-3">
           <input type="hidden" id="pFormPid">
 
-          <h6 class="fw-bold text-primary border-bottom pb-2 mb-3"><i class="bi bi-person-lines-fill me-1"></i> 1. ข้อมูลส่วนบุคคล</h6>
+          <div class="form-section-title">
+            <i class="bi bi-person-lines-fill"></i>
+            <span>1. ข้อมูลส่วนบุคคล</span>
+          </div>
           <div class="row g-2 mb-3">
             <div class="col-12 col-sm-3">
               <label for="pFormTitle" class="form-label small fw-bold text-secondary">คำนำหน้า/ยศ</label>
@@ -1317,7 +1579,6 @@
               <input type="text" id="pFormLastName" class="form-control form-control-sm" required>
             </div>
           </div>
-
           <div class="row g-2 mb-3">
             <div class="col-12 col-sm-4">
               <label for="pFormCode" class="form-label small fw-bold text-secondary">เลขประจำตัว (10 หลัก)</label>
@@ -1336,7 +1597,10 @@
             </div>
           </div>
 
-          <h6 class="fw-bold text-primary border-bottom pb-2 mb-3 mt-4"><i class="bi bi-building me-1"></i> 2. การทำงานและสังกัด</h6>
+          <div class="form-section-title mt-4">
+            <i class="bi bi-building"></i>
+            <span>2. การทำงานและสังกัด</span>
+          </div>
           <div class="row g-2 mb-3">
             <div class="col-12 col-sm-4">
               <label for="pFormUnit" class="form-label small fw-bold text-secondary">แผนก/สังกัด</label>
@@ -1351,8 +1615,7 @@
               <input type="text" id="pFormPosition" class="form-control form-control-sm">
             </div>
           </div>
-
-          <div class="row g-2 mb-3">
+          <div class="row g-2 mb-3 align-items-end">
             <div class="col-12 col-sm-4">
               <label for="pFormStart" class="form-label small fw-bold text-secondary">วันบรรจุรับราชการ</label>
               <input type="date" id="pFormStart" class="form-control form-control-sm">
@@ -1361,39 +1624,41 @@
               <label for="pFormWfhGroup" class="form-label small fw-bold text-secondary">กลุ่ม WFH</label>
               <input type="text" id="pFormWfhGroup" class="form-control form-control-sm" placeholder="เช่น A หรือ B" maxlength="5">
             </div>
-            <div class="col-12 col-sm-4 d-flex align-items-center mt-2 mt-sm-0">
-              <div class="form-check form-switch mt-sm-3">
+            <div class="col-12 col-sm-4">
+              <div class="form-check form-switch switch-inline w-100">
                 <input class="form-check-input" type="checkbox" id="pFormActive" checked>
-                <label class="form-check-label small fw-bold" for="pFormActive">เปิดใช้งานในระบบ</label>
+                <label class="form-check-label small fw-bold text-dark" for="pFormActive">เปิดใช้งานในระบบ</label>
               </div>
             </div>
           </div>
 
-          <h6 class="fw-bold text-primary border-bottom pb-2 mb-3 mt-4"><i class="bi bi-shield-lock me-1"></i> 3. บทบาทและวันลาสะสม</h6>
+          <div class="form-section-title mt-4">
+            <i class="bi bi-shield-lock"></i>
+            <span>3. บทบาทและวันลาสะสม</span>
+          </div>
           <div class="mb-3">
             <label class="form-label small fw-bold text-secondary d-block mb-1">บทบาทและสิทธิ์พิเศษ</label>
             <div id="pFormRoleNote" class="small text-muted mb-2">หัวหน้าแผนกกำหนดที่ช่อง head_pid ในชีต Units (สายอนุมัติอ่านจากช่องนั้น) · ถอดหรือปิดใช้งานผู้ดูแลระบบคนสุดท้ายไม่ได้</div>
-            <div id="pFormRoleLocked" class="small text-warning-emphasis mb-2 d-none">บทบาทกำหนดได้เฉพาะผู้ดูแลระบบ (ADMIN)</div>
-            <div class="d-flex flex-wrap gap-3 pt-1">
-              <div class="form-check">
+            <div id="pFormRoleLocked" class="small text-warning-emphasis bg-warning-subtle border border-warning-subtle rounded-3 px-3 py-2 mb-2 d-none">บทบาทกำหนดได้เฉพาะผู้ดูแลระบบ (ADMIN)</div>
+            <div class="role-option-grid pt-1">
+              <div class="role-option-card">
                 <input class="form-check-input role-check" type="checkbox" value="DEPUTY" id="roleDeputy">
-                <label class="form-check-label small" for="roleDeputy">รอง ผอ.กอง (DEPUTY)</label>
+                <label class="form-check-label small fw-medium" for="roleDeputy">รอง ผอ.กอง (DEPUTY)</label>
               </div>
-              <div class="form-check">
+              <div class="role-option-card">
                 <input class="form-check-input role-check" type="checkbox" value="DIRECTOR" id="roleDirector">
-                <label class="form-check-label small" for="roleDirector">ผอ.กอง (DIRECTOR)</label>
+                <label class="form-check-label small fw-medium" for="roleDirector">ผอ.กอง (DIRECTOR)</label>
               </div>
-              <div class="form-check">
+              <div class="role-option-card">
                 <input class="form-check-input role-check" type="checkbox" value="HR" id="roleHr">
-                <label class="form-check-label small" for="roleHr">ธุรการ (HR)</label>
+                <label class="form-check-label small fw-medium" for="roleHr">ธุรการ (HR)</label>
               </div>
-              <div class="form-check">
+              <div class="role-option-card">
                 <input class="form-check-input role-check" type="checkbox" value="ADMIN" id="roleAdmin">
-                <label class="form-check-label small" for="roleAdmin">ผู้ดูแลระบบ (ADMIN)</label>
+                <label class="form-check-label small fw-medium" for="roleAdmin">ผู้ดูแลระบบ (ADMIN)</label>
               </div>
             </div>
           </div>
-
           <div class="row g-2 mb-1">
             <div class="col-12 col-sm-6">
               <label for="pFormCarried" class="form-label small fw-bold text-secondary">วันลาพักผ่อนสะสมยกมา (ปีนี้)</label>
@@ -1413,7 +1678,9 @@
         </div>
         <div class="modal-footer border-top px-4 py-3">
           <button type="button" class="btn btn-light btn-sm px-3 flex-grow-1 flex-sm-grow-0" data-bs-dismiss="modal">ยกเลิก</button>
-          <button type="button" class="btn btn-primary btn-sm px-4 flex-grow-1 flex-sm-grow-0" id="personSaveBtn">บันทึกข้อมูล</button>
+          <button type="button" class="btn btn-primary btn-sm px-4 flex-grow-1 flex-sm-grow-0" id="personSaveBtn">
+            <i class="bi bi-check2-circle"></i> บันทึกข้อมูล
+          </button>
         </div>
       </div>
     </div>
@@ -1422,7 +1689,7 @@
   <!-- Modal สถานะพิเศษ -->
   <div class="modal fade" id="dutyModal" tabindex="-1" data-bs-focus="false" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
-      <div class="modal-content border-0 shadow-lg rounded-4">
+      <div class="modal-content border-0 shadow-lg">
         <div class="modal-header border-bottom px-4 py-3">
           <h5 class="modal-title fw-bold d-flex align-items-center gap-2">
             <i class="bi bi-journal-plus text-primary"></i>
@@ -1465,7 +1732,9 @@
         </div>
         <div class="modal-footer border-top px-4 py-3">
           <button type="button" class="btn btn-light btn-sm px-3 flex-grow-1 flex-sm-grow-0" data-bs-dismiss="modal">ยกเลิก</button>
-          <button type="button" class="btn btn-primary btn-sm px-4 flex-grow-1 flex-sm-grow-0" id="dSaveBtn">บันทึก</button>
+          <button type="button" class="btn btn-primary btn-sm px-4 flex-grow-1 flex-sm-grow-0" id="dSaveBtn">
+            <i class="bi bi-check2-circle"></i> บันทึก
+          </button>
         </div>
       </div>
     </div>
@@ -1474,9 +1743,12 @@
   <!-- Modal วันหยุด -->
   <div class="modal fade" id="holModal" tabindex="-1" data-bs-focus="false" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
-      <div class="modal-content border-0 shadow-lg rounded-4">
+      <div class="modal-content border-0 shadow-lg">
         <div class="modal-header border-bottom px-4 py-3">
-          <h5 class="modal-title fw-bold" id="holModalTitle">เพิ่มวันหยุด</h5>
+          <h5 class="modal-title fw-bold d-flex align-items-center gap-2">
+            <i class="bi bi-calendar-plus text-primary"></i>
+            <span id="holModalTitle">เพิ่มวันหยุด</span>
+          </h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="ปิด"></button>
         </div>
         <div class="modal-body px-3 px-sm-4 py-3">
@@ -1496,7 +1768,9 @@
         </div>
         <div class="modal-footer border-top px-4 py-3">
           <button type="button" class="btn btn-light btn-sm px-3 flex-grow-1 flex-sm-grow-0" data-bs-dismiss="modal">ยกเลิก</button>
-          <button type="button" class="btn btn-primary btn-sm px-4 flex-grow-1 flex-sm-grow-0" id="holSaveBtn">บันทึก</button>
+          <button type="button" class="btn btn-primary btn-sm px-4 flex-grow-1 flex-sm-grow-0" id="holSaveBtn">
+            <i class="bi bi-check2-circle"></i> บันทึก
+          </button>
         </div>
       </div>
     </div>
@@ -1505,7 +1779,7 @@
   <!-- Modal แจ้งเตือนและยืนยัน -->
   <div class="modal fade" id="sysDialogModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-sm">
-      <div class="modal-content border-0 shadow-lg rounded-4">
+      <div class="modal-content border-0 shadow-lg">
         <div class="modal-body p-4 text-center">
           <div id="sysDialogIcon" class="mb-2 fs-2 text-primary">
             <i class="bi bi-info-circle-fill"></i>
@@ -1714,8 +1988,10 @@
       if (name === 'strength' && !$('stOut').dataset.loaded) loadStrength();
       if (name === 'wfh' && !$('wfhOut').dataset.loaded) { $('wfhDate').value = today(); loadWfh(); }
       if (name === 'duty' && !$('dutyOut').dataset.loaded) {
-        $('dutyFrom').value = today(); $('dutyTo').value = addDays(today(), 30);
-        loadDuty(); initDutyFormMeta();
+        $('dutyFrom').value = today();
+        $('dutyTo').value = addDays(today(), 30);
+        loadDuty();
+        initDutyFormMeta();
       }
       if (name === 'holiday' && !$('holOut').dataset.loaded) {
         const curYear = new Date().getFullYear();
@@ -1735,12 +2011,108 @@
     }
 
     // ===== แท็บที่ 1: ยอดกำลังพล =====
+    let LAST_STRENGTH = null;
+    let ST_COPY_TIMER = null;
+
+    function resetStrengthCopyBtn() {
+      const btn = $('stCopy');
+      if (!btn) return;
+      if (ST_COPY_TIMER) {
+        clearTimeout(ST_COPY_TIMER);
+        ST_COPY_TIMER = null;
+      }
+      btn.classList.remove('btn-success');
+      btn.classList.add('btn-outline-primary');
+      btn.innerHTML = '<i class="bi bi-copy"></i> คัดลอกสรุปยอด';
+    }
+
+    function buildStrengthSummaryText(s) {
+      if (!s) return '';
+      const w = s.unit_word || 'นาย';
+      const G = { ONSITE: 'ณ ที่ตั้ง', OUTSIDE: 'นอกที่ตั้ง', ABSENT: 'ไม่อยู่' };
+      const lines = [
+        'สรุปยอดกำลังพล กองประชาสัมพันธ์',
+        `${s.label || ''} (${s.workday ? 'วันทำงานปกติ' : 'วันหยุดราชการ'})`,
+        `• ยอดกำลังพลรวม: ${s.total} ${w}`,
+        `• ปฏิบัติงาน ณ ที่ตั้ง: ${s.groups ? s.groups.ONSITE : '-'} ${w}`,
+        `• ปฏิบัติงานนอกที่ตั้ง: ${s.groups ? s.groups.OUTSIDE : '-'} ${w}`,
+        `• ไม่อยู่ / ลา: ${s.groups ? s.groups.ABSENT : '-'} ${w}`
+      ];
+      if (Array.isArray(s.by_unit) && s.by_unit.length) {
+        lines.push('', 'สรุปแยกตามแผนก:');
+        s.by_unit.forEach(u => {
+          lines.push(`- ${u.name}: รวม ${u.total} (ณ ที่ตั้ง ${u.ONSITE} | นอกที่ตั้ง ${u.OUTSIDE} | ไม่อยู่ ${u.ABSENT})`);
+        });
+      }
+      if (Array.isArray(s.by_type) && s.by_type.length) {
+        lines.push('', 'รายละเอียดสถานะพิเศษประจำวัน:');
+        s.by_type.forEach(t => {
+          const grp = G[t.group] ? ` (${G[t.group]})` : '';
+          const cnt = Array.isArray(t.people) ? t.people.length : 0;
+          const names = Array.isArray(t.people) && t.people.length ? `: ${t.people.join(', ')}` : '';
+          lines.push(`- ${t.name} ${cnt} ${w}${grp}${names}`);
+        });
+      } else if (s.total !== '-') {
+        lines.push('', 'รายละเอียดสถานะพิเศษประจำวัน:', '- ไม่มีผู้มีสถานะพิเศษในวันนี้');
+      }
+      return lines.join('\n');
+    }
+
+    async function copyTextToClipboard(text) {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch (_) {}
+      }
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-9999px';
+      ta.style.left = '-9999px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      let ok = false;
+      try {
+        ok = document.execCommand('copy');
+      } catch (_) {
+        ok = false;
+      }
+      document.body.removeChild(ta);
+      return ok;
+    }
+
+    async function copyStrengthSummary() {
+      if (!LAST_STRENGTH) return;
+      const text = buildStrengthSummaryText(LAST_STRENGTH);
+      const ok = await copyTextToClipboard(text);
+      const btn = $('stCopy');
+      if (ok && btn) {
+        if (ST_COPY_TIMER) clearTimeout(ST_COPY_TIMER);
+        btn.classList.remove('btn-outline-primary');
+        btn.classList.add('btn-success');
+        btn.innerHTML = '<i class="bi bi-check2"></i> คัดลอกแล้ว';
+        ST_COPY_TIMER = setTimeout(resetStrengthCopyBtn, 2000);
+      } else {
+        await showAlert(text);
+      }
+    }
+
     async function loadStrength() {
       const out = $('stOut');
       out.dataset.loaded = '1';
+      LAST_STRENGTH = null;
+      resetStrengthCopyBtn();
+      if ($('stCopy')) $('stCopy').disabled = true;
       out.innerHTML = '<div class="surface-card text-center py-5"><div class="spinner-border text-primary" role="status"></div><div class="small text-muted mt-2">กำลังโหลด...</div></div>';
       try {
         const s = await api('strength.get', { date: $('stDate').value });
+        LAST_STRENGTH = s;
+        if ($('stCopy')) $('stCopy').disabled = false;
         const w = esc(s.unit_word);
         const G = { ONSITE: 'ณ ที่ตั้ง', OUTSIDE: 'นอกที่ตั้ง', ABSENT: 'ไม่อยู่' };
         const groupBadgeColor = {
@@ -1748,6 +2120,7 @@
           OUTSIDE: 'bg-primary-subtle text-primary-emphasis border-primary-subtle',
           ABSENT: 'bg-danger-subtle text-danger-emphasis border-danger-subtle'
         };
+
         const card = (t, n, c, icon) => `
           <div class="col-6 col-lg-3">
             <div class="stat-card stat-${c}">
@@ -1819,7 +2192,7 @@
                       </tbody>
                     </table>
                   </div>`
-                : '<div class="empty-state py-5"><div class="small">ไม่มีข้อมูลสรุปรายแผนก</div></div>'}
+                : '<div class="empty-state py-5"><div class="empty-state-icon"><i class="bi bi-buildings"></i></div><div class="small">ไม่มีข้อมูลสรุปรายแผนก</div></div>'}
               </div>
             </div>
           </div>`;
@@ -1860,7 +2233,6 @@
       out.dataset.loaded = '1';
       const d = WFH_DATA;
       updateWfhSaveButtonState();
-
       let html = '';
       if (d.warnings && d.warnings.length) {
         html += `<div class="alert alert-warning border-0 shadow-sm rounded-4 small mb-3">
@@ -1917,6 +2289,7 @@
         <td class="name-col ps-3 text-start">ยอด WFH / ณ ที่ตั้ง</td>
         ${d.summary.map(s => `<td><span class="text-info">${s.wfh}</span> / <span class="text-success">${s.onsite}</span></td>`).join('')}
       </tr></tfoot></table></div></div>`;
+
       out.innerHTML = html;
     }
 
@@ -1981,7 +2354,7 @@
             </div>`;
           return;
         }
-        out.innerHTML = `<div class="surface-card mb-4"><div class="table-responsive">
+        out.innerHTML = `<div class="surface-card mobile-card-list mb-4"><div class="table-responsive">
           <table class="table table-custom table-mobile-cards align-middle mb-0 small">
             <thead><tr><th class="ps-3">วันที่</th><th>กำลังพล</th><th>ราชการนอกที่ตั้ง</th><th>คำสั่ง / หมายเหตุ</th><th class="text-end pe-3">จัดการ</th></tr></thead>
             <tbody>
@@ -2083,7 +2456,7 @@
             </div>`;
           return;
         }
-        out.innerHTML = `<div class="surface-card mb-4"><div class="table-responsive">
+        out.innerHTML = `<div class="surface-card mobile-card-list mb-4"><div class="table-responsive">
           <table class="table table-custom table-mobile-cards align-middle mb-0 small">
             <thead><tr><th class="ps-3">วันที่</th><th>วัน</th><th>ชื่อวันหยุด</th><th>หมายเหตุ</th><th class="text-end pe-3">จัดการ</th></tr></thead>
             <tbody>
@@ -2147,12 +2520,12 @@
             </div>`;
           return;
         }
-        out.innerHTML = `<div class="surface-card mb-4"><div class="table-responsive">
+        out.innerHTML = `<div class="surface-card mobile-card-list mb-4"><div class="table-responsive">
           <table class="table table-custom table-mobile-cards align-middle mb-0 small">
             <thead><tr><th class="ps-3" style="min-width: 170px;">แผนก</th><th class="text-center" style="min-width: 115px;">กำลังพลทั้งหมด</th><th class="text-center" style="min-width: 175px;">รูปแบบเกณฑ์</th><th class="pe-3" style="min-width: 220px;">ค่าขั้นต่ำ (คน หรือ %)</th></tr></thead>
             <tbody>
               ${units.map(u => `
-                <tr data-unit="${esc(u.unit_id)}">
+                <tr data-unit="${esc(u.unit_id)}" data-members="${Number(u.members) || 0}">
                   <td class="ps-3 fw-bold text-dark td-primary-row">
                     <div class="d-flex align-items-center justify-content-between gap-2">
                       <span>${esc(u.name)}</span>
@@ -2182,9 +2555,9 @@
           const modeSel = tr.querySelector('.unit-mode');
           const valInp = tr.querySelector('.unit-val');
           const calcSpan = tr.querySelector('.calc-onsite');
-          const members = parseInt(tr.querySelector('.badge').textContent) || 0;
+          const members = parseInt(tr.dataset.members, 10) || 0;
           valInp.oninput = () => {
-            const v = parseInt(valInp.value) || 0;
+            const v = parseInt(valInp.value, 10) || 0;
             if (modeSel.value === 'PCT') {
               calcSpan.textContent = Math.ceil(members * v / 100);
             } else {
@@ -2202,7 +2575,7 @@
       const valInp = tr.querySelector('.unit-val');
       const lbl = tr.querySelector('.unit-unit-lbl');
       const calcSpan = tr.querySelector('.calc-onsite');
-      const members = parseInt(tr.querySelector('.badge').textContent) || 0;
+      const members = parseInt(tr.dataset.members, 10) || 0;
       if (sel.value === 'PCT') {
         lbl.textContent = '%';
         valInp.value = 50;
@@ -2241,7 +2614,6 @@
     // ===== แท็บที่ 6: จัดการบุคลากร =====
     let ALL_PEOPLE = [];
     let PERSON_ROLES = [];
-
     const canRoles = () => isAdminUser() || !!(ME && ME.can_roles);
     const LIMITED_ROLES = ['DEPUTY', 'HR'];
 
@@ -2304,7 +2676,7 @@
           </div>`;
         return;
       }
-      out.innerHTML = `<div class="surface-card mb-4"><div class="table-responsive">
+      out.innerHTML = `<div class="surface-card mobile-card-list mb-4"><div class="table-responsive">
         <table class="table table-custom table-mobile-cards align-middle mb-0 small">
           <thead>
             <tr>
@@ -2329,7 +2701,7 @@
                   </div>
                 </td>
                 <td data-label="กลุ่ม WFH" class="text-md-center">
-                  ${p.wfh_group ? `<span class="badge bg-info text-dark">กลุ่ม ${esc(p.wfh_group)}</span>` : '<span class="text-muted">-</span>'}
+                  ${p.wfh_group ? `<span class="badge bg-info-subtle text-info-emphasis border border-info-subtle px-2 py-1">กลุ่ม ${esc(p.wfh_group)}</span>` : '<span class="text-muted">-</span>'}
                 </td>
                 <td data-label="สถานะ LINE" class="text-md-center">
                   ${p.linked
@@ -2449,7 +2821,7 @@
             </div>`;
           return;
         }
-        out.innerHTML = `<div class="surface-card mb-4"><div class="table-responsive">
+        out.innerHTML = `<div class="surface-card mobile-card-list mb-4"><div class="table-responsive">
           <table class="table table-custom table-mobile-cards align-middle mb-0 small">
             <thead><tr><th class="ps-3">ผู้ถูกแทน</th><th>ผู้รักษาการ</th><th>ช่วงวันที่</th><th>หมายเหตุ</th><th class="text-end pe-3">จัดการ</th></tr></thead>
             <tbody>
@@ -2564,6 +2936,7 @@
         $('myPageLabel').textContent = 'อนุมัติใบลา';
         $('myPageBtn').classList.remove('d-none');
       }
+
       $('myPageBtn').onclick = () => {
         if (IS_PREVIEW_MODE) {
           showAlert('เมื่อนำไปใช้งานจริง ปุ่มนี้จะเปิดไปยัง "' + myPageTarget + '"');
@@ -2647,7 +3020,7 @@
         if (!can(btn.dataset.perm)) {
           li.style.display = 'none';
         } else {
-          li.style.display = 'block';
+          li.style.display = '';
           allowedTabs.push(btn.dataset.tab);
           btn.onclick = () => openTab(btn.dataset.tab);
           if (!first) first = btn.dataset.tab;
@@ -2660,11 +3033,13 @@
       // จัดการอีเวนต์อื่นๆ
       $('stDate').value = today();
       $('stGo').onclick = loadStrength;
+      $('stCopy').onclick = copyStrengthSummary;
+
       $('wfhDate').value = today();
       $('wfhGo').onclick = loadWfh;
       $('wfhSave').onclick = saveWfhChanges;
-      $('dutyGo').onclick = loadDuty;
 
+      $('dutyGo').onclick = loadDuty;
       $('dutyAddBtn').onclick = () => {
         initDutyFormMeta();
         $('dDutyId').value = '';
@@ -2722,7 +3097,6 @@
 
       $('holGo').onclick = loadHoliday;
       $('holYear').onchange = loadHoliday;
-
       $('holAddBtn').onclick = () => {
         $('holModalTitle').textContent = 'เพิ่มวันหยุด';
         $('holOrigDate').value = '';
@@ -2797,11 +3171,9 @@
       const inCrossFrame = (function () {
         try { return window.self !== window.top; } catch (_) { return true; }
       })();
-
       try {
         if (typeof liff === 'undefined') throw new Error('ไม่สามารถโหลดชุดคำสั่ง LINE LIFF ได้');
         await liff.init({ liffId: LIFF_ID });
-
         if (!liff.isLoggedIn()) {
           if (inCrossFrame && !liff.isInClient()) {
             startIframePreviewFallback();
@@ -2810,7 +3182,6 @@
           liff.login({ redirectUri: location.href });
           return;
         }
-
         ME = await api('me.get');
         if (!ME.registered) {
           say('warning', '<i class="bi bi-exclamation-triangle-fill flex-shrink-0"></i> <div>บัญชี LINE นี้ยังไม่ได้ลงทะเบียนในระบบ</div>');
