@@ -559,6 +559,17 @@
       margin-bottom: 0.75rem;
     }
   </style>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.css"
+    integrity="sha384-RkASv+6KfBMW9eknReJIJ6b3UnjKOKC5bOUaNgIY778NFbQ8MtWq9Lr/khUgqtTt" crossorigin="anonymous">
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.js"
+    integrity="sha384-5JqMv4L/Xa0hfvtF06qboNdhvuYXUku9ZrhZh3bSk8VXF0A/RuSLHpLsSV9Zqhl6" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/l10n/th.js"
+    integrity="sha384-E6OVFg1zUc/pckGxry0YZ6VeZ1E17l7Jl8ZQx58jbEfxxkz9LqknQhiIrA9zg/8b" crossorigin="anonymous"></script>
+  <style>
+    /* M1: ช่องวันที่แบบไทย (วัน/เดือน/ปี) ด้วย flatpickr */
+    .flatpickr-input[readonly] { background-color: #fff; }
+    .flatpickr-calendar.static { z-index: 1065; }
+  </style>
 </head>
 <body>
 
@@ -574,9 +585,12 @@
           <small class="text-white-50 d-none d-sm-block" style="font-size: 0.75rem;">ระบบบริหารจัดการกำลังพล กองประชาสัมพันธ์</small>
         </div>
       </div>
-      <div class="user-pill">
-        <i class="bi bi-person-circle flex-shrink-0"></i>
-        <div id="who">กำลังโหลด...</div>
+      <div class="d-flex align-items-center gap-2">
+        <a id="myPageBtn" class="btn btn-light btn-sm rounded-pill px-3 d-none" href="index.html"><i class="bi bi-house-door-fill me-1"></i><span id="myPageLabel">หน้าของฉัน</span></a>
+        <div class="user-pill">
+          <i class="bi bi-person-circle flex-shrink-0"></i>
+          <div id="who">กำลังโหลด...</div>
+        </div>
       </div>
     </div>
   </nav>
@@ -628,6 +642,13 @@
             <button type="button" class="nav-link" data-tab="people" data-perm="people.manage">
               <span class="tab-icon-box"><i class="bi bi-people-fill"></i></span>
               <span class="tab-label">บุคลากร</span>
+            </button>
+          </li>
+          <!-- แท็บที่ 7: รักษาราชการแทน (C2) -->
+          <li class="nav-item">
+            <button type="button" class="nav-link" data-tab="deleg" data-perm="people.manage">
+              <span class="tab-icon-box"><i class="bi bi-person-check-fill"></i></span>
+              <span class="tab-label">รักษาการ</span>
             </button>
           </li>
         </ul>
@@ -789,6 +810,38 @@
           </div>
         </div>
         <div id="peopleOut"></div>
+      </section>
+
+      <!-- แท็บที่ 7: รักษาราชการแทน -->
+      <section id="pane-deleg" class="pane">
+        <div class="surface-card p-3 mb-3">
+          <h6 class="fw-bold mb-2"><i class="bi bi-person-check-fill me-1 text-primary"></i>ตั้งผู้รักษาราชการแทน</h6>
+          <div class="small text-muted mb-3">ใช้เมื่อผู้อนุมัติ (หัวหน้าแผนก รอง ผอ. หรือ ผอ.กอง) ไม่อยู่ ผู้รักษาการจะพิจารณาใบลาแทนได้ตามช่วงวันที่ตั้ง และระบบจะแจ้ง ผอ.กอง ทุกครั้ง</div>
+          <div class="row g-2">
+            <div class="col-12 col-md-6">
+              <label class="form-label small fw-bold text-secondary">ผู้ถูกแทน (ผู้อนุมัติที่ไม่อยู่)</label>
+              <select id="dgFrom" class="form-select form-select-sm"></select>
+            </div>
+            <div class="col-12 col-md-6">
+              <label class="form-label small fw-bold text-secondary">ผู้รักษาการ</label>
+              <select id="dgTo" class="form-select form-select-sm"></select>
+            </div>
+            <div class="col-6 col-md-3">
+              <label class="form-label small fw-bold text-secondary">ตั้งแต่วันที่</label>
+              <input type="date" id="dgStart" class="form-control form-control-sm">
+            </div>
+            <div class="col-6 col-md-3">
+              <label class="form-label small fw-bold text-secondary">ถึงวันที่</label>
+              <input type="date" id="dgEnd" class="form-control form-control-sm">
+            </div>
+            <div class="col-12 col-md-6">
+              <label class="form-label small fw-bold text-secondary">หมายเหตุ / เลขที่คำสั่ง</label>
+              <input type="text" id="dgNote" class="form-control form-control-sm" maxlength="200">
+            </div>
+          </div>
+          <div class="text-end mt-3"><button id="dgSaveBtn" class="btn btn-primary btn-sm px-4"><i class="bi bi-check2-circle me-1"></i>บันทึก</button></div>
+        </div>
+        <div id="delegOut"></div>
       </section>
     </div>
   </main>
@@ -1173,6 +1226,7 @@
         loadHoliday();
       }
       if (name === 'unit' && !$('unitOut').dataset.loaded) loadUnitSettings();
+      if (name === 'deleg' && !$('delegOut').dataset.loaded) loadDeleg();
       if (name === 'people' && !$('peopleOut').dataset.loaded) {
         initPersonFormMeta();
         loadPeople();
@@ -1618,10 +1672,13 @@
     let ALL_PEOPLE = [];
     let PERSON_ROLES = [];   // บทบาทของบุคคลที่เปิดแก้ไขอยู่ (จาก person.detail)
 
-    // H1: ช่องบทบาทใช้ได้เฉพาะ ADMIN ผู้อื่นเห็นแต่แก้ไม่ได้
+    // H1 + แบบ ข: ADMIN แก้ได้ทุกบทบาท ธุรการที่มีสิทธิ์ roles.manage แก้ได้เฉพาะ รอง ผอ. และธุรการ ผู้อื่นเห็นแต่แก้ไม่ได้
+    const canRoles = () => isAdminUser() || !!(ME && ME.can_roles);
+    const LIMITED_ROLES = ['DEPUTY', 'HR'];
     function lockRoleInputs() {
-      const admin = isAdminUser();
-      document.querySelectorAll('.role-check').forEach(cb => { cb.disabled = !admin; });
+      const admin = isAdminUser(), lim = !admin && canRoles();
+      document.querySelectorAll('.role-check').forEach(cb => { cb.disabled = !(admin || (lim && LIMITED_ROLES.includes(cb.value))); });
+      $('pFormRoleLocked').textContent = lim ? 'ธุรการตั้งได้เฉพาะ รอง ผอ. และธุรการ (ADMIN และ ผอ.กอง ให้ผู้ดูแลระบบตั้ง) ระบบจะแจ้ง ผอ.กอง ทุกครั้ง' : 'บทบาทกำหนดได้เฉพาะผู้ดูแลระบบ (ADMIN)';
       $('pFormRoleLocked').classList.toggle('d-none', admin);
     }
 
@@ -1630,6 +1687,7 @@
       const b = ev.target.closest('[data-act]');
       if (!b) return;
       const d = b.dataset;
+      if (d.act === 'deleg-end') { endDeleg(d.id); return; }
       switch (d.act) {
         case 'duty-edit': editDuty(d.id); break;
         case 'duty-del': deleteDuty(d.id); break;
@@ -1789,7 +1847,66 @@
     };
 
     // ===== การตั้งค่าแอปพลิเคชันและการแสดงแท็บ =====
+    // ===== แท็บที่ 7: รักษาราชการแทน (C2) =====
+    async function loadDeleg() {
+      const out = $('delegOut');
+      out.dataset.loaded = '1';
+      out.innerHTML = '<div class="surface-card text-center py-4"><div class="spinner-border text-primary" role="status"></div></div>';
+      try {
+        if (!$('dgFrom').options.length) {
+          const people = await api('people.list');
+          const opts = '<option value="">- เลือก -</option>' + people.map(p => `<option value="${esc(p.pid)}">${esc(p.name)} (${esc(p.unit || '-')})</option>`).join('');
+          $('dgFrom').innerHTML = opts; $('dgTo').innerHTML = opts;
+          $('dgStart').value = today(); $('dgEnd').value = today();
+        }
+        const list = await api('deleg.list');
+        if (!list.length) { out.innerHTML = '<div class="surface-card text-center text-muted py-4">ยังไม่มีการรักษาราชการแทนที่มีผลอยู่</div>'; return; }
+        out.innerHTML = '<div class="surface-card p-0"><div class="table-responsive"><table class="table table-sm align-middle mb-0"><thead><tr><th>ผู้ถูกแทน</th><th>ผู้รักษาการ</th><th>ช่วงวันที่</th><th>หมายเหตุ</th><th></th></tr></thead><tbody>' +
+          list.map(d => `<tr><td>${esc(d.from)}</td><td>${esc(d.to)}</td><td class="text-nowrap">${esc(thd(d.start))} – ${esc(thd(d.end))} ${d.now ? '<span class="badge bg-success-subtle text-success-emphasis">มีผลอยู่</span>' : '<span class="badge bg-secondary-subtle text-secondary-emphasis">รอเริ่ม</span>'}</td><td class="small">${esc(d.note)}</td>` +
+            `<td class="text-end"><button class="btn btn-outline-danger btn-sm" data-act="deleg-end" data-id="${esc(d.id)}">ยุติ</button></td></tr>`).join('') +
+          '</tbody></table></div></div>';
+      } catch (e) { out.innerHTML = `<div class="alert alert-danger">${esc(e.message)}</div>`; }
+    }
+    const thd = s => s ? `${s.slice(8, 10)}/${s.slice(5, 7)}/${s.slice(0, 4)}` : '';
+    async function saveDeleg() {
+      const payload = { from_pid: $('dgFrom').value, to_pid: $('dgTo').value, start_date: $('dgStart').value, end_date: $('dgEnd').value, note: $('dgNote').value };
+      const btn = $('dgSaveBtn'); btn.disabled = true;
+      try {
+        await api('deleg.save', payload);
+        await showAlert('ตั้งผู้รักษาราชการแทนแล้ว ระบบแจ้ง ผอ.กอง ทาง LINE');
+        $('dgNote').value = ''; loadDeleg();
+      } catch (e) { await showAlert('บันทึกไม่สำเร็จ: ' + e.message, true); } finally { btn.disabled = false; }
+    }
+    async function endDeleg(id) {
+      if (!(await showConfirm('ต้องการยุติการรักษาราชการแทนรายการนี้ใช่หรือไม่?'))) return;
+      try { await api('deleg.end', { id }); loadDeleg(); } catch (e) { await showAlert('ยุติไม่สำเร็จ: ' + e.message, true); }
+    }
+
+    // M1: ช่องวันที่แสดงแบบ วัน/เดือน/ปี (เดิมเป็นแบบเครื่อง เช่น 12/05/2026 อ่านเป็น 12 พ.ค. ได้)
+    //     ค่าที่ส่งหลังบ้านยังเป็น ปปปป-ดด-วว และการตั้งค่าด้วย .value จากโค้ดเดิมจะอัปเดตช่องแสดงผลให้ด้วย
+    function initThaiDates() {
+      if (typeof flatpickr !== 'function') return;
+      const base = { dateFormat: 'Y-m-d', altInput: true, altFormat: 'd/m/Y', disableMobile: true, static: true };
+      if (flatpickr.l10ns && flatpickr.l10ns.th) base.locale = 'th';
+      const desc = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
+      document.querySelectorAll('input[type="date"]').forEach(el => {
+        const fp = flatpickr(el, base);
+        let busy = false;
+        Object.defineProperty(el, 'value', {
+          configurable: true,
+          get() { return desc.get.call(el); },
+          set(v) { desc.set.call(el, v); if (!busy) { busy = true; try { fp.setDate(v || null, false); } finally { busy = false; } } },
+        });
+      });
+    }
+
     function setupAppUI() {
+      initThaiDates();
+      $('dgSaveBtn').onclick = saveDeleg;
+      // H3: ปุ่มไปหน้าส่วนตัว (ผู้ที่ไม่ลา เช่น ผอ.กอง ไปหน้าอนุมัติใบลาแทน)
+      const own = ('can_view_own' in ME) ? ME.can_view_own : can('leave.view_own');
+      if (own) $('myPageBtn').classList.remove('d-none');
+      else if (can('leave.approve')) { $('myPageBtn').href = 'index.html?p=approve'; $('myPageLabel').textContent = 'อนุมัติใบลา'; $('myPageBtn').classList.remove('d-none'); }
       // สำหรับแท็บคน (People)
       $('personSearch').oninput = renderPeopleTable;
       $('personUnitFilter').onchange = renderPeopleTable;
@@ -1838,7 +1955,7 @@
           carried: parseFloat($('pFormCarried').value) || 0,
           adjust: parseFloat($('pFormAdjust').value) || 0
         };
-        if (isAdminUser()) payload.roles = roles;
+        if (canRoles()) payload.roles = roles;
         const btn = $('personSaveBtn');
         btn.disabled = true;
         try {

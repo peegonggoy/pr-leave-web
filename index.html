@@ -1143,6 +1143,7 @@
               <div class="text-muted small">สังกัด: ${esc(item.unit || '-')}</div>
             </div>
             
+            ${item.behalf ? '<div class="badge bg-info-subtle text-info-emphasis border border-info-subtle mb-2">รอรอง ผอ. · ท่านอนุมัติแทนได้ (ผ่านขั้นรองและขั้นของท่านในครั้งเดียว)</div>' : ''}
             <div class="small text-primary fw-bold mb-2"><i class="bi bi-tag-fill me-1"></i>${esc(item.type)} • ${esc(item.range)} (${item.days} วัน)</div>
             <div class="small text-secondary bg-light p-2 rounded mb-2 text-break"><b>เหตุผล:</b> ${esc(item.reason)}</div>
             <!-- เพิ่มส่วนแสดงกล่องเตือน (ถ้ามีข้อความเตือนส่งมาจาก backend) -->
@@ -1416,7 +1417,13 @@
 
           addAdminCardIfAllowed(perms);
 
-          try {
+          if (me.can_view_own === false) {
+            // H1: ผู้ที่ไม่ลาในระบบ (เช่น ผอ.กอง) ไม่ต้องแสดงวันลาคงเหลือและเมนูของผู้ลา (เรียกแล้วหลังบ้านจะปฏิเสธ)
+            const bc = $('balanceOut').closest('.col-12'); if (bc) bc.classList.add('d-none');
+            ["switchPane('leave-form')", "switchPane('leave-history')", "switchPane('my-wfh')"].forEach(k => {
+              const c = document.querySelector(`.menu-card[onclick="${k}"]`); if (c && c.parentElement) c.parentElement.classList.add('d-none');
+            });
+          } else try {
             const balances = await api('leave.balances');
             const showList = balances.filter(b => b.configured && ['VAC', 'SICK', 'BIZ'].includes(b.type_id));
             const items = showList.length ? showList : balances.slice(0, 3);
