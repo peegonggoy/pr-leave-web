@@ -4,13 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>ระบบลาและกำลังพล - กองประชาสัมพันธ์</title>
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-
   <!-- Flatpickr (ตัวเลือกวันที่ วว/ดด/ปป) -->
   <!-- M17: ล็อกรุ่นและใส่ integrity เพื่อไม่ให้ไฟล์ที่ถูกเปลี่ยนบน CDN ทำงานในหน้าที่ถือ LINE ID Token -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.css"
@@ -32,7 +30,7 @@
       --muted: #64748b;
       --brand-primary: #1d4ed8;
       --brand-bright: #2563eb;
-      --brand-dark: #1e3a8a;
+      --brand-dark: #172554;
       --brand-cyan: #0284c7;
       --brand-light: #eff6ff;
       --success: #15803d;
@@ -47,13 +45,13 @@
       --radius-md: 14px;
       --radius-lg: 18px;
       --radius-xl: 22px;
-      --shadow-xs: 0 1px 3px rgba(15, 23, 42, 0.05);
-      --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.05);
-      --shadow-md: 0 10px 25px rgba(15, 23, 42, 0.08);
-      --shadow-brand: 0 12px 28px rgba(29, 78, 216, 0.22);
+      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.05), 0 1px 3px rgba(15, 23, 42, 0.03);
+      --shadow-md: 0 10px 24px rgba(15, 23, 42, 0.08);
+      --shadow-brand: 0 10px 24px rgba(29, 78, 216, 0.2);
       --font-heading: 'Prompt', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       --font-body: 'Sarabun', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      --bottom-nav-h: 68px;
+      --bottom-nav-h: 66px;
     }
 
     * {
@@ -78,20 +76,21 @@
       font-family: var(--font-body);
       font-size: 1rem;
       color: var(--ink);
-      line-height: 1.6;
+      line-height: 1.55;
       min-height: 100vh;
       min-height: 100dvh;
       display: flex;
       flex-direction: column;
       padding-bottom: env(safe-area-inset-bottom, 0px);
+      -webkit-font-smoothing: antialiased;
     }
 
     body.has-bottom-nav {
-      padding-bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px) + 12px);
+      padding-bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px) + 16px);
     }
 
     h1, h2, h3, h4, h5, h6,
-    .navbar-brand, .btn, .form-label, .badge, .nav-tab-btn, .bottom-nav-item {
+    .navbar-brand, .btn, .form-label, .badge, .nav-tab-btn, .bottom-nav-item, .role-chip {
       font-family: var(--font-heading);
     }
 
@@ -103,7 +102,7 @@
       cursor: pointer;
     }
 
-    /* ===================== App Shell & Header (แสดงข้อความครบ 100% ทั้งมือถือและคอม) ===================== */
+    /* ===================== App Shell & Header ===================== */
     .app-top-shell {
       position: sticky;
       top: 0;
@@ -111,20 +110,20 @@
     }
 
     .navbar {
-      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 55%, #0284c7 100%);
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.12);
+      background: linear-gradient(135deg, #172554 0%, #1e3a8a 55%, #1d4ed8 100%);
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.14);
       padding-top: max(0.6rem, env(safe-area-inset-top, 0.6rem));
       padding-bottom: 0.6rem;
     }
 
     .app-container {
       width: 100%;
-      max-width: 1140px;
+      max-width: 1120px;
       margin: 0 auto;
     }
 
     .navbar-inner {
-      padding: 0 0.85rem;
+      padding: 0 1rem;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -135,7 +134,7 @@
     .brand-wrap {
       display: flex;
       align-items: center;
-      gap: 0.6rem;
+      gap: 0.65rem;
       min-width: 0;
       flex: 1 1 auto;
     }
@@ -144,58 +143,74 @@
       width: 36px;
       height: 36px;
       border-radius: 10px;
-      background: rgba(255, 255, 255, 0.18);
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.24);
       color: #ffffff;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.05rem;
+      font-size: 1rem;
       flex-shrink: 0;
     }
 
     .navbar-brand {
-      font-size: 1rem;
+      font-size: 0.98rem;
       letter-spacing: -0.01em;
       margin: 0;
+      padding: 0;
       line-height: 1.25;
       color: #ffffff;
       white-space: normal;
-      word-break: break-word;
+      word-break: normal;
+      overflow-wrap: break-word;
     }
 
     .brand-subtitle {
       display: block;
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       line-height: 1.25;
-      color: rgba(255, 255, 255, 0.82);
+      color: rgba(255, 255, 255, 0.78);
       font-weight: 400;
+      margin-top: 1px;
     }
 
     .user-pill {
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.26);
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
       color: #ffffff;
-      border-radius: 12px;
-      padding: 0.36rem 0.75rem;
-      font-size: 0.83rem;
+      border-radius: 999px;
+      padding: 0.24rem 0.68rem;
+      font-size: 0.78rem;
       font-family: var(--font-heading);
       font-weight: 500;
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 0.42rem;
-      width: 100%;
-      flex: 0 0 100%;
-      min-width: 0;
+      gap: 0.38rem;
       max-width: 100%;
+      min-width: 0;
+    }
+
+    @media (max-width: 767.98px) {
+      .navbar-inner {
+        row-gap: 0.4rem;
+      }
+      .user-pill {
+        background: rgba(15, 23, 42, 0.22);
+        border-color: rgba(255, 255, 255, 0.14);
+        border-radius: 8px;
+        padding: 0.22rem 0.6rem;
+        font-size: 0.76rem;
+        width: auto;
+        max-width: 100%;
+      }
     }
 
     #who {
       color: #ffffff !important;
       white-space: normal;
-      word-break: break-word;
-      overflow-wrap: anywhere;
-      line-height: 1.35;
+      word-break: normal;
+      overflow-wrap: break-word;
+      line-height: 1.3;
     }
 
     /* ===================== Desktop Navigation Bar ===================== */
@@ -220,7 +235,7 @@
       color: var(--ink-secondary);
       font-size: 0.9rem;
       font-weight: 500;
-      padding: 0.55rem 1rem;
+      padding: 0.52rem 0.95rem;
       border-radius: 10px;
       display: inline-flex;
       align-items: center;
@@ -254,11 +269,11 @@
       bottom: 0;
       z-index: 1030;
       background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border-top: 1px solid var(--border-soft);
-      box-shadow: 0 -4px 18px rgba(15, 23, 42, 0.06);
-      padding: 0.35rem 0.35rem calc(0.35rem + env(safe-area-inset-bottom, 0px));
+      box-shadow: 0 -4px 20px rgba(15, 23, 42, 0.06);
+      padding: 0.32rem 0.4rem calc(0.32rem + env(safe-area-inset-bottom, 0px));
       display: flex;
       align-items: stretch;
       justify-content: space-around;
@@ -273,13 +288,13 @@
       background: transparent;
       color: var(--muted);
       border-radius: 12px;
-      padding: 0.25rem 0.12rem;
+      padding: 0.28rem 0.15rem;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 0.14rem;
-      font-size: 0.72rem;
+      gap: 0.16rem;
+      font-size: 0.7rem;
       font-weight: 500;
       line-height: 1.15;
       cursor: pointer;
@@ -288,7 +303,7 @@
     }
 
     .bottom-nav-item i {
-      font-size: 1.2rem;
+      font-size: 1.18rem;
       line-height: 1;
     }
 
@@ -309,8 +324,8 @@
       position: absolute;
       top: 3px;
       right: calc(50% - 20px);
-      font-size: 0.65rem;
-      padding: 0.12rem 0.38rem;
+      font-size: 0.64rem;
+      padding: 0.12rem 0.36rem;
       border-radius: 999px;
       line-height: 1.1;
     }
@@ -319,8 +334,8 @@
     main.container {
       flex: 1;
       width: 100%;
-      max-width: 1140px;
-      padding: 1rem 0.85rem 1.75rem;
+      max-width: 1120px;
+      padding: 0.95rem 0.9rem 1.5rem;
     }
 
     .pane {
@@ -347,15 +362,21 @@
     #msg {
       border: 1px solid transparent;
       border-radius: var(--radius-md);
-      padding: 0.95rem 1.1rem;
+      padding: 0.75rem 0.95rem;
       font-family: var(--font-heading);
-      font-size: 0.92rem;
+      font-size: 0.85rem;
+      line-height: 1.45;
       display: flex;
-      align-items: center;
-      gap: 0.5rem;
+      align-items: flex-start;
+      gap: 0.55rem;
       box-shadow: var(--shadow-xs);
-      margin-bottom: 1rem;
-      word-break: break-word;
+      margin-bottom: 0.9rem;
+      word-break: normal;
+      overflow-wrap: break-word;
+    }
+
+    #msg > i, #msg > .spinner-border {
+      margin-top: 0.15rem;
     }
 
     /* ===================== Cards & Surfaces ===================== */
@@ -367,13 +388,14 @@
       max-width: 100%;
     }
 
+    /* ===================== Sub-page Header (แก้ปัญหาปุ่มเบียดหัวข้อตกบรรทัดบนมือถือ) ===================== */
     .pane-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      margin-bottom: 1rem;
+      gap: 0.65rem;
+      margin-bottom: 0.95rem;
+      padding: 0.1rem 0;
     }
 
     .pane-header-left {
@@ -381,24 +403,69 @@
       align-items: center;
       gap: 0.65rem;
       min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .pane-header-left h5 {
+      font-size: 1.12rem;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+      margin: 0;
+      min-width: 0;
+      word-break: normal;
+      overflow-wrap: break-word;
+    }
+
+    .btn-back {
+      width: 38px;
+      height: 38px;
+      min-height: 38px;
+      padding: 0;
+      border-radius: 11px;
+      flex-shrink: 0;
+      font-weight: 500;
+      font-size: 0.88rem;
+      background: var(--surface);
+      border: 1px solid var(--border-color);
+      color: var(--ink-secondary);
+      box-shadow: var(--shadow-xs);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+    }
+
+    .btn-back span {
+      display: none;
+    }
+
+    .btn-back i {
+      font-size: 1.05rem;
+      line-height: 1;
+    }
+
+    .btn-back:hover {
+      background: var(--surface-subtle);
+      color: var(--brand-primary);
+      border-color: #94a3b8;
     }
 
     /* ===================== Form Controls & Buttons ===================== */
     .form-label {
       color: var(--ink);
-      font-size: 0.9rem;
-      margin-bottom: 0.4rem;
+      font-size: 0.88rem;
+      margin-bottom: 0.35rem;
     }
 
     /* 16px minimum prevents auto-zoom on iOS Safari / LINE WebView */
     .form-control, .form-select {
       border-radius: 12px;
-      padding: 0.7rem 0.9rem;
+      padding: 0.65rem 0.85rem;
       font-size: 16px;
       border: 1.5px solid var(--border-color);
       background-color: var(--surface);
       color: var(--ink);
-      min-height: 48px;
+      min-height: 46px;
       transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
     }
 
@@ -409,7 +476,7 @@
     .form-control:focus, .form-select:focus {
       background-color: #ffffff;
       border-color: var(--brand-primary);
-      box-shadow: 0 0 0 3.5px rgba(29, 78, 216, 0.16);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
       outline: none;
     }
 
@@ -422,19 +489,19 @@
     }
 
     .date-input-wrap .form-control {
-      padding-right: 2.6rem;
+      padding-right: 2.5rem;
       cursor: pointer;
       background-color: #ffffff;
     }
 
     .date-input-icon {
       position: absolute;
-      right: 0.9rem;
+      right: 0.85rem;
       top: 50%;
       transform: translateY(-50%);
       color: var(--brand-primary);
       pointer-events: none;
-      font-size: 1.05rem;
+      font-size: 1rem;
     }
 
     /* ปฏิทิน Flatpickr ไม่ล้นขอบจอมือถือ */
@@ -459,7 +526,7 @@
     }
 
     textarea.form-control {
-      min-height: 104px;
+      min-height: 96px;
       line-height: 1.55;
     }
 
@@ -467,17 +534,19 @@
       background: var(--surface-subtle);
       border: 1px solid var(--border-soft);
       border-radius: var(--radius-md);
-      padding: 1rem;
-      margin-bottom: 1rem;
+      padding: 0.95rem;
+      margin-bottom: 0.9rem;
     }
 
     .form-section-title {
       font-family: var(--font-heading);
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 600;
       color: var(--brand-primary);
       letter-spacing: 0.01em;
       margin-bottom: 0.75rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border-soft);
       display: flex;
       align-items: center;
       gap: 0.4rem;
@@ -485,9 +554,9 @@
 
     .btn {
       border-radius: 12px;
-      padding: 0.68rem 1.1rem;
+      padding: 0.65rem 1.05rem;
       min-height: 46px;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       font-weight: 500;
       display: inline-flex;
       align-items: center;
@@ -497,39 +566,22 @@
     }
 
     .btn:focus-visible {
-      outline: 3px solid rgba(29, 78, 216, 0.35);
+      outline: 3px solid rgba(29, 78, 216, 0.32);
       outline-offset: 2px;
     }
 
     .btn-sm {
-      min-height: 42px;
-      padding: 0.48rem 0.85rem;
-      font-size: 0.88rem;
+      min-height: 40px;
+      padding: 0.45rem 0.8rem;
+      font-size: 0.85rem;
       border-radius: 10px;
-    }
-
-    .btn-back {
-      min-height: 42px;
-      padding: 0.45rem 0.85rem;
-      border-radius: 10px;
-      flex-shrink: 0;
-      font-weight: 500;
-      background: var(--surface);
-      border: 1.5px solid var(--border-color);
-      color: var(--ink-secondary);
-    }
-
-    .btn-back:hover {
-      background: var(--surface-subtle);
-      color: var(--ink);
-      border-color: #94a3b8;
     }
 
     .btn-primary {
       background: linear-gradient(135deg, #1e40af 0%, #2563eb 100%);
       border: none;
       color: #ffffff;
-      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.24);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.22);
     }
 
     .btn-primary:hover {
@@ -540,7 +592,7 @@
       background: linear-gradient(135deg, #15803d 0%, #16a34a 100%);
       border: none;
       color: #ffffff;
-      box-shadow: 0 4px 14px rgba(21, 128, 61, 0.24);
+      box-shadow: 0 4px 12px rgba(21, 128, 61, 0.22);
     }
 
     .btn-success:hover {
@@ -551,7 +603,7 @@
       transform: scale(0.985);
     }
 
-    /* ===== แถวปุ่มดำเนินการในการ์ด (แบ่งคอลัมน์เท่ากัน แสดงข้อความครบทั้งบนมือถือและคอม) ===== */
+    /* ===== แถวปุ่มดำเนินการในการ์ด ===== */
     .card-actions-grid {
       display: grid;
       grid-auto-flow: column;
@@ -565,8 +617,8 @@
       width: 100%;
       min-width: 0;
       margin: 0 !important;
-      padding: 0.48rem 0.5rem;
-      font-size: 0.85rem;
+      padding: 0.48rem 0.45rem;
+      font-size: 0.84rem;
       font-weight: 600;
       line-height: 1.2;
       white-space: nowrap;
@@ -575,7 +627,7 @@
 
     .card-actions-grid .btn-outline-primary {
       color: #1d4ed8;
-      border-color: #93c5fd;
+      border-color: #bfdbfe;
       background-color: #eff6ff;
     }
 
@@ -587,7 +639,7 @@
 
     .card-actions-grid .btn-outline-danger {
       color: #dc2626;
-      border-color: #fca5a5;
+      border-color: #fecaca;
       background-color: #fef2f2;
     }
 
@@ -597,108 +649,164 @@
       border-color: #dc2626;
     }
 
-    /* บนจอมือถือแนวตั้ง (< 480px): จัดไอคอนอยู่บนและข้อความเต็มบรรทัดอยู่ล่างในปุ่มขนาดเท่ากัน */
-    @media (max-width: 479.98px) {
-      .card-actions-grid .btn {
+    @media (max-width: 420px) {
+      .card-actions-grid.has-3-btns .btn {
         flex-direction: column;
         justify-content: center;
         align-items: center;
-        min-height: 52px;
-        padding: 0.42rem 0.2rem !important;
-        font-size: 0.78rem;
-        gap: 0.2rem;
+        min-height: 50px;
+        padding: 0.38rem 0.2rem !important;
+        font-size: 0.76rem;
+        gap: 0.18rem;
       }
-      .card-actions-grid .btn i {
-        font-size: 1.05rem;
+      .card-actions-grid.has-3-btns .btn i {
+        font-size: 1rem;
         line-height: 1;
       }
     }
 
     /* ===================== Unregistered View ===================== */
     .unreg-icon-box {
-      width: 68px;
-      height: 68px;
-      border-radius: 20px;
+      width: 64px;
+      height: 64px;
+      border-radius: 18px;
       background: var(--brand-light);
       color: var(--brand-primary);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 2rem;
+      font-size: 1.85rem;
     }
 
-    /* ===================== Profile & Balance Cards ===================== */
+    /* ===================== Profile & Balance Cards (จัดระเบียบใหม่ให้คมชัดระดับมืออาชีพ) ===================== */
     .profile-card {
-      padding: 1.25rem;
+      padding: 1.1rem 1.15rem;
       overflow: hidden;
       max-width: 100%;
+      position: relative;
+      border-top: 3px solid var(--brand-primary);
+    }
+
+    .profile-top-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+      width: 100%;
+      min-width: 0;
     }
 
     .profile-avatar {
-      width: 54px;
-      height: 54px;
-      border-radius: 16px;
-      background: linear-gradient(135deg, #dbeafe 0%, #e0f2fe 100%);
-      color: var(--brand-dark);
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #dbeafe 0%, #eff6ff 100%);
+      border: 1px solid #bfdbfe;
+      color: var(--brand-primary);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.6rem;
+      font-size: 1.35rem;
       flex-shrink: 0;
+      margin-top: 2px;
     }
 
     #pName {
-      font-size: 1.12rem;
+      font-size: 1.04rem;
+      font-weight: 700;
       line-height: 1.35;
-      word-break: break-word;
-      overflow-wrap: anywhere;
+      letter-spacing: -0.01em;
+      word-break: normal;
+      overflow-wrap: break-word;
+      margin-bottom: 0.25rem;
     }
 
     #pMeta {
-      font-size: 0.92rem;
+      font-size: 0.87rem;
       line-height: 1.45;
-      word-break: break-word;
-      overflow-wrap: anywhere;
+      color: var(--muted);
+      word-break: normal;
+      overflow-wrap: break-word;
     }
 
+    .meta-unit-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      color: var(--ink-secondary);
+      font-weight: 500;
+    }
+
+    .roles-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: 0.65rem;
+    }
+
+    /* รองรับทั้งกรณีเป็นป้ายเดี่ยวหรือแยกป้ายย่อย */
     #pRoleBadge {
-      font-size: 0.78rem;
-      padding: 0.38rem 0.75rem;
-      border-radius: 999px;
-      font-weight: 600;
-      white-space: normal;
-      word-break: break-word;
-      overflow-wrap: anywhere;
-      text-align: left;
-      line-height: 1.35;
-      display: inline-block;
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      background: transparent !important;
+      padding: 0 !important;
+      border-radius: 0 !important;
+      font-weight: 500;
       max-width: 100%;
     }
 
+    .role-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.28rem;
+      font-size: 0.74rem;
+      font-weight: 600;
+      line-height: 1.25;
+      padding: 0.28rem 0.6rem;
+      border-radius: 8px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #dbeafe;
+      white-space: nowrap;
+    }
+
+    .role-chip.role-chip-exec {
+      background: #fef3c7;
+      color: #92400e;
+      border-color: #fde68a;
+    }
+
+    .role-chip.role-chip-admin {
+      background: #eef2ff;
+      color: #3730a3;
+      border-color: #e0e7ff;
+    }
+
     .balance-card {
-      background: linear-gradient(135deg, #1e40af 0%, #1d4ed8 50%, #0284c7 100%);
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 58%, #0284c7 100%);
       color: #ffffff;
       border: none;
       box-shadow: var(--shadow-brand);
-      padding: 1.25rem;
+      padding: 1.1rem 1.15rem;
       position: relative;
       overflow: hidden;
     }
 
     .balance-card-title {
-      font-size: 0.92rem;
-      color: rgba(255, 255, 255, 0.88);
-      margin-bottom: 0.85rem;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 0.75rem;
       display: flex;
       align-items: center;
-      gap: 0.45rem;
+      gap: 0.42rem;
     }
 
     .balance-item-box {
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      border-radius: 14px;
-      padding: 0.75rem 0.45rem;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 12px;
+      padding: 0.65rem 0.4rem;
       height: 100%;
       display: flex;
       flex-direction: column;
@@ -710,70 +818,84 @@
 
     .balance-type-name {
       font-family: var(--font-heading);
-      font-size: clamp(0.76rem, 2.5vw, 0.88rem);
-      color: rgba(255, 255, 255, 0.92);
-      line-height: 1.3;
-      margin-bottom: 0.3rem;
-      word-break: break-word;
-      overflow-wrap: anywhere;
+      font-size: 0.76rem;
+      color: rgba(255, 255, 255, 0.9);
+      line-height: 1.25;
+      margin-bottom: 0.22rem;
+      text-align: center;
+      word-break: normal;
+      overflow-wrap: break-word;
     }
 
     .balance-num {
       font-family: var(--font-heading);
-      font-size: clamp(1.15rem, 4.2vw, 1.6rem);
+      font-size: 1.28rem;
       font-weight: 700;
-      line-height: 1.2;
+      line-height: 1.15;
       color: #ffffff;
     }
 
     .balance-unit {
-      font-size: clamp(0.74rem, 2.2vw, 0.85rem);
+      font-size: 0.74rem;
       font-weight: 400;
-      opacity: 0.92;
+      opacity: 0.9;
     }
 
-    /* ===================== Quick Action Menu Cards ===================== */
+    /* ===================== Quick Action Menu Cards (ระดับความสูงและบรรทัดเท่ากันทุกการ์ด) ===================== */
+    .section-eyebrow {
+      font-family: var(--font-heading);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+      margin-bottom: 0.55rem;
+      padding-left: 0.15rem;
+    }
+
     .menu-card {
-      padding: 1.15rem 0.8rem;
+      padding: 1rem 0.75rem;
+      min-height: 118px;
       transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      border: 1.5px solid var(--border-soft);
+      justify-content: flex-start;
+      border: 1px solid var(--border-soft);
       user-select: none;
+      position: relative;
     }
 
     .menu-card:hover {
-      transform: translateY(-3px);
+      transform: translateY(-2px);
       box-shadow: var(--shadow-md);
       border-color: #bfdbfe;
     }
 
     .menu-card:focus-visible {
-      outline: 3px solid rgba(29, 78, 216, 0.35);
+      outline: 3px solid rgba(29, 78, 216, 0.32);
       outline-offset: 2px;
     }
 
     .menu-card:active {
-      transform: scale(0.98);
+      transform: scale(0.985);
     }
 
     .menu-card-approval {
-      background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%) !important;
-      border: 1.5px solid #fcd34d !important;
+      background: linear-gradient(180deg, #ffffff 0%, #fffbeb 100%) !important;
+      border: 1px solid #fde68a !important;
     }
 
     .menu-icon-wrap {
-      width: 52px;
-      height: 52px;
-      border-radius: 16px;
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.5rem;
-      margin-bottom: 0.6rem;
+      font-size: 1.35rem;
+      margin-bottom: 0.55rem;
+      flex-shrink: 0;
     }
 
     .menu-icon-success {
@@ -792,33 +914,55 @@
     }
 
     .menu-icon-warning {
-      background: #fde68a;
-      color: var(--warning);
+      background: #fef3c7;
+      color: #b45309;
+    }
+
+    .menu-icon-admin {
+      background: #eef2ff;
+      color: #3730a3;
     }
 
     .menu-title {
       font-family: var(--font-heading);
       font-weight: 600;
-      font-size: clamp(0.88rem, 2.6vw, 0.98rem);
+      font-size: 0.88rem;
       color: var(--ink);
-      line-height: 1.35;
-      word-break: break-word;
-      display: inline-flex;
+      line-height: 1.32;
+      text-align: center;
+      word-break: normal;
+      overflow-wrap: break-word;
+      min-height: 2.35em;
+      display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: center;
-      gap: 0.25rem;
+      gap: 0.3rem;
+      width: 100%;
+    }
+
+    .pending-count-pill {
+      font-size: 0.72rem;
+      padding: 0.18rem 0.48rem;
+      border-radius: 999px;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .pending-count-zero {
+      background: #e2e8f0 !important;
+      color: #475569 !important;
     }
 
     /* ===================== Lists: History, Approval, WFH, Detail ===================== */
     .cards-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 0.85rem;
+      gap: 0.8rem;
     }
 
     .req-item-card {
-      padding: 1.1rem;
+      padding: 1rem 1.05rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -834,10 +978,11 @@
       background: var(--surface-subtle);
       border: 1px solid var(--border-soft);
       border-radius: 10px;
-      padding: 0.65rem 0.8rem;
-      font-size: 0.92rem;
+      padding: 0.6rem 0.75rem;
+      font-size: 0.89rem;
       color: var(--ink-secondary);
-      word-break: break-word;
+      word-break: normal;
+      overflow-wrap: break-word;
     }
 
     .wfh-list-item {
@@ -845,8 +990,8 @@
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 0.65rem;
-      padding: 0.9rem 0.25rem;
+      gap: 0.5rem 0.75rem;
+      padding: 0.82rem 0.35rem;
     }
 
     .wfh-day-row-active {
@@ -859,7 +1004,7 @@
     .detail-kv-row {
       display: flex;
       flex-direction: column;
-      gap: 0.15rem;
+      gap: 0.12rem;
       padding: 0.55rem 0;
       border-bottom: 1px dashed var(--border-soft);
     }
@@ -870,34 +1015,43 @@
 
     .detail-kv-label {
       color: var(--muted);
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-family: var(--font-heading);
       font-weight: 500;
     }
 
     .detail-kv-val {
       color: var(--ink);
-      font-size: 0.96rem;
-      word-break: break-word;
+      font-size: 0.94rem;
+      word-break: normal;
+      overflow-wrap: break-word;
     }
 
     .empty-state-box {
-      padding: 2.5rem 1.25rem;
+      padding: 2.35rem 1.35rem;
       text-align: center;
       color: var(--muted);
     }
 
     .empty-state-icon {
-      width: 60px;
-      height: 60px;
-      border-radius: 50%;
+      width: 58px;
+      height: 58px;
+      border-radius: 18px;
       background: var(--surface-subtle);
       color: #94a3b8;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.75rem;
-      margin-bottom: 0.75rem;
+      font-size: 1.65rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .empty-state-sub {
+      max-width: 270px;
+      margin: 0 auto;
+      line-height: 1.5;
+      font-size: 0.88rem;
+      color: var(--muted);
     }
 
     /* ===================== File Viewer Overlay ===================== */
@@ -957,7 +1111,7 @@
       width: 100%;
       max-width: 460px;
       border-radius: 22px 22px 0 0;
-      padding: 1.35rem 1.25rem calc(1.25rem + env(safe-area-inset-bottom, 0px));
+      padding: 1.3rem 1.2rem calc(1.2rem + env(safe-area-inset-bottom, 0px));
       box-shadow: 0 -8px 32px rgba(15, 23, 42, 0.2);
       animation: slideUpModal 0.18s ease-out;
       max-height: 90dvh;
@@ -970,33 +1124,34 @@
     }
 
     .ui-modal-icon {
-      width: 46px;
-      height: 46px;
-      border-radius: 14px;
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.4rem;
+      font-size: 1.3rem;
       flex-shrink: 0;
     }
 
     .ui-modal-msg {
       white-space: pre-line;
       color: var(--ink-secondary);
-      font-size: 0.96rem;
+      font-size: 0.94rem;
       line-height: 1.55;
-      word-break: break-word;
+      word-break: normal;
+      overflow-wrap: break-word;
     }
 
     /* ===================== Responsive Breakpoints ===================== */
-    @media (max-width: 380px) {
+    @media (max-width: 359.98px) {
       #balanceOut > [class*="col-"] {
         width: 100%;
       }
       .balance-item-box {
         flex-direction: row;
         justify-content: space-between;
-        padding: 0.65rem 0.9rem;
+        padding: 0.6rem 0.85rem;
       }
       .balance-type-name {
         margin-bottom: 0;
@@ -1007,30 +1162,78 @@
       .navbar-inner {
         padding: 0 1.25rem;
       }
+
       main.container {
         padding: 1.35rem 1.25rem 2.25rem;
       }
+
+      .btn-back {
+        width: auto;
+        height: auto;
+        min-height: 40px;
+        padding: 0.42rem 0.85rem;
+      }
+
+      .btn-back span {
+        display: inline;
+      }
+
+      .pane-header-left h5 {
+        font-size: 1.2rem;
+      }
+
       .profile-card, .balance-card {
-        padding: 1.4rem 1.5rem;
+        padding: 1.35rem 1.45rem;
       }
+
+      .profile-avatar {
+        width: 52px;
+        height: 52px;
+        font-size: 1.5rem;
+      }
+
+      #pName {
+        font-size: 1.12rem;
+      }
+
       .balance-item-box {
-        padding: 0.9rem 0.75rem;
+        padding: 0.85rem 0.7rem;
       }
+
+      .balance-num {
+        font-size: 1.5rem;
+      }
+
       .menu-card {
-        padding: 1.35rem 1rem;
+        padding: 1.25rem 0.95rem;
+        min-height: 130px;
       }
+
+      .menu-icon-wrap {
+        width: 50px;
+        height: 50px;
+        font-size: 1.45rem;
+      }
+
+      .menu-title {
+        font-size: 0.94rem;
+      }
+
       .detail-kv-row {
         flex-direction: row;
         gap: 0.75rem;
       }
+
       .detail-kv-label {
         min-width: 135px;
         flex-shrink: 0;
       }
+
       .ui-modal-backdrop {
         align-items: center;
         padding: 1rem;
       }
+
       .ui-modal-card {
         border-radius: 20px;
         padding: 1.5rem;
@@ -1042,34 +1245,42 @@
       body.has-bottom-nav {
         padding-bottom: 0;
       }
+
       .mobile-bottom-nav {
         display: none !important;
       }
+
       .desktop-nav-wrap.nav-ready {
         display: block;
       }
+
       .navbar-inner {
         flex-wrap: nowrap;
       }
+
       .navbar-brand {
-        font-size: 1.08rem;
+        font-size: 1.06rem;
       }
+
       .user-pill {
         width: auto;
         flex: 0 1 auto;
         max-width: 420px;
         border-radius: 999px;
-        padding: 0.32rem 0.85rem;
-        font-size: 0.85rem;
+        padding: 0.3rem 0.85rem;
+        font-size: 0.84rem;
       }
+
       .card-actions-grid {
         display: flex;
         flex-wrap: wrap;
         justify-content: flex-end;
       }
+
       .card-actions-grid.stretch-desktop .btn {
         flex: 1 1 0;
       }
+
       .card-actions-grid:not(.stretch-desktop) .btn {
         width: auto;
         flex: 0 0 auto;
@@ -1079,20 +1290,21 @@
 
     @media (min-width: 992px) {
       main.container {
-        padding-top: 1.75rem;
+        padding-top: 1.65rem;
         padding-bottom: 2.75rem;
       }
+
       .cards-grid.has-multiple {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 1rem;
       }
+
       .form-section-box {
-        padding: 1.25rem 1.35rem;
+        padding: 1.2rem 1.35rem;
       }
     }
   </style>
 </head>
-
 <body>
 
   <header class="app-top-shell">
@@ -1130,7 +1342,7 @@
         </button>
         <button type="button" class="nav-tab-btn d-none" id="dNavApproval" data-nav="approval" onclick="switchPane('approval')">
           <i class="bi bi-check2-circle"></i> อนุมัติใบลา
-          <span id="dPendingBadge" class="badge rounded-pill bg-danger">0</span>
+          <span id="dPendingBadge" class="badge rounded-pill bg-danger d-none">0</span>
         </button>
       </div>
     </div>
@@ -1139,7 +1351,7 @@
   <main class="container">
     <!-- กล่องสถานะระบบ -->
     <div id="msg" class="alert alert-primary shadow-sm" role="alert">
-      <div class="spinner-border spinner-border-sm me-2 flex-shrink-0" role="status"></div>
+      <div class="spinner-border spinner-border-sm flex-shrink-0" role="status"></div>
       <div>กำลังเชื่อมต่อระบบ...</div>
     </div>
 
@@ -1167,12 +1379,10 @@
                 <label class="form-label fw-bold" for="regCode">หมายเลขประจำตัว 10 หลัก</label>
                 <input type="text" id="regCode" class="form-control" placeholder="พิมพ์หมายเลข 10 หลัก" autocomplete="off">
               </div>
-
               <div class="mb-3">
                 <label class="form-label fw-bold" for="regPhone">เบอร์โทรศัพท์มือถือ</label>
                 <input type="tel" id="regPhone" class="form-control" placeholder="เช่น 0812345678" inputmode="tel" autocomplete="tel">
               </div>
-
               <button type="button" id="regBtn" class="btn btn-primary w-100 fw-bold mt-2">
                 <i class="bi bi-check2-square"></i> ส่งคำขอลงทะเบียน
               </button>
@@ -1186,19 +1396,21 @@
 
         <!-- แผงหน้าแรก (Home Pane) -->
         <div id="pane-home" class="pane on">
-          <div class="row g-3 mb-3 mb-lg-4">
+          <div class="row g-3 mb-3">
             <!-- การ์ดสรุปข้อมูลส่วนตัว -->
-            <div class="col-12 col-lg-5">
-              <div class="card profile-card bg-white h-100 d-flex justify-content-center">
-                <div class="d-flex align-items-center gap-3 w-100 min-w-0">
+            <div class="col-12 col-lg-5" id="profileCol">
+              <div class="card profile-card bg-white h-100 d-flex flex-column justify-content-center">
+                <div class="profile-top-row">
                   <div class="profile-avatar" aria-hidden="true">
                     <i class="bi bi-person-vcard"></i>
                   </div>
                   <div class="flex-grow-1 min-w-0">
-                    <h5 id="pName" class="fw-bold mb-1 text-dark">ชื่อ-นามสกุล</h5>
-                    <div id="pMeta" class="text-muted mb-2">ตำแหน่ง • แผนก</div>
-                    <div>
-                      <span id="pRoleBadge" class="badge bg-primary bg-opacity-10 text-primary">STAFF</span>
+                    <h5 id="pName" class="text-dark">ชื่อ-นามสกุล</h5>
+                    <div id="pMeta">ตำแหน่ง • แผนก</div>
+                    <div class="roles-wrap">
+                      <div id="pRoleBadge">
+                        <span class="role-chip">STAFF</span>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -1206,9 +1418,9 @@
             </div>
 
             <!-- การ์ดวันลาคงเหลือ -->
-            <div class="col-12 col-lg-7">
-              <div class="card balance-card h-100 d-flex justify-content-center">
-                <h6 class="fw-bold balance-card-title mb-3">
+            <div class="col-12 col-lg-7" id="balanceCol">
+              <div class="card balance-card h-100 d-flex flex-column justify-content-center">
+                <h6 class="balance-card-title">
                   <i class="bi bi-wallet2"></i> สิทธิ์วันลาคงเหลือ (ปีงบประมาณนี้)
                 </h6>
                 <div id="balanceOut" class="row g-2 text-center">
@@ -1219,7 +1431,8 @@
           </div>
 
           <!-- เมนูลัดทั่วไป -->
-          <div class="row g-2 g-sm-3 mb-3">
+          <div class="section-eyebrow">เมนูบริการและจัดการงาน</div>
+          <div class="row g-2 g-sm-3 mb-2" id="quickMenuRow">
             <div class="col-6 col-md-4 col-lg">
               <div class="card menu-card text-center bg-white h-100 cursor-pointer" role="button" tabindex="0" onclick="switchPane('leave-form')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();switchPane('leave-form');}">
                 <div class="menu-icon-wrap menu-icon-success">
@@ -1228,7 +1441,6 @@
                 <div class="menu-title">ยื่นใบลาใหม่</div>
               </div>
             </div>
-
             <div class="col-6 col-md-4 col-lg">
               <div class="card menu-card text-center bg-white h-100 cursor-pointer" role="button" tabindex="0" onclick="switchPane('leave-history')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();switchPane('leave-history');}">
                 <div class="menu-icon-wrap menu-icon-primary">
@@ -1237,7 +1449,6 @@
                 <div class="menu-title">ประวัติการลา</div>
               </div>
             </div>
-
             <div class="col-6 col-md-4 col-lg">
               <div class="card menu-card text-center bg-white h-100 cursor-pointer" role="button" tabindex="0" onclick="switchPane('my-wfh')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();switchPane('my-wfh');}">
                 <div class="menu-icon-wrap menu-icon-info">
@@ -1246,7 +1457,6 @@
                 <div class="menu-title">ตาราง WFH ของฉัน</div>
               </div>
             </div>
-
             <!-- เมนูอนุมัติ (ซ่อนไว้ถ้าไม่ใช่หัวหน้า) -->
             <div class="col-6 col-md-6 col-lg d-none" id="menuApproval">
               <div class="card menu-card menu-card-approval text-center h-100 cursor-pointer" role="button" tabindex="0" onclick="switchPane('approval')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();switchPane('approval');}">
@@ -1254,7 +1464,8 @@
                   <i class="bi bi-check2-circle"></i>
                 </div>
                 <div class="menu-title text-dark">
-                  <span>อนุมัติใบลา</span> <span id="pendingBadge" class="badge rounded-pill bg-danger">0</span>
+                  <span>อนุมัติใบลา</span>
+                  <span id="pendingBadge" class="badge pending-count-pill pending-count-zero">0</span>
                 </div>
               </div>
             </div>
@@ -1267,10 +1478,10 @@
             <div class="col-12 col-lg-10 col-xl-9">
               <div class="pane-header">
                 <div class="pane-header-left">
-                  <button type="button" class="btn btn-back" onclick="switchPane('home')">
+                  <button type="button" class="btn btn-back" onclick="switchPane('home')" aria-label="กลับหน้าหลัก">
                     <i class="bi bi-arrow-left"></i> <span>หน้าหลัก</span>
                   </button>
-                  <h5 id="leaveFormTitle" class="fw-bold mb-0 text-dark">ยื่นคำขอลา</h5>
+                  <h5 id="leaveFormTitle" class="fw-bold text-dark">ยื่นคำขอลา</h5>
                 </div>
               </div>
 
@@ -1304,7 +1515,6 @@
                         <i class="bi bi-calendar3 date-input-icon" aria-hidden="true"></i>
                       </div>
                     </div>
-
                     <div class="col-12 col-sm-6">
                       <label class="form-label fw-bold" for="leaveEnd">ถึงวันที่</label>
                       <div class="date-input-wrap">
@@ -1341,7 +1551,6 @@
                       <label class="form-label fw-bold" for="leaveContact">ติดต่อได้ที่ <span class="text-muted fw-normal">(ไม่บังคับ)</span></label>
                       <input type="text" id="leaveContact" class="form-control" maxlength="200" placeholder="เช่น เบอร์โทร หรือสถานที่ระหว่างลา">
                     </div>
-
                     <div class="col-12 col-md-6">
                       <label class="form-label fw-bold" for="leaveSubstitute">ผู้ปฏิบัติหน้าที่แทน <span class="text-muted fw-normal">(ไม่บังคับ)</span></label>
                       <select id="leaveSubstitute" class="form-select">
@@ -1380,10 +1589,10 @@
         <div id="pane-leave-history" class="pane">
           <div class="pane-header">
             <div class="pane-header-left">
-              <button type="button" class="btn btn-back" onclick="switchPane('home')">
+              <button type="button" class="btn btn-back" onclick="switchPane('home')" aria-label="กลับหน้าหลัก">
                 <i class="bi bi-arrow-left"></i> <span>หน้าหลัก</span>
               </button>
-              <h5 class="fw-bold mb-0 text-dark">ประวัติคำขอลา</h5>
+              <h5 class="fw-bold text-dark">ประวัติคำขอลา</h5>
             </div>
           </div>
           <div id="historyOut">
@@ -1397,10 +1606,10 @@
             <div class="col-12 col-lg-9">
               <div class="pane-header">
                 <div class="pane-header-left">
-                  <button type="button" class="btn btn-back" onclick="switchPane('home')">
+                  <button type="button" class="btn btn-back" onclick="switchPane('home')" aria-label="กลับหน้าหลัก">
                     <i class="bi bi-arrow-left"></i> <span>หน้าหลัก</span>
                   </button>
-                  <h5 class="fw-bold mb-0 text-dark">ตาราง WFH ของฉัน</h5>
+                  <h5 class="fw-bold text-dark">ตาราง WFH ของฉัน</h5>
                 </div>
               </div>
 
@@ -1432,10 +1641,10 @@
         <div id="pane-approval" class="pane">
           <div class="pane-header">
             <div class="pane-header-left">
-              <button type="button" class="btn btn-back" onclick="switchPane('home')">
+              <button type="button" class="btn btn-back" onclick="switchPane('home')" aria-label="กลับหน้าหลัก">
                 <i class="bi bi-arrow-left"></i> <span>หน้าหลัก</span>
               </button>
-              <h5 class="fw-bold mb-0 text-dark">ใบลารอการอนุมัติ</h5>
+              <h5 class="fw-bold text-dark">ใบลารอการอนุมัติ</h5>
             </div>
           </div>
           <div id="approvalOut">
@@ -1449,10 +1658,10 @@
             <div class="col-12 col-lg-10">
               <div class="pane-header">
                 <div class="pane-header-left">
-                  <button type="button" class="btn btn-back" data-act="back-history">
+                  <button type="button" class="btn btn-back" data-act="back-history" aria-label="ย้อนกลับ">
                     <i class="bi bi-arrow-left"></i> <span>ย้อนกลับ</span>
                   </button>
-                  <h5 class="fw-bold mb-0 text-dark">รายละเอียดใบลา</h5>
+                  <h5 class="fw-bold text-dark">รายละเอียดใบลา</h5>
                 </div>
               </div>
               <div id="detailOut">
@@ -1532,6 +1741,7 @@
   </div>
 
   <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+
   <script>
     const LIFF_ID = '2012347393-9duzGDMx';
     const API_URL = 'https://script.google.com/macros/s/AKfycbyxdXyW1pmlMHSNvhkHqd3NUuEloJLOd1cx1uozQ4wU4fz1gAl_evliPHAmsstzxtjg/exec';
@@ -1545,6 +1755,7 @@
     })();
 
     const $ = id => document.getElementById(id);
+
     const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g,
       c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -1580,6 +1791,32 @@
       m.innerHTML = text;
     };
 
+    // จัดรูปแบบข้อมูลตำแหน่ง สังกัด และป้ายบทบาทแยกชิ้นอย่างเป็นระเบียบ
+    function renderProfileMeta(position, unit) {
+      const pos = String(position || '').trim();
+      const un = String(unit || '').trim();
+      if (pos && un) {
+        $('pMeta').innerHTML = `<div>${esc(pos)}</div><div class="meta-unit-line mt-1"><i class="bi bi-diagram-2"></i><span>${esc(un)}</span></div>`;
+      } else {
+        $('pMeta').textContent = pos || un || '-';
+      }
+    }
+
+    function renderRoleChips(roles) {
+      const list = Array.isArray(roles) ? roles : [];
+      if (!list.length) {
+        $('pRoleBadge').innerHTML = '<span class="role-chip">กำลังพล</span>';
+        return;
+      }
+      $('pRoleBadge').innerHTML = list.map(r => {
+        const lbl = typeof r === 'string' ? r : (r.label || r.code || '');
+        let cls = 'role-chip';
+        if (/ผอ\.|รอง|หัวหน้า|อนุมัติ/.test(lbl)) cls += ' role-chip-exec';
+        else if (/ดูแลระบบ|ธุรการ|ADMIN/i.test(lbl)) cls += ' role-chip-admin';
+        return `<span class="${cls}">${esc(lbl)}</span>`;
+      }).join('');
+    }
+
     // ===================== กล่องโต้ตอบที่เป็นมิตรกับผู้ใช้ (แทน alert/confirm/prompt) =====================
     let activeDialogResolve = null;
 
@@ -1603,13 +1840,13 @@
           warning: { cls: 'bg-warning bg-opacity-15 text-warning', icon: 'bi-exclamation-triangle-fill', btn: 'btn-primary' },
           danger:  { cls: 'bg-danger bg-opacity-10 text-danger', icon: 'bi-exclamation-octagon-fill', btn: 'btn-danger' }
         };
-        const st = iconMap[variant] || iconMap.primary;
 
+        const st = iconMap[variant] || iconMap.primary;
         iconBox.className = 'ui-modal-icon ' + st.cls;
         iconBox.innerHTML = `<i class="bi ${st.icon}"></i>`;
+
         titleEl.textContent = opts.title || 'แจ้งเตือน';
         msgEl.textContent = opts.message || '';
-
         errEl.classList.add('d-none');
         errEl.textContent = '';
 
@@ -1623,6 +1860,7 @@
 
         cancelBtn.classList.toggle('d-none', opts.mode === 'alert');
         cancelBtn.textContent = opts.cancelText || 'ยกเลิก';
+
         okBtn.className = 'btn flex-grow-1 flex-sm-grow-0 ' + (opts.okClass || st.btn);
         okBtn.textContent = opts.okText || 'ตกลง';
 
@@ -1681,7 +1919,10 @@
     // ===================== อัปเดตป้ายแจ้งเตือนจำนวนรออนุมัติทุกจุด =====================
     function syncPendingBadges(count) {
       const n = Number(count || 0);
-      if ($('pendingBadge')) $('pendingBadge').textContent = n;
+      if ($('pendingBadge')) {
+        $('pendingBadge').textContent = n;
+        $('pendingBadge').className = 'badge pending-count-pill ' + (n > 0 ? 'bg-danger' : 'pending-count-zero');
+      }
       if ($('dPendingBadge')) {
         $('dPendingBadge').textContent = n;
         $('dPendingBadge').classList.toggle('d-none', n <= 0);
@@ -1709,12 +1950,14 @@
         });
         return;
       }
+
       const opt = {
         dateFormat: 'Y-m-d',   // ค่าที่ส่งไป Backend
         altInput: true,
         altFormat: 'd/m/y',    // ค่าที่แสดงบนหน้าจอ = วว/ดด/ปป
         disableMobile: true
       };
+
       if (flatpickr.l10ns && flatpickr.l10ns.th) opt.locale = 'th';
 
       if (!fpEnd && $('leaveEnd')) {
@@ -1723,6 +1966,7 @@
           onChange: () => updateLeaveBalance()
         });
       }
+
       if (!fpStart && $('leaveStart')) {
         fpStart = flatpickr($('leaveStart'), {
           ...opt,
@@ -1737,6 +1981,7 @@
           }
         });
       }
+
       if (!fpWfh && $('myWfhDate')) {
         fpWfh = flatpickr($('myWfhDate'), opt);
       }
@@ -1779,6 +2024,7 @@
 
     async function api(action, payload) {
       if (IS_PREVIEW_MODE) return previewMockApi(action, payload);
+
       let res, j;
       const idToken = idTokenOrRelogin();
       try {
@@ -1788,7 +2034,9 @@
           body: JSON.stringify({ action, payload: payload || {}, idToken })
         });
       } catch (e) { throw new Error('ติดต่อเซิร์ฟเวอร์ไม่ได้'); }
+
       try { j = await res.json(); } catch (e) { throw new Error('รูปแบบข้อมูลตอบกลับไม่ถูกต้อง'); }
+
       if (!j.ok) {
         if (j.error && j.error.code === 'UNAUTHENTICATED' && relogin()) {
           throw Object.assign(new Error('การยืนยันตัวตนหมดอายุ กำลังเข้าสู่ระบบใหม่...'), { code: 'RELOGIN' });
@@ -1984,7 +2232,6 @@
       $('leaveAttachOld').innerHTML = '<i class="bi bi-check-circle-fill me-1"></i>มีเอกสารแนบเดิมอยู่แล้ว เลือกไฟล์ใหม่เฉพาะเมื่อต้องการเปลี่ยนเอกสาร';
       $('leavePreview').classList.add('d-none');
       $('leaveSubmitBtn').innerHTML = `<i class="bi bi-send me-1"></i> ${rec ? 'ส่งใบลาที่แก้ไขแล้ว' : 'ส่งคำขอลา'}`;
-
       await Promise.all([loadLeaveTypes(), loadSubstitutes()]);
       if (rec) {
         $('leaveType').value = rec.type_id;
@@ -2015,6 +2262,7 @@
       if (file.type === 'application/pdf') throw new Error('ไฟล์ PDF ต้องมีขนาดไม่เกิน 5 MB');
       const isImage = (file.type || '').startsWith('image/') || /\.(heic|heif)$/i.test(file.name || '');
       if (!isImage) throw new Error('รองรับเฉพาะไฟล์ PDF, JPG, PNG');
+
       const url = URL.createObjectURL(file);
       try {
         const img = await new Promise((ok, no) => {
@@ -2047,7 +2295,7 @@
             <div class="card empty-state-box bg-white">
               <div><span class="empty-state-icon"><i class="bi bi-journal-x"></i></span></div>
               <div class="fw-bold text-dark mb-1">ยังไม่มีประวัติการลา</div>
-              <div class="small">เมื่อท่านยื่นคำขอลา รายการและสถานะการอนุมัติจะแสดงที่หน้านี้</div>
+              <div class="empty-state-sub">เมื่อท่านยื่นคำขอลา รายการและสถานะการอนุมัติจะแสดงที่หน้านี้</div>
             </div>`;
           return;
         }
@@ -2138,7 +2386,7 @@
 
         out.innerHTML = `<div class="card p-3 p-sm-4 bg-white">
           <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 pb-2 mb-2 border-bottom">
-            <div class="fw-bold text-primary">
+            <div class="fw-bold text-primary small">
               <i class="bi bi-calendar-week me-1"></i> สัปดาห์วันที่ ${esc(thDateBe(mon))} – ${esc(thDateBe(fri))}
             </div>
           </div>
@@ -2169,7 +2417,7 @@
             <div class="card empty-state-box bg-white">
               <div><span class="empty-state-icon text-success bg-success bg-opacity-10"><i class="bi bi-check2-all"></i></span></div>
               <div class="fw-bold text-dark mb-1">ไม่มีรายการรออนุมัติ</div>
-              <div class="small">พิจารณาคำขอลาครบทุกรายการเรียบร้อยแล้ว</div>
+              <div class="empty-state-sub">พิจารณาคำขอลาครบทุกรายการเรียบร้อยแล้ว</div>
             </div>`;
           return;
         }
@@ -2181,31 +2429,23 @@
                 <span class="badge bg-warning bg-opacity-15 text-dark border border-warning-subtle">${esc(item.id)}</span>
                 <span class="badge bg-light text-secondary border">ยื่นเมื่อ: ${esc(item.created_at ? item.created_at.slice(0, 16) : '-')}</span>
               </div>
-
               <div class="mb-2">
-                <div class="fw-bold text-dark" style="font-size: 1.05rem; word-break: break-word;">${esc(item.name)}</div>
+                <div class="fw-bold text-dark" style="font-size: 1.02rem;">${esc(item.name)}</div>
                 <div class="text-muted small">สังกัด: ${esc(item.unit || '-')}</div>
               </div>
-
               ${item.behalf ? '<div class="badge bg-info-subtle text-info-emphasis border border-info-subtle mb-2 text-wrap text-start">รอรอง ผอ. · ท่านอนุมัติแทนได้ (ผ่านขั้นรองและขั้นของท่านในครั้งเดียว)</div>' : ''}
-
               <div class="small text-primary fw-bold mb-2">
                 <i class="bi bi-tag-fill me-1"></i>${esc(item.type)} • ${esc(item.range)} (${esc(item.days)} วัน)
               </div>
-
               <div class="reason-box mb-2"><b>เหตุผล:</b> ${esc(item.reason)}</div>
-
               ${item.warning ? `
                 <div class="alert alert-warning py-2 px-3 mb-2 small text-dark fw-bold border-warning">
                   <i class="bi bi-exclamation-triangle-fill me-1 text-warning"></i> ${esc(item.warning)}
                 </div>` : ''}
-
               ${item.status === 'CANCEL_REQ' ? `<div class="alert alert-warning py-2 px-3 mb-2 small">ขอยกเลิกใบลาที่อนุมัติแล้ว${item.cancel_reason ? ' · เหตุผล: <b>' + esc(item.cancel_reason) + '</b>' : ''}</div>` : ''}
-
               <div id="balance-summary-${esc(item.id)}" class="small text-muted bg-white border p-2 rounded-3 mb-2">
                 <span class="spinner-border spinner-border-sm me-1 text-primary"></span> กำลังโหลดสิทธิ์วันลา...
               </div>
-
               ${item.attachment_url ? `
                 <div class="mb-3">
                   <button type="button" class="btn btn-outline-primary btn-sm w-100" data-act="file" data-id="${esc(item.id)}">
@@ -2213,7 +2453,6 @@
                   </button>
                 </div>` : '<div class="small text-muted mb-3"><i class="bi bi-paperclip me-1"></i>ไม่มีเอกสารแนบ</div>'}
             </div>
-
             <div class="pt-2 border-top">${decideButtons(item)}</div>
           </div>`).join('') + '</div>';
 
@@ -2274,7 +2513,8 @@
     function decideButtons(item) {
       const cancelReq = item.status === 'CANCEL_REQ';
       const a = `data-id="${esc(item.id)}" data-stamp="${esc(item.stamp || '')}"`;
-      return `<div class="card-actions-grid stretch-desktop">
+      const threeCls = cancelReq ? '' : 'has-3-btns';
+      return `<div class="card-actions-grid stretch-desktop ${threeCls}">
         <button type="button" class="btn btn-success btn-sm" data-act="decide" data-decision="APPROVE" ${a}>
           <i class="bi bi-check-lg"></i> <span>${cancelReq ? 'อนุมัติให้ยกเลิก' : 'อนุมัติ'}</span>
         </button>
@@ -2291,7 +2531,6 @@
     window.processApproval = async function (reqId, decision, stamp, holder) {
       const LABEL = { APPROVE: 'อนุมัติ', REJECT: 'ไม่อนุมัติ', RETURN: 'ส่งกลับให้แก้ไข' };
       let comment = '';
-
       if (decision === 'APPROVE') {
         const ok = await uiConfirm(`ยืนยันการอนุมัติใบลาเลขที่ ${reqId} ใช่หรือไม่?`, 'ยืนยันการอนุมัติ', 'success', 'ยืนยันอนุมัติ');
         if (!ok) return;
@@ -2314,7 +2553,6 @@
 
       const btns = holder ? holder.querySelectorAll('button') : [];
       btns.forEach(b => b.disabled = true);
-
       try {
         await api(APPROVE_ACTION, { id: reqId, action: decision, comment: comment.trim(), stamp });
         await uiAlert(`บันทึกผล "${LABEL[decision]}" สำหรับใบลา ${reqId} เรียบร้อยแล้ว`, 'บันทึกผลสำเร็จ', 'success');
@@ -2359,12 +2597,10 @@
 
       const out = $('detailOut');
       out.innerHTML = '<div class="text-center py-5 text-muted"><div class="spinner-border spinner-border-sm me-2"></div>กำลังโหลดรายละเอียดใบลา...</div>';
-
       try {
         const v = DETAIL = await api('leave.get', { id });
         const row = (k, val) => val ? `<div class="detail-kv-row"><div class="detail-kv-label">${k}</div><div class="detail-kv-val">${val}</div></div>` : '';
         const steps = (v.route && v.route.steps || []).filter(s => s.level);
-
         const can = v.can || {};
         let act = '';
         if (can.edit) {
@@ -2377,7 +2613,7 @@
         let leftCol = `<div class="card p-3 p-sm-4 bg-white mb-3">
           <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 pb-2 mb-2 border-bottom">
             <div>
-              <span class="fw-bold text-dark" style="font-size:1.08rem;">${esc(v.type)}</span>
+              <span class="fw-bold text-dark" style="font-size:1.05rem;">${esc(v.type)}</span>
               <span class="text-muted small ms-1">(${esc(v.id)})</span>
             </div>
             <span class="badge rounded-pill ${ST_BADGE[v.status] || 'bg-secondary'}">${esc(v.status_label)}</span>
@@ -2412,7 +2648,6 @@
             <div class="text-muted small">รายชื่อในสายเป็นผู้ดำรงตำแหน่งตอนยื่น ผู้พิจารณาจริงดูที่ "รอพิจารณาโดย"</div>
           </div>`;
         }
-
         if ((v.timeline || []).length) {
           rightCol += `<div class="card p-3 p-sm-4 bg-white mb-3">
             <div class="fw-bold mb-3"><i class="bi bi-clock-history text-primary me-1"></i>ประวัติการดำเนินการ</div>
@@ -2469,21 +2704,12 @@
       col.id = 'menuAdminPortal';
       col.innerHTML = `
         <div class="card menu-card text-center bg-white h-100 cursor-pointer" role="button" tabindex="0" onclick="if(!IS_PREVIEW_MODE){location.href='admin.html';}else{uiAlert('เมื่อนำไปใช้งานจริง ปุ่มนี้จะเปิดไปยังหน้าระบบธุรการ (admin.html)');}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
-          <div class="menu-icon-wrap" style="background:#e0e7ff;color:#1e40af;">
+          <div class="menu-icon-wrap menu-icon-admin">
             <i class="bi bi-shield-lock-fill"></i>
           </div>
           <div class="menu-title">ระบบธุรการ / กำลังพล</div>
         </div>`;
       row.appendChild(col);
-    }
-
-    function readFileAsBase64(file) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve({ name: file.name, type: file.type, size: file.size, base64: reader.result });
-        reader.onerror = error => reject(error);
-        reader.readAsDataURL(file);
-      });
     }
 
     // เปิดใช้งานแถบเมนูนำทางสำหรับผู้ใช้ที่ลงทะเบียนแล้ว
@@ -2524,7 +2750,6 @@
         const btn = $('leaveSubmitBtn'), label = btn.innerHTML;
         const busy = t => { btn.innerHTML = `<span class="spinner-border spinner-border-sm me-1"></span> ${t}`; };
         btn.disabled = true;
-
         try {
           busy('กำลังตรวจสอบใบลา...');
           clearTimeout(previewTimer);
@@ -2534,14 +2759,12 @@
             await uiAlert('ยังไม่สามารถส่งคำขอลาได้:\n• ' + pv.errors.join('\n• '), 'ไม่ผ่านเงื่อนไขการลา', 'danger');
             return;
           }
-
           const fileInput = $('leaveAttachment');
           const hasNewFile = fileInput.files && fileInput.files.length > 0;
           if (pv.need_attach && !hasNewFile && !(EDIT && EDIT.has_attach)) {
             await uiAlert('ใบลาประเภท/จำนวนวันนี้จำเป็นต้องแนบเอกสารประกอบ', 'ต้องแนบเอกสาร', 'warning');
             return;
           }
-
           const warn = (pv.warnings || []).length ? '\n\nข้อควรทราบ:\n• ' + pv.warnings.join('\n• ') : '';
           const ok = await uiConfirm(`ยืนยันการส่งคำขอลาจำนวน ${pv.days} วัน ใช่หรือไม่?${warn}`, 'ยืนยันการส่งใบลา', 'success', 'ยืนยันส่งใบลา');
           if (!ok) return;
@@ -2579,13 +2802,13 @@
     // แสดงตัวอย่างโครงสร้างหน้าจอเฉพาะเมื่อเปิดดูใน Iframe ตัวอย่าง (ไม่รบกวนการใช้งานจริงบน LINE / เบราว์เซอร์ปกติ)
     function startIframePreviewFallback() {
       IS_PREVIEW_MODE = true;
-      say('info', '<i class="bi bi-display me-1 flex-shrink-0"></i> <div><b>ตัวอย่างการแสดงผลหน้าจอ (Preview)</b> — เมื่อเปิดใช้งานจริงผ่าน LINE LIFF ระบบจะดึงข้อมูลผู้ใช้งานและวันลาจากฐานข้อมูลจริงโดยอัตโนมัติ</div>');
+      say('info', '<i class="bi bi-display flex-shrink-0"></i> <div><b>ตัวอย่างการแสดงผลหน้าจอ (Preview)</b> — เมื่อเปิดใช้งานจริงผ่าน LINE LIFF ระบบจะดึงข้อมูลผู้ใช้งานและวันลาจากฐานข้อมูลจริงโดยอัตโนมัติ</div>');
       $('app').classList.remove('d-none');
       $('view-reg').classList.remove('d-none');
-      $('who').textContent = 'ตัวอย่างผู้ใช้งาน (แสดงยศ-ชื่อ-นามสกุลเต็ม)';
-      $('pName').textContent = 'ชื่อ-นามสกุล (ตัวอย่างหน้าจอ)';
-      $('pMeta').textContent = 'ตำแหน่ง • สังกัดกองประชาสัมพันธ์';
-      $('pRoleBadge').textContent = 'กำลังพล (ตัวอย่างการแสดงผล)';
+      $('who').textContent = 'พันเอก ภูมิจิต ภูมินาถ (ตัวอย่างหน้าจอ)';
+      $('pName').textContent = 'พันเอก ภูมิจิต ภูมินาถ';
+      renderProfileMeta('ผู้อำนวยการกองประชาสัมพันธ์', 'กองบังคับการกอง');
+      renderRoleChips(['กำลังพล', 'ผอ.กอง', 'ผู้ดูแลระบบ']);
       $('menuApproval').classList.remove('d-none');
       addAdminCardIfAllowed(['*']);
       syncPendingBadges(0);
@@ -2608,8 +2831,8 @@
 
       try {
         initDatePickers();
-        if (typeof liff === 'undefined') throw new Error('ไม่สามารถโหลดชุดคำสั่ง LINE LIFF ได้');
 
+        if (typeof liff === 'undefined') throw new Error('ไม่สามารถโหลดชุดคำสั่ง LINE LIFF ได้');
         await liff.init({ liffId: LIFF_ID });
 
         if (!liff.isLoggedIn()) {
@@ -2629,11 +2852,13 @@
         if (!me.registered) {
           $('view-unreg').classList.remove('d-none');
           $('who').textContent = (me.line && (me.line.name || me.line.displayName)) || 'ผู้ใช้งานทั่วไป';
+
           if (me.registration === 'PENDING') {
             $('regPendingBox').classList.remove('d-none');
             $('regBtn').disabled = true;
             $('regBtn').innerHTML = '<i class="bi bi-hourglass-split"></i> รอการตรวจสอบจากธุรการ';
           }
+
           $('regBtn').onclick = async () => {
             const code = $('regCode').value.trim();
             const phone = $('regPhone').value.trim();
@@ -2652,17 +2877,17 @@
               $('regBtn').disabled = false;
             }
           };
+
         } else {
           $('view-reg').classList.remove('d-none');
           MY_PID = me.person.pid;
           $('who').textContent = me.person.name;
           $('pName').textContent = me.person.name;
-          $('pMeta').textContent = `${me.person.position || ''} • ${me.person.unit || ''}`;
-          $('pRoleBadge').textContent = me.roles.map(r => r.label).join(', ');
+          renderProfileMeta(me.person.position, me.person.unit);
+          renderRoleChips(me.roles);
 
           const perms = me.permissions || [];
           const canApprove = perms.includes('*') || perms.includes('leave.approve');
-
           enableRegisteredNavigation(me.can_view_own, canApprove);
 
           if (canApprove) {
@@ -2675,8 +2900,10 @@
 
           if (me.can_view_own === false) {
             // H1: ผู้ที่ไม่ลาในระบบ (เช่น ผอ.กอง) ไม่ต้องแสดงวันลาคงเหลือและเมนูของผู้ลา
-            const bc = $('balanceOut').closest('.col-12');
+            const bc = $('balanceCol');
             if (bc) bc.classList.add('d-none');
+            const pc = $('profileCol');
+            if (pc) pc.classList.replace('col-lg-5', 'col-lg-12');
             ["switchPane('leave-form')", "switchPane('leave-history')", "switchPane('my-wfh')"].forEach(k => {
               const c = document.querySelector(`.menu-card[onclick="${k}"]`);
               if (c && c.parentElement) c.parentElement.classList.add('d-none');
@@ -2711,7 +2938,7 @@
         if (inCrossFrame && (typeof liff === 'undefined' || !liff.isInClient || !liff.isInClient())) {
           startIframePreviewFallback();
         } else {
-          say('danger', '<i class="bi bi-wifi-off me-1 flex-shrink-0"></i> <div>เชื่อมต่อระบบไม่สำเร็จ: ' + esc(e.message) + '</div>');
+          say('danger', '<i class="bi bi-wifi-off flex-shrink-0"></i> <div>เชื่อมต่อระบบไม่สำเร็จ: ' + esc(e.message) + '</div>');
         }
       }
     }
