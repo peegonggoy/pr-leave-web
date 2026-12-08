@@ -1273,6 +1273,9 @@
       font-size: 1.55rem;
       margin-bottom: 0.85rem;
     }
+      /* รายละเอียดการลารายคนเปิดซ้อนบนตารางสรุปได้ */
+    #leaveDetailModal { z-index: 1065; }
+    .modal-backdrop ~ .modal-backdrop { z-index: 1062; }
   </style>
 </head>
 
@@ -1519,6 +1522,9 @@
                 <input class="form-check-input" type="checkbox" id="personShowInactive">
                 <label class="form-check-label small fw-medium text-secondary" for="personShowInactive">แสดงผู้ที่ปิดใช้งาน</label>
               </div>
+              <button type="button" id="leaveSumBtn" class="btn btn-outline-primary btn-sm px-3 flex-grow-1 flex-sm-grow-0 text-nowrap" title="ดูว่าใครลาอะไรไปแล้วเท่าไหร่">
+                <i class="bi bi-bar-chart-line"></i> สรุปการลา
+              </button>
               <button type="button" id="personAddBtn" class="btn btn-success btn-sm px-3 flex-grow-1 flex-sm-grow-0 text-nowrap">
                 <i class="bi bi-person-plus-fill"></i> เพิ่มบุคลากร
               </button>
@@ -1717,6 +1723,41 @@
             <i class="bi bi-check2-circle"></i> บันทึกข้อมูล
           </button>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal สรุปการลาทุกคน (แท็บบุคลากร) -->
+  <div class="modal fade" id="leaveSumModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-scrollable modal-fullscreen-md-down">
+      <div class="modal-content border-0 shadow-lg rounded-4">
+        <div class="modal-header border-bottom-0 pb-0 px-4 pt-4">
+          <h5 class="modal-title fw-bold"><i class="bi bi-bar-chart-line text-primary me-1"></i>สรุปการลาของกำลังพล</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="ปิด"></button>
+        </div>
+        <div class="modal-body px-4 py-3">
+          <div class="d-flex flex-wrap gap-2 align-items-center mb-2">
+            <select id="lsYear" class="form-select form-select-sm" style="max-width:230px"></select>
+            <select id="lsUnit" class="form-select form-select-sm" style="max-width:200px"><option value="">ทุกแผนก</option></select>
+            <input id="lsSearch" type="text" class="form-control form-control-sm" style="max-width:200px" placeholder="ค้นหาชื่อ">
+            <button id="lsCsvBtn" class="btn btn-outline-secondary btn-sm ms-md-auto" title="เปิดด้วย Excel ได้"><i class="bi bi-download me-1"></i>ดาวน์โหลด CSV</button>
+          </div>
+          <div class="small text-muted mb-2">ช่องละ 2 ตัวเลข: <b>ใช้ไป</b> (รวมวันที่ลาก่อนเปิดระบบที่ธุรการกรอกเป็นปรับยอดติดลบ) / <span class="text-success">คงเหลือ</span> · <span class="text-warning-emphasis">รอ</span> = รออนุมัติ · กดชื่อเพื่อดูรายละเอียด 2 ปี</div>
+          <div id="lsOut"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal ข้อมูลการลารายคน 2 ปี -->
+  <div class="modal fade" id="leaveDetailModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-scrollable modal-fullscreen-md-down">
+      <div class="modal-content border-0 shadow-lg rounded-4">
+        <div class="modal-header border-bottom-0 pb-0 px-4 pt-4">
+          <h5 class="modal-title fw-bold" id="ldTitle">ข้อมูลการลา</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="ปิด"></button>
+        </div>
+        <div class="modal-body px-4 py-3"><div id="ldOut"></div></div>
       </div>
     </div>
   </div>
@@ -2677,6 +2718,7 @@
         case 'hol-edit': editHoliday(d.date, d.name, d.note); break;
         case 'hol-del': deleteHoliday(d.date); break;
         case 'person-edit': editPerson(d.id); break;
+        case 'person-leave': ev.preventDefault(); openPersonLeave(d.id); break;
         case 'person-unlink': unlinkPersonLine(d.id); break;
         case 'person-off': deactivatePerson(d.id, d.name); break;
         case 'wfh-toggle': toggleWfh(d.id, d.date); break;
@@ -2746,6 +2788,7 @@
                     : `<span class="badge bg-secondary bg-opacity-10 text-secondary px-2 py-1">ยังไม่ผูก</span>`}
                 </td>
                 <td class="text-end pe-3 text-nowrap td-actions-row">
+                  <button type="button" class="btn btn-outline-success btn-sm me-1" data-act="person-leave" data-id="${esc(p.pid)}" title="ข้อมูลการลา 2 ปี"><i class="bi bi-calendar2-week"></i> <span class="d-md-none">การลา</span></button>
                   <button type="button" class="btn btn-outline-primary btn-sm me-1" data-act="person-edit" data-id="${esc(p.pid)}" title="แก้ไขข้อมูล/สิทธิ์"><i class="bi bi-pencil-square"></i> <span class="d-md-none">แก้ไข</span></button>
                   ${p.linked ? `<button type="button" class="btn btn-outline-warning btn-sm me-1" data-act="person-unlink" data-id="${esc(p.pid)}" title="ยกเลิกผูก LINE"><i class="bi bi-link-45deg"></i> <span class="d-md-none">ยกเลิก LINE</span></button>` : ''}
                   ${p.active === false ? '' : `<button type="button" class="btn btn-outline-danger btn-sm" data-act="person-off" data-id="${esc(p.pid)}" data-name="${esc(p.name)}" title="ปิดใช้งาน"><i class="bi bi-person-x"></i> <span class="d-md-none">ปิดใช้งาน</span></button>`}
@@ -2754,6 +2797,109 @@
           </tbody>
         </table>
       </div></div>`;
+    }
+
+    // ===== สรุปการลา (ธุรการ/ผู้ดูแลระบบ) =====
+    let LEAVE_SUM = null;
+    const fmtN = n => (n == null || n === '') ? '-' : Number(n).toLocaleString('en-US', { maximumFractionDigits: 1 });
+    const LV_ST = { PENDING: ['รออนุมัติ', 'bg-warning text-dark'], APPROVED: ['อนุมัติแล้ว', 'bg-success'], REJECTED: ['ไม่อนุมัติ', 'bg-danger'],
+      RETURNED: ['ส่งกลับแก้ไข', 'bg-info text-dark'], CANCELLED: ['ยกเลิกแล้ว', 'bg-secondary'], CANCEL_REQ: ['ขอยกเลิก', 'bg-warning text-dark'], WITHDRAWN: ['ถอนใบลา', 'bg-secondary'] };
+    const curFy = () => { const d = new Date(); return d.getFullYear() + (d.getMonth() >= 9 ? 1 : 0) + 543; };
+
+    function openLeaveSummary() {
+      const fy = curFy();
+      $('lsYear').innerHTML = [fy, fy - 1].map((y, i) => `<option value="${y}">ปีงบ ${y}${i ? ' (ปีที่แล้ว)' : ' (ปีนี้)'}</option>`).join('');
+      $('lsUnit').innerHTML = $('personUnitFilter').innerHTML;          // ใช้รายชื่อแผนกชุดเดียวกับหน้ารายชื่อ
+      $('lsUnit').value = $('personUnitFilter').value || '';
+      bootstrap.Modal.getOrCreateInstance($('leaveSumModal')).show();
+      loadLeaveSummary();
+    }
+
+    async function loadLeaveSummary() {
+      $('lsOut').innerHTML = '<div class="text-center py-5"><div class="spinner-border text-primary"></div><div class="small text-muted mt-2">กำลังคำนวณยอดการลาทุกคน...</div></div>';
+      try {
+        LEAVE_SUM = await api('leave.summary', { fiscal_year: Number($('lsYear').value) });
+        renderLeaveSummary();
+      } catch (e) { $('lsOut').innerHTML = `<div class="alert alert-danger border-0">${esc(e.message)}</div>`; }
+    }
+
+    function lsRows() {
+      const u = $('lsUnit').value, q = $('lsSearch').value.trim().toLowerCase();
+      return LEAVE_SUM.rows.filter(r => (!u || r.unit_id === u) && (!q || r.name.toLowerCase().includes(q)));
+    }
+
+    function lsCell(i) {
+      if (!i.configured) return i.used_all ? `<b>${fmtN(i.used_all)}</b>` : '<span class="text-muted">-</span>';
+      const left = i.unlimited ? '<span class="text-muted">ไม่จำกัด</span>'
+        : `<span class="${i.left <= 0 ? 'text-danger fw-bold' : 'text-success'}">${fmtN(i.left)}</span>`;
+      return `<b>${fmtN(i.used_all)}</b> / ${left}${i.pending ? `<div class="text-warning-emphasis" style="font-size:.72rem">รอ ${fmtN(i.pending)}</div>` : ''}`;
+    }
+
+    function renderLeaveSummary() {
+      if (!LEAVE_SUM) return;
+      const rows = lsRows(), T = LEAVE_SUM.types;
+      if (!rows.length) { $('lsOut').innerHTML = '<div class="text-center text-muted py-4">ไม่พบบุคลากร</div>'; return; }
+      $('lsOut').innerHTML = `<div class="table-responsive"><table class="table table-custom table-sm align-middle small mb-0">
+        <thead><tr><th class="ps-2">ชื่อ-นามสกุล</th>${T.map(t => `<th class="text-center text-nowrap">${esc(t.name)}<div class="fw-normal text-muted" style="font-size:.7rem">ใช้ไป / คงเหลือ</div></th>`).join('')}
+          <th class="text-center text-nowrap">ลาประเภทอื่น<div class="fw-normal text-muted" style="font-size:.7rem">วัน (ครั้ง)</div></th></tr></thead>
+        <tbody>${rows.map(r => `<tr>
+          <td class="ps-2"><a href="#" class="fw-semibold text-decoration-none" data-act="person-leave" data-id="${esc(r.pid)}">${esc(r.name)}</a><div class="text-muted" style="font-size:.72rem">${esc(r.unit || '-')}</div></td>
+          ${r.items.map(i => `<td class="text-center text-nowrap">${lsCell(i)}</td>`).join('')}
+          <td class="text-center">${r.other.days ? `${fmtN(r.other.days)} (${r.other.times})` : '<span class="text-muted">-</span>'}</td></tr>`).join('')}
+        </tbody></table></div>
+        <div class="small text-muted mt-2">${rows.length} คน · ปีงบประมาณ ${LEAVE_SUM.fiscal_year}${LEAVE_SUM.fiscal_year < LEAVE_SUM.current_fy ? ' · ปีที่แล้วมีตัวเลขเฉพาะที่ธุรการกรอกปรับยอดไว้ในชีต Balances (ไม่มีจำนวนครั้ง)' : ''}</div>`;
+    }
+
+    function downloadLeaveCsv() {
+      if (!LEAVE_SUM) return;
+      const T = LEAVE_SUM.types, q = v => `"${String(v == null ? '' : v).replace(/"/g, '""')}"`;
+      const head = ['ชื่อ-นามสกุล', 'แผนก'].concat(...T.map(t => [t.name + ' ใช้ไป', t.name + ' รออนุมัติ', t.name + ' คงเหลือ']), ['ลาประเภทอื่น (วัน)', 'ลาประเภทอื่น (ครั้ง)']);
+      const lines = lsRows().map(r => [r.name, r.unit].concat(...r.items.map(i => [i.used_all, i.pending, i.configured ? (i.unlimited ? 'ไม่จำกัด' : i.left) : '']), [r.other.days, r.other.times]));
+      const csv = '﻿' + [head].concat(lines).map(l => l.map(q).join(',')).join('\r\n');   // BOM ให้ Excel อ่านภาษาไทยถูก
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+      a.download = `สรุปการลา_ปีงบ${LEAVE_SUM.fiscal_year}.csv`;
+      a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    }
+
+    async function openPersonLeave(pid) {
+      $('ldTitle').textContent = 'ข้อมูลการลา';
+      $('ldOut').innerHTML = '<div class="text-center py-5"><div class="spinner-border text-primary"></div></div>';
+      bootstrap.Modal.getOrCreateInstance($('leaveDetailModal')).show();
+      try {
+        const d = await api('leave.person_summary', { pid });
+        $('ldTitle').textContent = 'ข้อมูลการลา: ' + d.name;
+        const yCard = y => `<div class="col-12 col-lg-6"><div class="border rounded-3 p-2 h-100">
+          <div class="fw-bold mb-1">ปีงบประมาณ ${y.fiscal_year}${y === d.years[0] ? ' (ปีนี้)' : ' (ปีที่แล้ว)'}</div>
+          <div class="table-responsive"><table class="table table-sm align-middle small mb-0">
+            <thead class="text-muted" style="font-size:.72rem"><tr><th>ประเภท</th><th class="text-end">สิทธิ์</th><th class="text-end">ยกมา</th><th class="text-end" title="ติดลบ = ลาก่อนเปิดระบบ">ปรับยอด</th><th class="text-end">ลาในระบบ</th><th class="text-end">รอ</th><th class="text-end">คงเหลือ</th></tr></thead>
+            <tbody>${y.items.map(i => `<tr>
+              <td class="text-nowrap">${esc(i.name)}</td>
+              <td class="text-end">${i.configured ? (i.unlimited ? '∞' : fmtN(i.entitled)) : '-'}</td>
+              <td class="text-end">${i.carried ? fmtN(i.carried) : '-'}</td>
+              <td class="text-end ${i.adjust < 0 ? 'text-danger' : ''}">${i.adjust ? fmtN(i.adjust) : '-'}</td>
+              <td class="text-end text-nowrap">${i.used ? `${fmtN(i.used)} <span class="text-muted">(${i.times} ครั้ง)</span>` : '-'}</td>
+              <td class="text-end">${i.pending ? `<span class="text-warning-emphasis">${fmtN(i.pending)}</span>` : '-'}</td>
+              <td class="text-end fw-bold ${i.configured && !i.unlimited && i.left <= 0 ? 'text-danger' : ''}">${i.configured ? (i.unlimited ? 'ไม่จำกัด' : fmtN(i.left)) : '-'}</td></tr>`).join('')}
+            </tbody></table></div></div></div>`;
+        const reqList = y => y.requests.length ? `<div class="table-responsive"><table class="table table-sm align-middle small mb-0">
+            <thead class="text-muted"><tr><th class="d-none d-sm-table-cell">เลขที่</th><th>ประเภท</th><th>วันที่</th><th class="text-end">วัน</th><th class="text-center">สถานะ</th></tr></thead>
+            <tbody>${y.requests.map(r => { const st = LV_ST[r.status] || [r.status, 'bg-secondary'];
+              return `<tr><td class="text-nowrap d-none d-sm-table-cell">${esc(r.req_id)}</td><td>${esc(r.type)}</td>
+                <td class="text-nowrap">${esc(thDateBe(r.start_date))}${r.end_date && r.end_date !== r.start_date ? ' – ' + esc(thDateBe(r.end_date)) : ''}${r.half && r.half !== 'FULL' ? ' (ครึ่งวัน)' : ''}</td>
+                <td class="text-end">${fmtN(r.days)}</td><td class="text-center"><span class="badge ${st[1]}">${esc(st[0])}</span></td></tr>`; }).join('')}
+            </tbody></table></div>` : '<div class="text-muted small py-2">ไม่มีใบลาในระบบสำหรับปีนี้</div>';
+        $('ldOut').innerHTML = `<div class="small text-muted mb-2">${esc(d.unit || '-')} · ${esc(d.position || '-')}</div>
+          <div class="row g-2 mb-3">${d.years.map(yCard).join('')}</div>
+          <div class="small text-muted mb-3"><b>คงเหลือ</b> = สิทธิ์ + ยกมา + ปรับยอด − ลาในระบบ − รออนุมัติ (สูตรเดียวกับที่กำลังพลเห็นในหน้าของตัวเอง) · ปรับยอดติดลบคือวันที่ลาไปก่อนเปิดระบบ</div>
+          <div class="d-flex align-items-center gap-2 mb-2"><span class="fw-bold">รายการใบลา</span>
+            <div class="btn-group btn-group-sm" role="group">${d.years.map((y, k) => `<button type="button" class="btn ${k ? 'btn-outline-primary' : 'btn-primary'}" data-ldy="${k}">${y.fiscal_year}</button>`).join('')}</div></div>
+          <div id="ldReq">${reqList(d.years[0])}</div>`;
+        $('ldOut').querySelectorAll('[data-ldy]').forEach(b => b.onclick = () => {
+          $('ldOut').querySelectorAll('[data-ldy]').forEach(x => x.className = 'btn ' + (x === b ? 'btn-primary' : 'btn-outline-primary'));
+          $('ldReq').innerHTML = reqList(d.years[Number(b.dataset.ldy)]);
+        });
+      } catch (e) { $('ldOut').innerHTML = `<div class="alert alert-danger border-0">${esc(e.message)}</div>`; }
     }
 
     async function initPersonFormMeta() {
@@ -2985,6 +3131,11 @@
       $('personSearch').oninput = renderPeopleTable;
       $('personUnitFilter').onchange = renderPeopleTable;
       $('personShowInactive').onchange = loadPeople;
+      $('leaveSumBtn').onclick = openLeaveSummary;
+      $('lsYear').onchange = loadLeaveSummary;
+      $('lsUnit').onchange = renderLeaveSummary;
+      $('lsSearch').oninput = renderLeaveSummary;
+      $('lsCsvBtn').onclick = downloadLeaveCsv;
       $('personAddBtn').onclick = async () => {
         await initPersonFormMeta();
         $('personModalTitle').textContent = 'เพิ่มบุคลากรใหม่';
