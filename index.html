@@ -2461,14 +2461,21 @@
           if (!box) return;
           const b = item.balance || {};
           const h = item.history || { times: 0, days: 0 };
-          const hist = `ปีนี้ลาไปแล้ว <b>${h.times}</b> ครั้ง รวม <b>${h.days}</b> วัน`;
+          const inf = item.info;   // ข้อมูลประกอบการตัดสินใจจากหลังบ้าน (รวมวันที่ลาก่อนเปิดระบบ)
+          let hist = `ปีนี้ลาไปแล้ว <b>${h.times}</b> ครั้ง รวม <b>${h.days}</b> วัน`;
           let left = '';
-          if (b.configured === false) left = 'ไม่ได้กำหนดสิทธิ์';
+          if (inf) {
+            hist = `ปีนี้ลาไปแล้ว: ในระบบ <b>${inf.times}</b> ครั้ง <b>${inf.days}</b> วัน` + (inf.before ? ` + ก่อนเปิดระบบ <b>${inf.before}</b> วัน` : '');
+            if (!inf.configured) left = 'ไม่ได้กำหนดสิทธิ์';
+            else if (inf.unlimited) left = 'ไม่จำกัดจำนวนวัน';
+            else left = `${inf.cancel ? 'ถ้าให้ยกเลิก' : 'ถ้าอนุมัติ'} จะเหลือ <b class="${inf.left_after < 0 ? 'text-danger' : 'text-success'}">${inf.left_after}</b> จาก ${inf.quota} วัน`;
+          }
+          else if (b.configured === false) left = 'ไม่ได้กำหนดสิทธิ์';   // หลังบ้านรุ่นเก่า (ยังไม่ Deploy) ใช้แบบเดิม
           else if (b.unlimited) left = 'ไม่จำกัดจำนวนวัน';
           else left = `คงเหลือ <b class="${b.left < item.days ? 'text-danger' : 'text-success'}">${b.left ?? '-'}</b> วัน`;
           box.innerHTML = `
             <div class="fw-bold text-dark mb-1"><i class="bi bi-bar-chart-line text-primary me-1"></i>สิทธิ์${esc(item.type)}</div>
-            <div>${hist} · ${left}</div>`;
+            <div>${hist}</div><div>${left}</div>`;
         });
       } catch (e) {
         out.innerHTML = `<div class="alert alert-danger"><i class="bi bi-exclamation-triangle me-1"></i>โหลดรายการไม่สำเร็จ: ${esc(e.message)}</div>`;
