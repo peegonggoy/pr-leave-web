@@ -644,7 +644,8 @@
     .pending-count-zero { background: #eceff4; color: var(--ink-2); }
 
     @media (min-width: 768px) {
-      .menu-grid { grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 0.9rem; }
+      .menu-grid { display: flex; flex-wrap: wrap; gap: 0.9rem; }
+      .menu-grid > * { flex: 1 1 36%; }
       .menu-card { padding: 1.15rem; }
       .menu-card:hover { transform: translateY(-2px); }
     }
@@ -653,10 +654,6 @@
 
     @media (min-width: 1200px) {
       .bal-num { font-size: 2.35rem; }
-    }
-
-    @media (min-width: 1440px) {
-      .menu-grid { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
     }
 
     @media (min-width: 992px) {
