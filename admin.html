@@ -813,6 +813,7 @@
         <li class="nav-item" data-in="people" id="tab-people-item"><button type="button" class="side-nav-item nav-link" data-tab="people" data-perm="people.manage"><i class="bi bi-people"></i><span>บุคลากร</span></button></li>
         <li class="nav-item" data-in="people"><button type="button" class="side-nav-item nav-link" data-tab="deleg" data-perm="people.manage"><i class="bi bi-person-check"></i><span>รักษา<span class="nav-long">ราชการแทน</span><span class="nav-short">การ</span></span></button></li>
         <li class="nav-item" data-in="people"><button type="button" class="side-nav-item nav-link" data-tab="unit" data-perm="unit.manage"><i class="bi bi-sliders"></i><span><span class="nav-long">เกณฑ์ขั้นต่ำของ</span>แผนก</span></button></li>
+        <li class="nav-item" data-in="people"><button type="button" class="side-nav-item nav-link" data-tab="admins" data-perm="admin.only"><i class="bi bi-shield-check"></i><span><span class="nav-long">ผู้ดูแลระบบ</span><span class="nav-short">แอดมิน</span></span></button></li>
       </ul>
     </nav>
   </header>
@@ -904,6 +905,24 @@
           </div>
         </div>
         <div id="unitOut"></div>
+      </section>
+
+      <!-- ผู้ดูแลระบบ: ตั้ง admin สำรอง (เฉพาะบทบาท ADMIN) -->
+      <section id="pane-admins" class="pane">
+        <div class="page-head">
+          <div>
+            <h2 class="page-title">ผู้ดูแลระบบ</h2>
+            <p class="page-desc">ตั้งผู้ดูแลสำรองไว้ทำงานแทนเมื่อท่านไม่อยู่ ผู้ดูแลทุกคนมีสิทธิ์เท่ากัน รวมถึงตั้งหรือถอดผู้ดูแลคนอื่นได้</p>
+          </div>
+        </div>
+        <div class="surface-card p-3 p-md-4 mb-4">
+          <label for="adPid" class="form-label">เพิ่มผู้ดูแลสำรอง</label>
+          <div class="d-flex flex-wrap gap-2">
+            <select id="adPid" class="form-select form-select-sm" style="flex: 1 1 260px; width: auto; min-width: 0; max-width: 100%;"></select>
+            <button type="button" id="adAddBtn" class="btn btn-primary btn-sm px-4">ตั้งเป็นผู้ดูแล</button>
+          </div>
+        </div>
+        <div id="adminsOut"></div>
       </section>
 
       <!-- บุคลากร -->
@@ -1441,6 +1460,7 @@
       if (action === 'people.list') return Promise.resolve([]);
       if (action === 'config.public') return Promise.resolve({});
       if (action === 'deleg.list') return Promise.resolve([]);
+      if (action === 'admin.list') return Promise.resolve([]);
       return Promise.reject(new Error('ขณะนี้อยู่ในโหมดแสดงตัวอย่างหน้าจอ กรุณาเปิดผ่านแอป LINE เพื่อบันทึกข้อมูลจริง'));
     }
 
@@ -1473,6 +1493,7 @@
         loadHoliday();
       }
       if (name === 'unit' && !$('unitOut').dataset.loaded) loadUnitSettings();
+      if (name === 'admins' && !$('adminsOut').dataset.loaded) loadAdmins();
       if (name === 'deleg' && !$('delegOut').dataset.loaded) loadDeleg();
       if (name === 'people' && !$('peopleOut').dataset.loaded) {
         initPersonFormMeta();
@@ -2046,6 +2067,7 @@
       if (!b) return;
       const d = b.dataset;
       if (d.act === 'deleg-end') { endDeleg(d.id); return; }
+      if (d.act === 'admin-off') { removeAdmin(d.id, d.name); return; }
       switch (d.act) {
         case 'duty-edit': editDuty(d.id); break;
         case 'duty-del': deleteDuty(d.id); break;
@@ -2398,6 +2420,73 @@
       }
     }
 
+    // ===== ผู้ดูแลระบบ: ตั้ง/ถอด admin สำรอง =====
+    let ADMIN_PEOPLE = [];
+
+    async function loadAdmins() {
+      const out = $('adminsOut');
+      out.dataset.loaded = '1';
+      out.innerHTML = loadingBox();
+      try {
+        const [list, people] = await Promise.all([api('admin.list'), api('people.list')]);
+        const have = new Set(list.map(a => a.pid));
+        ADMIN_PEOPLE = people.filter(p => p.active !== false && !have.has(p.pid));
+        $('adPid').innerHTML = '<option value="">- เลือกบุคลากร -</option>' + ADMIN_PEOPLE.map(p =>
+          `<option value="${esc(p.pid)}">${esc(p.name)} (${esc(p.unit || '-')})${p.linked ? '' : ' · ยังไม่ผูก LINE'}</option>`).join('');
+        if (!list.length) {
+          out.innerHTML = emptyBox('bi-shield-check', 'ไม่พบรายชื่อผู้ดูแลระบบ', 'เลือกบุคลากรด้านบนเพื่อตั้งเป็นผู้ดูแล');
+          return;
+        }
+        out.innerHTML = `<div class="surface-card mobile-card-list"><div class="table-responsive">
+          <table class="table table-custom table-mobile-cards">
+            <thead><tr><th>ผู้ดูแลระบบ</th><th>แผนก/ตำแหน่ง</th><th>สถานะ LINE</th><th class="text-end">จัดการ</th></tr></thead>
+            <tbody>${list.map(a => `
+              <tr>
+                <td class="td-primary-row fw-semibold">${esc(a.name)}${a.me ? ' <span class="tag tag-brand">ท่าน</span>' : ''}</td>
+                <td data-label="แผนก/ตำแหน่ง"><div><div>${esc(a.unit || '-')}</div><div class="text-muted small">${esc(a.position || '-')}</div></div></td>
+                <td data-label="สถานะ LINE">${a.linked ? '<span class="tag tag-ok">ผูกแล้ว</span>' : '<span class="tag tag-wait">ยังไม่ผูก เข้าใช้งานไม่ได้</span>'}</td>
+                <td class="text-end td-actions-row">${list.length > 1
+                  ? `<button type="button" class="btn btn-outline-danger btn-sm" data-act="admin-off" data-id="${esc(a.pid)}" data-name="${esc(a.name)}">ถอดสิทธิ์</button>`
+                  : '<span class="text-muted small">ต้องมีอย่างน้อย 1 คน</span>'}</td>
+              </tr>`).join('')}
+            </tbody>
+          </table>
+        </div></div>`;
+      } catch (e) {
+        out.innerHTML = `<div class="alert alert-danger">${esc(e.message)}</div>`;
+      }
+    }
+
+    async function addAdmin() {
+      const p = ADMIN_PEOPLE.find(x => x.pid === $('adPid').value);
+      if (!p) { await showAlert('กรุณาเลือกบุคลากรก่อน', true); return; }
+      const ok = await showConfirm(`ตั้ง ${p.name} เป็นผู้ดูแลระบบใช่หรือไม่?\n\nผู้ดูแลจัดการบุคลากร บทบาท และการตั้งค่าได้ทั้งหมด${p.linked ? '' : '\n\nคนนี้ยังไม่ผูก LINE จึงยังเข้าใช้งานไม่ได้จนกว่าจะลงทะเบียน'}`);
+      if (ok) await setAdmin(p.pid, true, `ตั้ง ${p.name} เป็นผู้ดูแลระบบแล้ว`);
+    }
+
+    async function removeAdmin(pid, name) {
+      const self = ME.person && ME.person.pid === pid;
+      const ok = await showConfirm(`ถอด ${name} ออกจากผู้ดูแลระบบใช่หรือไม่?${self ? '\n\nนี่คือบัญชีของท่านเอง ท่านจะเข้าหน้านี้ไม่ได้อีก' : ''}`);
+      if (!ok) return;
+      if (await setAdmin(pid, false, `ถอดสิทธิ์ผู้ดูแลของ ${name} แล้ว`) && self) location.reload();
+    }
+
+    async function setAdmin(pid, on, done) {
+      const btn = $('adAddBtn');
+      btn.disabled = true;
+      try {
+        await api('admin.set', { pid, on });
+        await showAlert(done);
+        loadAdmins();
+        return true;
+      } catch (e) {
+        await showAlert('ทำรายการไม่สำเร็จ: ' + e.message, true);
+        return false;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
     // M1: ช่องวันที่แสดงแบบ วัน/เดือน/ปี โดยค่าที่ส่งหลังบ้านยังเป็น ปปปป-ดด-วว
     function initThaiDates() {
       if (typeof flatpickr !== 'function') return;
@@ -2432,6 +2521,7 @@
     function setupAppUI() {
       initThaiDates();
       $('dgSaveBtn').onclick = saveDeleg;
+      $('adAddBtn').onclick = addAdmin;
 
       // H3: ปุ่มไปหน้าส่วนตัว (ผู้ที่ไม่ลา เช่น ผอ.กอง ไปหน้าอนุมัติใบลาแทน)
       let myPageTarget = 'index.html';

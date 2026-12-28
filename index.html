@@ -1836,7 +1836,7 @@
 
     function decideButtons(item) {
       const cancelReq = item.status === 'CANCEL_REQ';
-      const a = `data-id="${esc(item.id)}" data-stamp="${esc(item.stamp || '')}"`;
+      const a = `data-id="${esc(item.id)}" data-stamp="${esc(item.stamp || '')}" data-warning="${esc(item.warning || '')}"`;
       const threeCls = cancelReq ? '' : 'has-3-btns';
       return `<div class="card-actions-grid ${threeCls}">
         <button type="button" class="btn btn-success" data-act="decide" data-decision="APPROVE" ${a}>
@@ -1852,11 +1852,13 @@
       </div>`;
     }
 
-    window.processApproval = async function (reqId, decision, stamp, holder) {
+    window.processApproval = async function (reqId, decision, stamp, holder, warning) {
       const LABEL = { APPROVE: 'อนุมัติ', REJECT: 'ไม่อนุมัติ', RETURN: 'ส่งกลับให้แก้ไข' };
       let comment = '';
       if (decision === 'APPROVE') {
-        const ok = await uiConfirm(`ยืนยันการอนุมัติใบลาเลขที่ ${reqId} ใช่หรือไม่?`, 'ยืนยันการอนุมัติ', 'success', 'ยืนยันอนุมัติ');
+        const ok = await uiConfirm(
+          `ยืนยันการอนุมัติใบลาเลขที่ ${reqId} ใช่หรือไม่?${warning ? '\n\nข้อควรทราบ: ' + warning : ''}`,
+          'ยืนยันการอนุมัติ', warning ? 'warning' : 'success', warning ? 'รับทราบและอนุมัติ' : 'ยืนยันอนุมัติ');
         if (!ok) return;
       } else {
         const isReject = decision === 'REJECT';
@@ -1956,6 +1958,7 @@
         if (can.decide) {
           leftCol += `<div class="panel">
             <h3 class="panel-title mb-0">พิจารณาใบลา</h3>
+            ${v.warning ? `<div class="pv-note wait"><i class="bi bi-exclamation-triangle-fill"></i><span>${esc(v.warning)}</span></div>` : ''}
             ${decideButtons(Object.assign({}, v, { stamp: v.stamp }))}
           </div>`;
         }
@@ -2007,7 +2010,7 @@
         case 'detail': openLeave(id); break;
         case 'cancel': cancelMyLeave(id, b.dataset.status); break;
         case 'file': viewAttachment(id); break;
-        case 'decide': processApproval(id, b.dataset.decision, b.dataset.stamp, b.closest('.panel')); break;
+        case 'decide': processApproval(id, b.dataset.decision, b.dataset.stamp, b.closest('.panel'), b.dataset.warning); break;
         case 'edit': openEditLeave(); break;
         case 'back-history':
           if (!DETAIL || DETAIL.pid === MY_PID) switchPane('leave-history');
