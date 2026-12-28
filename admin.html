@@ -560,6 +560,8 @@
     /* จอแคบ หรือเครื่องที่ตั้งตัวหนังสือใหญ่ */
     @media (max-width: 379.98px) {
       .who, #myPageBtn > i { display: none; }
+      .card-top { flex-direction: column-reverse; align-items: flex-start !important; gap: 0.4rem !important; }
+      .unit-text, .unit-text + div { font-size: 0.8rem !important; }
       .date-half { width: 100%; }
     }
 
@@ -663,7 +665,60 @@
 
     .unit-summary-table .st-bar { height: 8px; margin: 0.35rem 0 0; border-radius: 4px; max-width: 220px; }
     .unit-summary-table td:not(:first-child) { font: 600 1rem/1.4 var(--head); font-variant-numeric: tabular-nums; }
-    #lsOut :is(th, td):first-child { min-width: 150px; }
+    /* ชื่อคน: ขึ้นบรรทัดใหม่ได้เฉพาะตรงช่องว่าง ไม่ตัดกลางชื่อหรือนามสกุล */
+    .name-part { white-space: nowrap; }
+    .unit-text { text-wrap: balance; }
+
+    /* ===== สรุปการลาของกำลังพล ===== */
+    .ls-tools { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-bottom: 0.75rem; }
+    .ls-tools :is(select, input) { flex: 1 1 100%; }
+    .ls-tools .btn { flex: 1 1 100%; }
+    .ls-table thead th { vertical-align: middle !important; }
+    .ls-table thead small { display: block; font-size: 0.8rem; font-weight: 400; color: var(--muted); }
+    .ls-name { font-weight: 600; text-decoration: none; }
+    .ls-unit { font-size: 0.86rem; color: var(--muted); }
+    .ls-wait { font-size: 0.82rem; }
+    .ls-cap { display: none; }
+    @media (min-width: 768px) {
+      .ls-tools :is(select, input) { flex: 0 1 220px; }
+      .ls-tools .btn { flex: none; margin-left: auto; }
+      .ls-table :is(td, th) { white-space: nowrap; }
+    }
+    /* มือถือ: หนึ่งคนต่อหนึ่งช่วง ประเภทลาชิดซ้าย ตัวเลขอยู่สองคอลัมน์ตรงกันทุกคน */
+    @media (max-width: 767.98px) {
+      .ls-table, .ls-table tbody { display: block; }
+      .ls-table thead, .ls-table .ls-none, .ls-sep { display: none !important; }
+      .ls-table tr { display: block; padding: 0.9rem 0; border-top: 1px solid var(--line); }
+      .ls-table tbody td { display: grid; grid-template-columns: minmax(0, 1fr) 2.4em 3.6em; align-items: baseline; padding: 0.2rem 0 !important; border: 0; text-align: right !important; }
+      .ls-table tbody td:first-child { display: block; text-align: left !important; }
+      .ls-table tbody td[data-label]::before { content: attr(data-label); text-align: left; color: var(--ink-2); }
+      .ls-table .ls-cap { margin-top: 0.35rem; color: var(--muted); }
+      .ls-table .ls-cap span, .ls-table tbody .ls-cap::before { font-size: 0.85rem; color: var(--muted); }
+      .ls-table .ls-wait { grid-column: 1 / -1; }
+    }
+    @media (max-width: 379.98px) { .ls-unit { font-size: 0.8rem; } }
+
+    /* หน้าต่างข้อมูลการลารายคน: มือถือไม่ต้องเลื่อนตารางไปด้านข้าง */
+    @media (max-width: 767.98px) {
+      .ld-table, .ld-table tbody { display: block; }
+      .ld-table thead, .ld-table .ld-none { display: none; }
+      .ld-table tr { display: grid; column-gap: 0.5rem; padding: 0.6rem 0; border-top: 1px solid var(--line); }
+      .ld-table tbody td { padding: 0; border: 0; text-align: left !important; }
+      .ld-year tr { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 0.35rem; }
+      .ld-year td:first-child { grid-column: 1 / 3; grid-row: 1; font-weight: 600; white-space: normal !important; }
+      .ld-year td:last-child { grid-column: 3; grid-row: 1; }
+      .ld-year td:last-child, .ld-req td:nth-child(even) { text-align: right !important; }
+      .ld-year td[data-label]::before { content: attr(data-label); display: block; font-size: 0.8rem; font-weight: 400; color: var(--muted); }
+      .ld-year td:nth-child(5) { grid-column: span 2; }
+      .ld-req tr { grid-template-columns: minmax(0, 1fr) auto; row-gap: 0.2rem; }
+      .ld-req td:nth-child(1) { display: none; }
+      .ld-req td:nth-child(2) { order: 1; text-align: left !important; font-weight: 600; }
+      .ld-req td:nth-child(5) { order: 2; }
+      .ld-req td:nth-child(3) { order: 3; grid-column: 1 / -1; white-space: normal !important; }
+      .ld-req td:nth-child(4) { order: 4; grid-column: 1 / -1; text-align: left !important; color: var(--muted); }
+      .ld-req td:nth-child(4)::before { content: 'รวม '; }
+      .ld-req td:nth-child(4)::after { content: ' วัน'; }
+    }
     .zero { color: #7d879a; font-weight: 400; }
 
     /* ===== ตาราง (มือถือแปลงเป็นการ์ดเอง ไม่ต้องเลื่อนซ้ายขวา) ===== */
@@ -739,6 +794,10 @@
       .table-mobile-cards tbody td.td-primary-row { display: block; padding: 0 0 0.35rem !important; font-size: 1.05rem; }
       .table-mobile-cards tbody td.td-plain { display: block; padding: 0 0 0.5rem !important; }
       .table-mobile-cards tbody td:is(.td-primary-row, .td-plain, .td-actions-row)::before { content: none; }
+      /* ชื่อคน ช่วงวันที่ หมายเหตุ: ป้ายอยู่บน ค่าใช้เต็มความกว้างการ์ด */
+      .table-mobile-cards tbody td.td-stack { grid-template-columns: minmax(0, 1fr); gap: 0; }
+      .table-mobile-cards tbody td.td-stack::before { font-size: 0.85rem; font-weight: 400; }
+      .table-mobile-cards tbody td.td-empty { display: none; }
       .table-mobile-cards tbody td.td-full-block { grid-template-columns: minmax(0, 1fr); gap: 0.35rem; }
       .table-mobile-cards tbody td.td-actions-row { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; gap: 0.5rem; padding-top: 0.75rem !important; }
       .table-mobile-cards tbody td.td-actions-row > :not(.btn) { grid-column: 1 / -1; }
@@ -1184,13 +1243,13 @@
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="ปิด"></button>
         </div>
         <div class="modal-body">
-          <div class="d-flex flex-wrap gap-2 align-items-center mb-2">
-            <select id="lsYear" class="form-select form-select-sm" style="max-width:230px"></select>
-            <select id="lsUnit" class="form-select form-select-sm" style="max-width:200px"><option value="">ทุกแผนก</option></select>
-            <input id="lsSearch" type="text" class="form-control form-control-sm" style="max-width:200px" placeholder="ค้นหาชื่อ">
+          <div class="ls-tools">
+            <select id="lsYear" class="form-select form-select-sm" aria-label="ปีงบประมาณ"></select>
+            <select id="lsUnit" class="form-select form-select-sm" aria-label="แผนก"><option value="">ทุกแผนก</option></select>
+            <input id="lsSearch" type="text" class="form-control form-control-sm" placeholder="ค้นหาชื่อ">
             <button id="lsCsvBtn" class="btn btn-outline-secondary btn-sm ms-md-auto" title="เปิดด้วย Excel ได้"><i class="bi bi-download me-1"></i>ดาวน์โหลด CSV</button>
           </div>
-          <div class="small text-muted mb-2">ช่องละ 2 ตัวเลข: <b>ใช้ไป</b> (รวมวันที่ลาก่อนเปิดระบบที่ธุรการกรอกเป็นปรับยอดติดลบ) / <span class="text-success">คงเหลือ</span> · <span class="text-warning-emphasis">รอ</span> = รออนุมัติ · กดชื่อเพื่อดูรายละเอียด 2 ปี</div>
+          <p class="small text-muted mb-3">ตัวเลขเป็นจำนวนวัน ใช้ไปนับรวมวันที่ลาก่อนเปิดระบบแล้ว กดชื่อเพื่อดูรายละเอียด 2 ปี</p>
           <div id="lsOut"></div>
         </div>
       </div>
@@ -1693,7 +1752,7 @@
               ${s.by_type.length ? s.by_type.map(t => `
                 <div class="type-row">
                   <div class="type-row-top"><span>${esc(t.name)}</span><span class="tag ${TAG[t.group] || ''}">${t.people.length} ${w}${G[t.group] ? ' · ' + G[t.group] : ''}</span></div>
-                  ${t.people.map(p => `<span class="person-chip">${esc(p)}</span>`).join('')}
+                  ${t.people.map(p => `<span class="person-chip">${nameHtml(p)}</span>`).join('')}
                 </div>`).join('')
               : '<div class="loading">ทุกคนปฏิบัติงานตามปกติ</div>'}
             </div>
@@ -1762,7 +1821,7 @@
         </tr></thead><tbody>`;
 
       d.rows.forEach(p => {
-        html += `<tr><td class="name-col"><div class="fw-bold text-dark">${esc(p.name)}</div><div class="text-muted" style="font-size:0.86rem;">${esc(p.unit)} ${p.group ? '• กลุ่ม ' + esc(p.group) : ''}</div></td>`;
+        html += `<tr><td class="name-col"><div class="fw-bold text-dark">${nameHtml(p.name)}</div><div class="text-muted" style="font-size:0.86rem;">${esc(p.unit)}${p.group ? '<br>กลุ่ม ' + esc(p.group) : ''}</div></td>`;
         p.cells.forEach((c, idx) => {
           const day = d.days[idx];
           const key = p.pid + '|' + day.date;
@@ -1849,14 +1908,14 @@
               ${list.map(d => `
                 <tr>
                   <td class="ps-3 fw-semibold text-dark td-primary-row">
-                    <div class="d-flex flex-wrap align-items-center justify-content-between gap-1">
+                    <div class="card-top d-flex flex-wrap align-items-center justify-content-between gap-1">
                       <span>${esc(d.range)}</span>
                       <span class="tag tag-brand d-md-none">${esc(d.type)}</span>
                     </div>
                   </td>
-                  <td data-label="กำลังพล" class="fw-semibold text-dark">${esc(d.name)}</td>
+                  <td data-label="กำลังพล" class="fw-semibold text-dark td-stack"><div>${nameHtml(d.name)}</div></td>
                   <td data-label="ประเภท" class="d-none d-md-table-cell"><span class="tag tag-brand">${esc(d.type)}</span></td>
-                  <td data-label="หมายเหตุ">
+                  <td data-label="หมายเหตุ" class="td-stack${d.order_no || d.note ? '' : ' td-empty'}">
                     <div><div>${d.order_no ? '<span class="text-dark fw-bold">คำสั่ง: ' + esc(d.order_no) + '</span>' : (d.note ? '' : '-')}</div>
                     ${d.note ? `<div class="text-muted" style="font-size:0.88rem;">${esc(d.note)}</div>` : ''}</div>
                   </td>
@@ -1952,8 +2011,8 @@
                     </div>
                   </td>
                   <td class="text-nowrap d-none d-md-table-cell"><span class="tag">วัน${DOW[h.dow] || ''}</span></td>
-                  <td data-label="ชื่อวันหยุด" class="fw-bold text-dark">${esc(h.name)}</td>
-                  <td data-label="หมายเหตุ" class="text-muted">${esc(h.note || '-')}</td>
+                  <td data-label="ชื่อวันหยุด" class="fw-bold text-dark td-stack">${esc(h.name)}</td>
+                  <td data-label="หมายเหตุ" class="text-muted td-stack${h.note ? '' : ' td-empty'}">${esc(h.note || '-')}</td>
                   <td class="text-end pe-3 text-nowrap td-actions-row">
                     <button type="button" class="btn btn-outline-primary btn-sm me-1" data-act="hol-edit" data-date="${esc(h.date)}" data-name="${esc(h.name)}" data-note="${esc(h.note)}" title="แก้ไข"><i class="bi bi-pencil"></i> <span class="d-md-none">แก้ไข</span></button>
                     <button type="button" class="btn btn-outline-danger btn-sm" data-act="hol-del" data-date="${esc(h.date)}" title="ลบ"><i class="bi bi-trash"></i> <span class="d-md-none">ลบ</span></button>
@@ -2167,12 +2226,12 @@
             ${filtered.map(p => `
               <tr>
                 <td class="ps-3 td-primary-row">
-                  <div class="fw-bold ${p.active === false ? 'text-muted text-decoration-line-through' : 'text-dark'}">${esc(p.name)}</div>
+                  <div class="fw-bold ${p.active === false ? 'text-muted text-decoration-line-through' : 'text-dark'}">${nameHtml(p.name)}</div>
                   <div class="text-muted" style="font-size:0.86rem;">PID: ${esc(p.pid)}${p.active === false ? ' · <span class="badge bg-secondary">ปิดใช้งาน</span> กดแก้ไขเพื่อเปิดใช้งานกลับ' : ''}</div>
                 </td>
                 <td class="td-plain">
                   <div>
-                    <div class="fw-medium text-dark">${esc(p.unit || '-')}</div>
+                    <div class="unit-text fw-medium text-dark">${esc(p.unit || '-')}</div>
                     <div class="text-muted" style="font-size:0.86rem;">${esc(p.position || '-')}</div>
                   </div>
                 </td>
@@ -2197,6 +2256,7 @@
     }
 
     // ===== สรุปการลา (ธุรการ/ผู้ดูแลระบบ) =====
+    const nameHtml = n => String(n || '-').trim().split(/\s+/).map(x => `<span class="name-part">${esc(x)}</span>`).join(' ');
     let LEAVE_SUM = null;
     const fmtN = n => (n == null || n === '') ? '-' : Number(n).toLocaleString('en-US', { maximumFractionDigits: 1 });
     const LV_ST = { PENDING: ['รออนุมัติ', 'tag-wait'], APPROVED: ['อนุมัติแล้ว', 'tag-ok'], REJECTED: ['ไม่อนุมัติ', 'tag-no'],
@@ -2226,25 +2286,29 @@
     }
 
     function lsCell(i) {
-      if (!i.configured) return i.used_all ? `<b>${fmtN(i.used_all)}</b>` : '<span class="text-muted">-</span>';
+      const pair = (used, left) => `<b>${used}</b><span class="ls-sep"> / </span>${left}`;
+      if (!i.configured) return i.used_all ? pair(fmtN(i.used_all), '<span class="text-muted">-</span>') : '<span class="text-muted">-</span>';
       const left = i.unlimited ? '<span class="text-muted">ไม่จำกัด</span>'
         : `<span class="${i.left <= 0 ? 'text-danger fw-bold' : 'text-success'}">${fmtN(i.left)}</span>`;
-      return `<b>${fmtN(i.used_all)}</b> / ${left}${i.pending ? `<div class="text-warning-emphasis" style="font-size:.82rem">รอ ${fmtN(i.pending)}</div>` : ''}`;
+      return pair(fmtN(i.used_all), left) + (i.pending ? `<div class="ls-wait text-warning-emphasis">รออนุมัติ ${fmtN(i.pending)} วัน</div>` : '');
     }
 
     function renderLeaveSummary() {
       if (!LEAVE_SUM) return;
       const rows = lsRows(), T = LEAVE_SUM.types;
       if (!rows.length) { $('lsOut').innerHTML = '<div class="text-center text-muted py-4">ไม่พบบุคลากร</div>'; return; }
-      $('lsOut').innerHTML = `<div class="table-responsive"><table class="table table-custom table-sm align-middle small mb-0">
-        <thead><tr><th class="ps-2">ชื่อ-นามสกุล</th>${T.map(t => `<th class="text-center text-nowrap">${esc(t.name)}<div class="fw-normal text-muted" style="font-size:.8rem">ใช้ไป / คงเหลือ</div></th>`).join('')}
-          <th class="text-center text-nowrap">ลาประเภทอื่น<div class="fw-normal text-muted" style="font-size:.8rem">วัน (ครั้ง)</div></th></tr></thead>
+      // ls-none = ไม่มีสิทธิ์และไม่เคยใช้ มือถือไม่ต้องแสดง
+      const none = hide => hide ? ' ls-none' : '';
+      $('lsOut').innerHTML = `<div class="table-responsive"><table class="table table-custom ls-table">
+        <thead><tr><th>ชื่อ-นามสกุล</th>${T.map(t => `<th class="text-center">${esc(t.name)}<small>ใช้ไป / คงเหลือ</small></th>`).join('')}
+          <th class="text-center">ลาประเภทอื่น<small>วัน (ครั้ง)</small></th></tr></thead>
         <tbody>${rows.map(r => `<tr>
-          <td class="ps-2"><a href="#" class="fw-semibold text-decoration-none" data-act="person-leave" data-id="${esc(r.pid)}">${esc(r.name)}</a><div class="text-muted" style="font-size:.82rem">${esc(r.unit || '-')}</div></td>
-          ${r.items.map(i => `<td class="text-center text-nowrap">${lsCell(i)}</td>`).join('')}
-          <td class="text-center">${r.other.days ? `${fmtN(r.other.days)} (${r.other.times})` : '<span class="text-muted">-</span>'}</td></tr>`).join('')}
+          <td><a href="#" class="ls-name" data-act="person-leave" data-id="${esc(r.pid)}">${nameHtml(r.name)}</a><div class="ls-unit">${esc(r.unit || '-')}</div></td>
+          <td class="ls-cap" data-label="ประเภท"><span>ใช้ไป</span><span>คงเหลือ</span></td>
+          ${r.items.map((i, k) => `<td class="text-center${none(!i.configured && !i.used_all && !i.pending)}" data-label="${esc(T[k].name)}">${lsCell(i)}</td>`).join('')}
+          <td class="text-center${none(!r.other.days)}" data-label="ลาประเภทอื่น">${r.other.days ? `<b>${fmtN(r.other.days)}</b> <span>(${r.other.times}<span class="d-md-none"> ครั้ง</span>)</span>` : '<span class="text-muted">-</span>'}</td></tr>`).join('')}
         </tbody></table></div>
-        <div class="small text-muted mt-2">${rows.length} คน · ปีงบประมาณ ${LEAVE_SUM.fiscal_year}${LEAVE_SUM.fiscal_year < LEAVE_SUM.current_fy ? ' · ปีที่แล้วมีตัวเลขเฉพาะที่ธุรการกรอกปรับยอดไว้ในชีต Balances (ไม่มีจำนวนครั้ง)' : ''}</div>`;
+        <div class="small text-muted mt-2">${rows.length} คน ปีงบประมาณ ${LEAVE_SUM.fiscal_year}${LEAVE_SUM.fiscal_year < LEAVE_SUM.current_fy ? '<br>ปีที่แล้วมีตัวเลขเฉพาะที่ธุรการกรอกปรับยอดไว้ในชีต Balances (ไม่มีจำนวนครั้ง)' : ''}</div>`;
     }
 
     function downloadLeaveCsv() {
@@ -2265,28 +2329,28 @@
       bootstrap.Modal.getOrCreateInstance($('leaveDetailModal')).show();
       try {
         const d = await api('leave.person_summary', { pid });
-        $('ldTitle').textContent = 'ข้อมูลการลา: ' + d.name;
+        $('ldTitle').innerHTML = nameHtml(d.name);
         const yCard = y => `<div class="col-12 col-lg-6"><div class="border rounded-3 p-2 h-100">
           <div class="fw-bold mb-1">ปีงบประมาณ ${y.fiscal_year}${y === d.years[0] ? ' (ปีนี้)' : ' (ปีที่แล้ว)'}</div>
-          <div class="table-responsive"><table class="table table-sm align-middle small mb-0">
+          <div class="table-responsive"><table class="table table-sm align-middle small mb-0 ld-table ld-year">
             <thead class="text-muted" style="font-size:.82rem"><tr><th>ประเภท</th><th class="text-end">สิทธิ์</th><th class="text-end">ยกมา</th><th class="text-end" title="ติดลบ = ลาก่อนเปิดระบบ">ปรับยอด</th><th class="text-end">ลาในระบบ</th><th class="text-end">รอ</th><th class="text-end">คงเหลือ</th></tr></thead>
             <tbody>${y.items.map(i => `<tr>
               <td class="text-nowrap">${esc(i.name)}</td>
-              <td class="text-end">${i.configured ? (i.unlimited ? '∞' : fmtN(i.entitled)) : '-'}</td>
-              <td class="text-end">${i.carried ? fmtN(i.carried) : '-'}</td>
-              <td class="text-end ${i.adjust < 0 ? 'text-danger' : ''}">${i.adjust ? fmtN(i.adjust) : '-'}</td>
-              <td class="text-end text-nowrap">${i.used ? `${fmtN(i.used)} <span class="text-muted">(${i.times} ครั้ง)</span>` : '-'}</td>
-              <td class="text-end">${i.pending ? `<span class="text-warning-emphasis">${fmtN(i.pending)}</span>` : '-'}</td>
-              <td class="text-end fw-bold ${i.configured && !i.unlimited && i.left <= 0 ? 'text-danger' : ''}">${i.configured ? (i.unlimited ? 'ไม่จำกัด' : fmtN(i.left)) : '-'}</td></tr>`).join('')}
+              <td class="text-end${i.configured ? '' : ' ld-none'}" data-label="สิทธิ์">${i.configured ? (i.unlimited ? '∞' : fmtN(i.entitled)) : '-'}</td>
+              <td class="text-end${i.carried ? '' : ' ld-none'}" data-label="ยกมา">${i.carried ? fmtN(i.carried) : '-'}</td>
+              <td class="text-end ${i.adjust < 0 ? 'text-danger' : ''}${i.adjust ? '' : ' ld-none'}" data-label="ปรับยอด">${i.adjust ? fmtN(i.adjust) : '-'}</td>
+              <td class="text-end text-nowrap${i.used ? '' : ' ld-none'}" data-label="ลาในระบบ">${i.used ? `${fmtN(i.used)} <span class="text-muted">(${i.times} ครั้ง)</span>` : '-'}</td>
+              <td class="text-end${i.pending ? '' : ' ld-none'}" data-label="รออนุมัติ">${i.pending ? `<span class="text-warning-emphasis">${fmtN(i.pending)}</span>` : '-'}</td>
+              <td class="text-end fw-bold ${i.configured && !i.unlimited && i.left <= 0 ? 'text-danger' : ''}" data-label="คงเหลือ">${i.configured ? (i.unlimited ? 'ไม่จำกัด' : fmtN(i.left)) : '-'}</td></tr>`).join('')}
             </tbody></table></div></div></div>`;
-        const reqList = y => y.requests.length ? `<div class="table-responsive"><table class="table table-sm align-middle small mb-0">
+        const reqList = y => y.requests.length ? `<div class="table-responsive"><table class="table table-sm align-middle small mb-0 ld-table ld-req">
             <thead class="text-muted"><tr><th class="d-none d-sm-table-cell">เลขที่</th><th>ประเภท</th><th>วันที่</th><th class="text-end">วัน</th><th class="text-center">สถานะ</th></tr></thead>
             <tbody>${y.requests.map(r => { const st = LV_ST[r.status] || [r.status, ''];
               return `<tr><td class="text-nowrap d-none d-sm-table-cell">${esc(r.req_id)}</td><td>${esc(r.type)}</td>
                 <td class="text-nowrap">${esc(thDateBe(r.start_date))}${r.end_date && r.end_date !== r.start_date ? ' – ' + esc(thDateBe(r.end_date)) : ''}${r.half && r.half !== 'FULL' ? ' (ครึ่งวัน)' : ''}</td>
                 <td class="text-end">${fmtN(r.days)}</td><td class="text-center"><span class="tag ${st[1]}">${esc(st[0])}</span></td></tr>`; }).join('')}
             </tbody></table></div>` : '<div class="text-muted small py-2">ไม่มีใบลาในระบบสำหรับปีนี้</div>';
-        $('ldOut').innerHTML = `<div class="small text-muted mb-2">${esc(d.unit || '-')} · ${esc(d.position || '-')}</div>
+        $('ldOut').innerHTML = `<div class="small text-muted mb-2">${esc(d.unit || '-')}<br>${esc(d.position || '-')}</div>
           <div class="row g-2 mb-3">${d.years.map(yCard).join('')}</div>
           <div class="small text-muted mb-3"><b>คงเหลือ</b> = สิทธิ์ + ยกมา + ปรับยอด − ลาในระบบ − รออนุมัติ (สูตรเดียวกับที่กำลังพลเห็นในหน้าของตัวเอง) · ปรับยอดติดลบคือวันที่ลาไปก่อนเปิดระบบ</div>
           <div class="d-flex align-items-center gap-2 mb-2"><span class="fw-bold">รายการใบลา</span>
@@ -2403,23 +2467,23 @@
               ${list.map(d => `
                 <tr>
                   <td class="ps-3 fw-bold text-dark td-primary-row">
-                    <div class="d-flex align-items-center justify-content-between gap-2">
-                      <span>${esc(d.from)}</span>
+                    <div class="card-top d-flex align-items-center justify-content-between gap-2">
+                      <span>${nameHtml(d.from)}</span>
                       ${d.now
                         ? '<span class="tag tag-ok d-md-none">มีผลอยู่</span>'
                         : '<span class="tag tag-wait d-md-none">รอเริ่ม</span>'}
                     </div>
                   </td>
-                  <td data-label="ผู้รักษาการ" class="fw-medium text-dark">${esc(d.to)}</td>
-                  <td data-label="ช่วงวันที่" class="text-nowrap">
-                    ${esc(thd(d.start))} – ${esc(thd(d.end))}
+                  <td data-label="ผู้รักษาการ" class="fw-medium text-dark td-stack"><div>${nameHtml(d.to)}</div></td>
+                  <td data-label="ช่วงวันที่" class="text-nowrap td-stack">
+                    <span class="d-inline-block">${esc(thDateBe(d.start))} – ${esc(thDateBe(d.end))}</span>
                     <span class="d-none d-md-inline ms-1">
                       ${d.now
                         ? '<span class="tag tag-ok">มีผลอยู่</span>'
                         : '<span class="tag tag-wait">รอเริ่ม</span>'}
                     </span>
                   </td>
-                  <td data-label="หมายเหตุ" class="text-muted">${esc(d.note || '-')}</td>
+                  <td data-label="หมายเหตุ" class="text-muted td-stack${d.note ? '' : ' td-empty'}">${esc(d.note || '-')}</td>
                   <td class="text-end pe-3 td-actions-row">
                     <button type="button" class="btn btn-outline-danger btn-sm" data-act="deleg-end" data-id="${esc(d.id)}">
                       <i class="bi bi-stop-circle"></i> ยุติ
@@ -2488,8 +2552,8 @@
             <thead><tr><th>ผู้ดูแลระบบ</th><th>แผนก/ตำแหน่ง</th><th>สถานะ LINE</th><th class="text-end">จัดการ</th></tr></thead>
             <tbody>${list.map(a => `
               <tr>
-                <td class="td-primary-row fw-semibold">${esc(a.name)}${a.me ? ' <span class="tag tag-brand">ท่าน</span>' : ''}</td>
-                <td class="td-plain"><div><div>${esc(a.unit || '-')}</div><div class="text-muted small">${esc(a.position || '-')}</div></div></td>
+                <td class="td-primary-row fw-semibold">${nameHtml(a.name)}${a.me ? ' <span class="tag tag-brand">ท่าน</span>' : ''}</td>
+                <td class="td-plain"><div><div class="unit-text">${esc(a.unit || '-')}</div><div class="text-muted small">${esc(a.position || '-')}</div></div></td>
                 <td data-label="สถานะ LINE">${a.linked ? '<span class="tag tag-ok">ผูกแล้ว</span>' : '<span class="tag tag-wait">ยังไม่ผูก</span>'}</td>
                 <td class="text-end td-actions-row">${list.length > 1
                   ? `<button type="button" class="btn btn-outline-danger btn-sm" data-act="admin-off" data-id="${esc(a.pid)}" data-name="${esc(a.name)}">ถอดสิทธิ์</button>`
