@@ -692,12 +692,17 @@
     @media (max-width: 767.98px) {
       .unit-summary-table, .unit-summary-table tbody { display: block; }
       .unit-summary-table thead, .unit-summary-table tbody td:nth-child(2) { display: none; }
-      .unit-summary-table tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.45rem 0.5rem; padding: 0.9rem 1.25rem; border-top: 1px solid var(--line); }
+      .unit-summary-table tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.7rem 0.5rem; padding: 0.9rem 1.25rem; border-top: 1px solid var(--line); }
       .unit-summary-table tbody td { padding: 0; border: 0; text-align: left; white-space: nowrap; }
-      .unit-summary-table tbody td:not(:first-child)::before { content: attr(data-label); display: block; font: 400 0.85rem/1.4 var(--body); color: var(--muted); }
+      /* สามกล่องกว้างเท่ากันเต็มแนวแถบ: จุดสีกับตัวเลขอยู่บน ชื่อกลุ่มอยู่ล่าง */
+      .unit-summary-table tbody td:not(:first-child) { padding: 0.45rem 0 0.4rem; border-radius: 12px; background: var(--sunken); text-align: center; font-size: 1.25rem; line-height: 1.3; }
+      .unit-summary-table tbody td:not(:first-child)::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 0.35rem; border-radius: 50%; vertical-align: 0.16em; background: var(--dot); }
+      .unit-summary-table tbody td:not(:first-child)::after { content: attr(data-label); display: block; font: 400 0.85rem/1.45 var(--body); color: var(--muted); }
       .unit-summary-table tbody td:first-child { grid-column: 1 / -1; white-space: normal; }
       .unit-summary-table .st-bar { max-width: none; }
     }
+
+    @media (max-width: 379.98px) { .unit-summary-table tbody td:not(:first-child)::after { font-size: 0.8rem; } }
 
     .unit-line { display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem; }
     .unit-line span { flex: none; }
@@ -1652,7 +1657,7 @@
         // แถบสัดส่วน ณ ที่ตั้ง / นอกที่ตั้ง / ไม่อยู่ (ความกว้างตามจำนวนคน)
         const bar = o => `<div class="st-bar" aria-hidden="true">${GROUPS.map(([k, c]) =>
           Number(o[k]) > 0 ? `<i class="${c}" style="flex: ${Number(o[k])}" title="${G[k]} ${Number(o[k])} ${w}"></i>` : '').join('')}</div>`;
-        const num = (n, label) => `<td class="${Number(n) ? '' : 'zero'}" data-label="${label}">${esc(n)}</td>`;
+        const num = (n, label, dot) => `<td class="${Number(n) ? '' : 'zero'}" data-label="${label}"${dot ? ` style="--dot: ${dot}"` : ''}>${esc(n)}</td>`;
 
         out.innerHTML = `
           <div class="st-hero">
@@ -1678,7 +1683,7 @@
                 <table class="table table-custom unit-summary-table text-center">
                   <thead><tr><th class="text-start">แผนก</th><th>ทั้งหมด</th><th>ณ ที่ตั้ง</th><th>นอกที่ตั้ง</th><th>ไม่อยู่</th></tr></thead>
                   <tbody>${s.by_unit.map(u => `
-                    <tr><td class="text-start"><div class="unit-line fw-semibold">${esc(u.name)}<span class="d-md-none">${esc(u.total)} ${w}</span></div>${bar(u)}</td>${num(u.total, 'ทั้งหมด')}${num(u.ONSITE, G.ONSITE)}${num(u.OUTSIDE, G.OUTSIDE)}${num(u.ABSENT, G.ABSENT)}</tr>`).join('')}
+                    <tr><td class="text-start"><div class="unit-line fw-semibold">${esc(u.name)}<span class="d-md-none">${esc(u.total)} ${w}</span></div>${bar(u)}</td>${num(u.total, 'ทั้งหมด')}${GROUPS.map(([k, , c]) => num(u[k], G[k], c)).join('')}</tr>`).join('')}
                   </tbody>
                 </table>`
               : '<div class="loading">ไม่มีข้อมูลสรุปรายแผนก</div>'}
