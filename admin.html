@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f1d45">
   <title>ระบบธุรการ - กองประชาสัมพันธ์</title>
-  <!-- Google Fonts: Prompt & Sarabun -->
+  <!-- Google Fonts: Anuphan & IBM Plex Sans Thai Looped -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400..700&family=IBM+Plex+Sans+Thai+Looped:wght@400;500;600;700&display=swap" rel="stylesheet">
   <!-- Bootstrap 5.3 CSS & Icons -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
@@ -19,34 +20,51 @@
   <script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/l10n/th.js"
     integrity="sha384-E6OVFg1zUc/pckGxry0YZ6VeZ1E17l7Jl8ZQx58jbEfxxkz9LqknQhiIrA9zg/8b" crossorigin="anonymous"></script>
   <style>
+    /* ===== สี ตัวอักษร และค่ากลาง (ชุดเดียวกันทั้ง index.html และ admin.html) ===== */
     :root {
-      --bs-primary: #1d4ed8;
-      --bs-primary-rgb: 29, 78, 216;
-      --brand-navy: #0f2557;
-      --brand-dark: #1e3a8a;
-      --brand-primary: #1d4ed8;
-      --brand-bright: #2563eb;
-      --brand-sky: #0284c7;
-      --brand-light: #eff6ff;
-      --brand-soft: #dbeafe;
-      --surface-bg: #f1f5f9;
-      --card-bg: #ffffff;
-      --surface-subtle: #f8fafc;
-      --surface-hover: #f1f5f9;
-      --ink-main: #0f172a;
-      --ink-secondary: #334155;
-      --ink-muted: #64748b;
-      --border-color: #cbd5e1;
-      --border-subtle: #e2e8f0;
-      --radius-xl: 20px;
-      --radius-lg: 16px;
-      --radius-md: 12px;
-      --radius-sm: 10px;
-      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.06);
-      --shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.05), 0 1px 3px rgba(15, 23, 42, 0.04);
-      --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.04);
-      --font-heading: 'Prompt', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Tahoma, sans-serif;
-      --font-body: 'Sarabun', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Tahoma, sans-serif;
+      --navy: #0f1d45;
+      --navy-2: #1a2b5e;
+      --brand: #2b5ce6;
+      --brand-strong: #1f47bd;
+      --brand-tint: #edf2ff;
+      --bg: #f4f5f8;
+      --surface: #ffffff;
+      --sunken: #f7f8fa;
+      --line: #e4e7ed;
+      --line-strong: #cdd3de;
+      --ink: #141a29;
+      --ink-2: #414a5e;
+      --muted: #626c80;
+      --ok: #12805c;
+      --ok-tint: #e5f5ee;
+      --wait: #96590a;
+      --wait-tint: #fdf1da;
+      --no: #c8361f;
+      --no-tint: #fdece8;
+      --info: #1a6c94;
+      --info-tint: #e4f3fa;
+      --r-s: 10px;
+      --r-m: 14px;
+      --r-l: 20px;
+      --shadow: 0 1px 2px rgba(20, 26, 41, 0.05);
+      --shadow-pop: 0 18px 48px rgba(15, 29, 69, 0.2);
+      --head: 'Anuphan', 'IBM Plex Sans Thai Looped', -apple-system, "Segoe UI", Tahoma, sans-serif;
+      --body: 'IBM Plex Sans Thai Looped', 'Anuphan', -apple-system, "Segoe UI", Tahoma, sans-serif;
+      --side-w: 252px;
+      --bar-h: 60px;
+
+      /* ค่าสีของ Bootstrap ให้ตรงกับชุดสีด้านบน */
+      --bs-primary: #2b5ce6;
+      --bs-primary-rgb: 43, 92, 230;
+      --bs-success: #12805c;
+      --bs-success-rgb: 18, 128, 92;
+      --bs-danger: #c8361f;
+      --bs-danger-rgb: 200, 54, 31;
+      --bs-dark-rgb: 20, 26, 41;
+      --bs-body-color: #141a29;
+      --bs-border-color: #e4e7ed;
+      --bs-secondary-color: #626c80;
+      --bs-link-color-rgb: 43, 92, 230;
     }
 
     *, *::before, *::after {
@@ -54,1154 +72,346 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    .d-none {
-      display: none !important;
-    }
+    .min-w-0 { min-width: 0 !important; }
 
-    html {
-      width: 100%;
-      max-width: 100%;
-      overflow-x: hidden;
-      scroll-behavior: smooth;
-      -webkit-text-size-adjust: 100%;
-    }
+    html { -webkit-text-size-adjust: 100%; }
 
     body {
-      width: 100%;
-      max-width: 100%;
-      overflow-x: hidden;
       margin: 0;
-      padding: 0;
-      background-color: var(--surface-bg);
-      background-image: radial-gradient(ellipse 90% 320px at 50% 0%, rgba(37, 99, 235, 0.07), transparent 75%);
-      background-repeat: no-repeat;
-      font-family: var(--font-body);
-      font-size: 1rem;
-      color: var(--ink-main);
-      line-height: 1.6;
       min-height: 100vh;
       min-height: 100dvh;
-      padding-bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+      overflow-x: clip;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--body);
+      font-size: 1rem;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
 
     h1, h2, h3, h4, h5, h6,
-    .navbar-brand, .btn, .form-label, .badge, #tabs .nav-link, .modal-title {
-      font-family: var(--font-heading);
+    .btn, .form-label, .badge, .tag, .modal-title, .fw-bold, .fw-semibold {
+      font-family: var(--head);
     }
 
-    /* ===== Top App Navbar ===== */
-    .navbar.app-navbar {
-      width: 100%;
-      background: linear-gradient(135deg, var(--brand-navy) 0%, var(--brand-dark) 48%, var(--brand-primary) 100%);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.14);
-      padding-top: max(0.65rem, env(safe-area-inset-top, 0.65rem));
-      padding-bottom: 0.65rem;
+    .text-muted { color: var(--muted) !important; }
+
+    /* ===== ส่วนหัว: มือถือเป็นแถบบน คอมพิวเตอร์เป็นเมนูด้านซ้าย ===== */
+    .app-head {
+      position: sticky;
+      top: 0;
       z-index: 1030;
+      background: var(--navy);
+      color: #fff;
+      padding-top: env(safe-area-inset-top, 0px);
     }
 
-    .app-navbar-inner {
-      max-width: 1280px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 0 0.9rem;
+    .head-row {
+      min-height: var(--bar-h);
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 0.5rem 0.65rem;
+      gap: 0.75rem;
+      padding: 0.5rem 1rem;
     }
 
-    @media (min-width: 576px) {
-      .app-navbar-inner {
-        padding: 0 1.35rem;
-      }
-    }
-
-    @media (min-width: 768px) {
-      .app-navbar-inner {
-        flex-wrap: nowrap;
-        gap: 1rem;
-        padding: 0.1rem 1.5rem;
-      }
-    }
-
-    .brand-block {
+    .brand {
       display: flex;
       align-items: center;
       gap: 0.65rem;
-      min-width: 0;
-      flex: 1 1 auto;
+      flex: 0 0 auto;
     }
 
-    .brand-icon-wrap {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.1));
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.15rem;
-      color: #ffffff;
-      flex-shrink: 0;
-    }
-
-    .brand-title {
-      color: #ffffff;
-      font-weight: 700;
-      font-size: 1.04rem;
-      line-height: 1.3;
-      letter-spacing: -0.01em;
-      margin: 0;
-    }
-
-    .brand-subtitle {
-      color: rgba(255, 255, 255, 0.78);
-      font-size: 0.76rem;
-      line-height: 1.35;
-      display: block;
-    }
-
-    /* บนมือถือ: ปุ่มหน้าของฉันอยู่มุมขวาบน และแถบชื่อผู้ใช้อยู่บรรทัดล่างเต็มความกว้างอย่างเป็นระเบียบ */
-    .header-actions {
-      display: contents;
-    }
-
-    @media (min-width: 768px) {
-      .header-actions {
-        display: flex;
-        align-items: center;
-        justify-content: flex-end;
-        gap: 0.65rem;
-        min-width: 0;
-        flex-shrink: 0;
-      }
-    }
-
-    #myPageBtn {
-      min-height: 38px !important;
-      padding: 0.38rem 0.9rem !important;
-      font-size: 0.83rem;
-      font-weight: 600;
-      color: var(--brand-navy);
-      background: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.9);
-      white-space: nowrap;
-      flex-shrink: 0;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.16);
-    }
-
-    #myPageBtn:hover {
-      background: var(--brand-light);
-      color: var(--brand-primary);
-    }
-
-    .user-pill {
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      color: #ffffff;
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      flex: none;
       border-radius: 11px;
-      padding: 0.36rem 0.75rem;
-      font-size: 0.82rem;
-      font-family: var(--font-heading);
-      font-weight: 500;
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
-      width: 100%;
-      flex: 0 0 100%;
-      min-width: 0;
-      max-width: 100%;
+      background: var(--brand);
+      display: grid;
+      place-items: center;
+      font-size: 1.05rem;
     }
 
-    @media (min-width: 768px) {
-      .user-pill {
-        width: auto;
-        flex: 0 1 auto;
-        max-width: 380px;
-        border-radius: 50rem;
-        padding: 0.38rem 0.9rem;
-        font-size: 0.84rem;
-      }
-    }
-
-    .user-pill #who {
-      white-space: normal;
-      word-break: break-word;
-      overflow-wrap: anywhere;
-      line-height: 1.4;
-    }
-
-    /* ===== Main Responsive Container ===== */
-    .app-container {
-      max-width: 1280px;
-      width: 100%;
-      min-width: 0;
-      margin: 0 auto;
-      padding: 0.95rem 0.85rem 2.25rem;
-    }
-
-    @media (min-width: 576px) {
-      .app-container {
-        padding: 1.25rem 1.35rem 2.75rem;
-      }
-    }
-
-    @media (min-width: 992px) {
-      .app-container {
-        padding: 1.6rem 1.5rem 3.25rem;
-      }
-    }
-
-    /* ===== Navigation Tabs Shell (รองรับทั้งจอมือถือ แท็บเล็ต และคอมพิวเตอร์ 100%) ===== */
-    .nav-shell {
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      padding: 0.42rem;
-      box-shadow: var(--shadow-sm);
-      width: 100%;
-    }
-
-    @media (min-width: 992px) {
-      .nav-shell {
-        position: sticky;
-        top: 70px;
-        z-index: 1015;
-        padding: 0.45rem;
-      }
-    }
-
-    #tabs {
-      display: grid !important;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      align-items: stretch;
-      gap: 0.35rem;
-      width: 100%;
+    .brand-name {
+      font: 700 1rem/1.3 var(--head);
       margin: 0;
-      padding: 0;
-      list-style: none;
+      color: #fff;
     }
 
-    #tabs .nav-item {
-      min-width: 0;
-    }
-
-    @media (min-width: 360px) and (max-width: 575.98px) {
-      #tabs {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        grid-template-columns: repeat(auto-fill, minmax(max(72px, calc(25% - 0.35rem)), 1fr));
-      }
-    }
-
-    @media (min-width: 576px) and (max-width: 767.98px) {
-      #tabs {
-        gap: 0.4rem;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        grid-template-columns: repeat(auto-fill, minmax(max(96px, calc(25% - 0.4rem)), 1fr));
-      }
-    }
-
-    @media (min-width: 768px) {
-      #tabs {
-        gap: 0.4rem;
-        grid-template-columns: repeat(auto-fit, minmax(94px, 1fr));
-      }
-    }
-
-    @media (min-width: 992px) {
-      #tabs {
-        grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
-      }
-    }
-
-    #tabs .nav-link {
-      width: 100%;
-      height: 100%;
-      min-height: 58px;
-      border-radius: 12px;
-      padding: 0.45rem 0.25rem;
-      font-weight: 500;
-      font-size: 0.79rem;
-      line-height: 1.4;
-      color: var(--ink-secondary);
-      background: transparent;
-      border: 1px solid transparent;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      gap: 0.2rem;
-      transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease, transform 0.12s ease;
-      margin: 0;
-      cursor: pointer;
-    }
-
-    #tabs .nav-link .tab-icon-box {
-      width: 28px;
-      height: 26px;
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      transition: background-color 0.16s ease;
-    }
-
-    #tabs .nav-link i {
-      font-size: 1.12rem;
-      line-height: 1;
-    }
-
-    #tabs .nav-link .tab-label {
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 100%;
-      display: block;
-      padding: 0.05rem 0.1rem;
-    }
-
-    @media (min-width: 768px) {
-      #tabs .nav-link {
-        flex-direction: row;
-        min-height: 46px;
-        padding: 0.55rem 0.75rem;
-        font-size: 0.88rem;
-        gap: 0.42rem;
-      }
-      #tabs .nav-link .tab-icon-box {
-        width: auto;
-        height: auto;
-      }
-      #tabs .nav-link i {
-        font-size: 1.05rem;
-      }
-    }
-
-    #tabs .nav-link:hover:not(.active) {
-      color: var(--brand-primary);
-      background: var(--brand-light);
-    }
-
-    #tabs .nav-link:focus-visible {
-      outline: 2px solid var(--brand-primary);
-      outline-offset: 2px;
-    }
-
-    #tabs .nav-link.active {
-      color: #ffffff;
-      font-weight: 600;
-      background: linear-gradient(135deg, var(--brand-dark) 0%, var(--brand-bright) 100%);
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
-    }
-
-    /* ===== Panes ===== */
-    .pane {
-      display: none;
-      animation: paneFadeIn 0.2s ease-out;
-    }
-
-    .pane.on {
-      display: block;
-    }
-
-    @keyframes paneFadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* ===== Control & Toolbar Cards ===== */
-    .control-bar {
-      background: var(--card-bg);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-sm);
-      padding: 1rem 1.05rem;
-      width: 100%;
-    }
-
-    @media (min-width: 768px) {
-      .control-bar {
-        padding: 1.2rem 1.45rem;
-      }
-    }
-
-    .section-icon-badge {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      background: var(--brand-light);
-      color: var(--brand-primary);
-      border: 1px solid var(--brand-soft);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.15rem;
-      flex-shrink: 0;
-    }
-
-    /* ===== KPI Stat Cards ===== */
-    .stat-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-sm);
-      padding: 1.1rem 1.2rem;
-      height: 100%;
-      position: relative;
-      overflow: hidden;
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
-    }
-
-    @media (hover: hover) {
-      .stat-card:hover {
-        transform: translateY(-2px);
-        box-shadow: var(--shadow-md);
-      }
-    }
-
-    .stat-icon-box {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.22rem;
-      flex-shrink: 0;
-    }
-
-    .stat-dark .stat-icon-box { background: #f1f5f9; color: #1e293b; }
-    .stat-success .stat-icon-box { background: #dcfce7; color: #15803d; }
-    .stat-primary .stat-icon-box { background: #dbeafe; color: #1d4ed8; }
-    .stat-danger .stat-icon-box { background: #fee2e2; color: #b91c1c; }
-
-    .stat-dark { border-top: 4px solid #334155; }
-    .stat-success { border-top: 4px solid #16a34a; }
-    .stat-primary { border-top: 4px solid #2563eb; }
-    .stat-danger { border-top: 4px solid #dc2626; }
-
-    .big-num {
-      font-family: var(--font-heading);
-      font-size: 2rem;
-      font-weight: 700;
-      line-height: 1.15;
-      letter-spacing: -0.02em;
-      font-variant-numeric: tabular-nums;
-    }
-
-    @media (max-width: 575.98px) {
-      .big-num {
-        font-size: 1.6rem;
-      }
-      .stat-card {
-        padding: 0.95rem 1rem;
-      }
-      .stat-icon-box {
-        width: 36px;
-        height: 36px;
-        font-size: 1.05rem;
-        border-radius: 10px;
-      }
-    }
-
-    /* ===== Surface Cards & Responsive Tables ===== */
-    .surface-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-sm);
-      overflow: hidden;
-      height: 100%;
-      width: 100%;
-    }
-
-    .surface-card-header {
-      padding: 0.95rem 1.2rem;
-      border-bottom: 1px solid var(--border-subtle);
-      background: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-
-    .table-custom {
-      margin-bottom: 0;
-    }
-
-    .table-custom thead th {
-      background-color: var(--surface-subtle);
-      color: #475569;
-      font-family: var(--font-heading);
-      font-weight: 600;
-      font-size: 0.84rem;
-      line-height: 1.45;
-      border-bottom: 1px solid var(--border-subtle);
-      padding: 0.85rem 0.85rem;
-      white-space: nowrap;
-    }
-
-    .table-custom tbody td {
-      padding: 0.9rem 0.85rem;
-      border-bottom: 1px solid #f1f5f9;
-      vertical-align: middle;
-      font-size: 0.94rem;
-      line-height: 1.5;
-    }
-
-    .table-custom tbody tr:last-child td {
-      border-bottom: none;
-    }
-
-    @media (min-width: 768px) {
-      .table-custom tbody tr {
-        transition: background-color 0.12s ease;
-      }
-      .table-custom tbody tr:hover td {
-        background-color: #f8fafc;
-      }
-    }
-
-    /* ตารางปรับเป็นการ์ดแยกใบสวยงามอัตโนมัติบนจอมือถือ (< 768px) ไม่ต้องเลื่อนซ้าย-ขวา */
-    @media (max-width: 767.98px) {
-      .surface-card.mobile-card-list {
-        background: transparent;
-        border: none;
-        box-shadow: none;
-        overflow: visible;
-      }
-
-      .surface-card.mobile-card-list > .table-responsive {
-        overflow: visible;
-      }
-
-      .table-mobile-cards thead {
-        display: none;
-      }
-
-      .table-mobile-cards,
-      .table-mobile-cards tbody {
-        display: block;
-        width: 100%;
-        max-width: 100%;
-      }
-
-      .table-mobile-cards tbody tr {
-        display: block;
-        width: 100%;
-        max-width: 100%;
-        padding: 1rem 1.05rem;
-        margin-bottom: 0.75rem;
-        border: 1px solid var(--border-subtle);
-        border-radius: var(--radius-lg);
-        background: #ffffff;
-        box-shadow: var(--shadow-xs);
-      }
-
-      .table-mobile-cards tbody tr:last-child {
-        margin-bottom: 0;
-      }
-
-      .table-mobile-cards tbody td {
-        display: flex;
-        align-items: flex-start;
-        justify-content: space-between;
-        gap: 0.75rem;
-        padding: 0.42rem 0 !important;
-        border: none !important;
-        text-align: right !important;
-        min-width: 0 !important;
-        white-space: normal !important;
-      }
-
-      .table-mobile-cards tbody td::before {
-        content: attr(data-label);
-        font-family: var(--font-heading);
-        font-size: 0.8rem;
-        font-weight: 600;
-        color: var(--ink-muted);
-        text-align: left;
-        flex-shrink: 0;
-        max-width: 44%;
-        line-height: 1.45;
-      }
-
-      .table-mobile-cards tbody td.td-primary-row {
-        display: block;
-        text-align: left !important;
-        padding-top: 0 !important;
-        padding-bottom: 0.6rem !important;
-        margin-bottom: 0.35rem;
-        border-bottom: 1px dashed var(--border-subtle) !important;
-      }
-
-      .table-mobile-cards tbody td.td-primary-row::before {
-        display: none !important;
-        content: none !important;
-      }
-
-      .table-mobile-cards tbody td.td-full-block {
-        flex-direction: column;
-        align-items: stretch;
-        text-align: left !important;
-        gap: 0.38rem;
-      }
-
-      .table-mobile-cards tbody td.td-full-block::before {
-        max-width: 100%;
-      }
-
-      .table-mobile-cards tbody td.td-actions-row {
-        display: grid !important;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        align-items: stretch !important;
-        gap: 0.5rem !important;
-        width: 100%;
-        max-width: 100%;
-        padding: 0.8rem 0 0 0 !important;
-        margin-top: 0.55rem;
-        border-top: 1px solid var(--border-subtle) !important;
-        text-align: center !important;
-      }
-
-      .table-mobile-cards tbody td.td-actions-row::before {
-        display: none !important;
-        content: none !important;
-      }
-
-      /* ปุ่มเดียว หรือปุ่มแรกเมื่อมี 3 ปุ่ม (เช่น แก้ไข + ยกเลิก LINE + ปิดใช้งาน) ให้แสดงเต็มแถวบนอย่างเด่นชัด ส่วนอีก 2 ปุ่มแบ่งครึ่งซ้าย-ขวาสมดุล ไม่เบียดขอบ */
-      .table-mobile-cards tbody td.td-actions-row > .btn:first-child:nth-last-child(1),
-      .table-mobile-cards tbody td.td-actions-row > .btn:first-child:nth-last-child(3) {
-        grid-column: 1 / -1;
-      }
-
-      .table-mobile-cards tbody td.td-actions-row .btn {
-        display: inline-flex !important;
-        flex-direction: row !important;
-        align-items: center;
-        justify-content: center;
-        width: 100%;
-        min-width: 0;
-        margin: 0 !important;
-        min-height: 42px;
-        padding: 0.48rem 0.75rem !important;
-        font-size: 0.84rem;
-        font-weight: 600;
-        line-height: 1.3;
-        gap: 0.38rem;
-        white-space: nowrap !important;
-        border-radius: 11px;
-        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
-      }
-
-      .table-mobile-cards tbody td.td-actions-row .btn i {
-        font-size: 0.98rem;
-        line-height: 1;
-        flex-shrink: 0;
-      }
-
-      .table-mobile-cards tbody td.td-actions-row .btn .bi-link-45deg {
-        font-size: 1.12rem;
-      }
-
-      .table-mobile-cards tbody td.td-actions-row .btn-outline-primary {
-        color: #1d4ed8;
-        border-color: #bfdbfe;
-        background-color: #eff6ff;
-      }
-
-      .table-mobile-cards tbody td.td-actions-row .btn-outline-primary:hover,
-      .table-mobile-cards tbody td.td-actions-row .btn-outline-primary:active {
-        color: #1e40af !important;
-        border-color: #93c5fd !important;
-        background-color: #dbeafe !important;
-      }
-
-      .table-mobile-cards tbody td.td-actions-row .btn-outline-warning {
-        color: #b45309;
-        border-color: #fcd34d;
-        background-color: #fffbeb;
-      }
-
-      .table-mobile-cards tbody td.td-actions-row .btn-outline-warning:hover,
-      .table-mobile-cards tbody td.td-actions-row .btn-outline-warning:active {
-        color: #92400e !important;
-        border-color: #f59e0b !important;
-        background-color: #fef3c7 !important;
-      }
-
-      .table-mobile-cards tbody td.td-actions-row .btn-outline-danger {
-        color: #dc2626;
-        border-color: #fecaca;
-        background-color: #fef2f2;
-      }
-
-      .table-mobile-cards tbody td.td-actions-row .btn-outline-danger:hover,
-      .table-mobile-cards tbody td.td-actions-row .btn-outline-danger:active {
-        color: #b91c1c !important;
-        border-color: #fca5a5 !important;
-        background-color: #fee2e2 !important;
-      }
-    }
-
-    /* จอมือถือแนวนอนหรือจอใหญ่พอ (540px - 767.98px) มีพื้นที่กว้างพอให้เรียง 3 ปุ่มในแถวเดียวได้โดยไม่เบียด */
-    @media (min-width: 540px) and (max-width: 767.98px) {
-      .table-mobile-cards tbody td.td-actions-row:has(> .btn:nth-child(3)) {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
-      .table-mobile-cards tbody td.td-actions-row > .btn:first-child:nth-last-child(3) {
-        grid-column: auto;
-      }
-    }
-
-    /* จอมือถือขนาดเล็กมาก (< 360px) ปรับระยะขอบในปุ่มให้พอดีแม้ตั้งค่าฟอนต์ระบบขนาดใหญ่ */
-    @media (max-width: 359.98px) {
-      .table-mobile-cards tbody td.td-actions-row .btn {
-        padding: 0.45rem 0.5rem !important;
-        font-size: 0.8rem;
-        gap: 0.3rem;
-      }
-    }
-
-    /* ตารางสรุปแผนก: ล็อกคอลัมน์ชื่อแผนกด้านซ้ายเมื่อเลื่อนบนจอเล็ก */
-    .unit-summary-table th:first-child,
-    .unit-summary-table td:first-child {
-      position: sticky;
-      left: 0;
-      background-color: #ffffff;
-      z-index: 1;
-    }
-
-    .unit-summary-table thead th:first-child {
-      background-color: var(--surface-subtle);
-      z-index: 2;
-    }
-
-    .num-pill {
-      display: inline-block;
-      min-width: 34px;
-      padding: 0.22rem 0.6rem;
-      border-radius: 50rem;
-      font-family: var(--font-heading);
-      font-weight: 600;
-      font-size: 0.84rem;
-      line-height: 1.35;
-      text-align: center;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .person-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      color: #334155;
-      border-radius: 50rem;
-      padding: 0.28rem 0.75rem;
-      font-size: 0.85rem;
-      font-weight: 500;
-      line-height: 1.4;
-      margin: 0.18rem 0.22rem 0.18rem 0;
-    }
-
-    /* ===== WFH Matrix Table ===== */
-    .wfh-scroll-wrap {
-      max-height: 72vh;
-      overflow: auto;
-      -webkit-overflow-scrolling: touch;
-    }
-
-    .wfh-table {
-      margin-bottom: 0;
-      border-collapse: separate;
-      border-spacing: 0;
-      width: 100%;
-    }
-
-    .wfh-table th,
-    .wfh-table td {
-      vertical-align: middle;
-      text-align: center;
-      font-size: 0.86rem;
-      padding: 0.68rem 0.55rem;
-      border-bottom: 1px solid var(--border-subtle);
-      border-right: 1px solid #f1f5f9;
-    }
-
-    .wfh-table thead th {
-      position: sticky;
-      top: 0;
-      z-index: 3;
-      background-color: var(--surface-subtle);
-      color: #334155;
-      font-family: var(--font-heading);
-      font-weight: 600;
-      min-width: 92px;
-      box-shadow: 0 1px 0 var(--border-subtle);
-    }
-
-    .wfh-table th.name-col,
-    .wfh-table td.name-col {
-      text-align: left;
-      min-width: 165px;
-      max-width: 240px;
-      position: sticky;
-      left: 0;
-      z-index: 2;
-      background-color: #ffffff;
-      border-right: 2px solid var(--border-subtle);
-      box-shadow: 3px 0 8px rgba(15, 23, 42, 0.03);
-    }
-
-    @media (max-width: 575.98px) {
-      .wfh-table th.name-col,
-      .wfh-table td.name-col {
-        min-width: 145px;
-        max-width: 175px;
-      }
-    }
-
-    .wfh-table thead th.name-col {
-      background-color: var(--surface-subtle);
-      z-index: 4;
-    }
-
-    .wfh-table tfoot td {
-      position: sticky;
-      bottom: 0;
-      background-color: var(--surface-subtle);
-      z-index: 2;
-      border-top: 2px solid var(--border-subtle);
-      font-family: var(--font-heading);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .wfh-table tfoot td.name-col {
-      background-color: var(--surface-subtle);
-      z-index: 4;
-    }
-
-    .wfh-table tbody tr:hover td {
-      background-color: #f8fafc;
-    }
-
-    .wfh-table tbody tr:hover td.name-col {
-      background-color: #f1f5f9;
-    }
-
-    .cell-btn {
-      width: 42px;
-      height: 42px;
-      min-height: 42px !important;
-      padding: 0 !important;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 11px;
-      font-size: 1.08rem;
-      transition: all 0.15s ease;
-    }
-
-    .cell-btn.is-wfh {
-      background-color: var(--brand-sky);
-      color: #ffffff;
-      border-color: var(--brand-sky);
-      box-shadow: 0 2px 6px rgba(2, 132, 199, 0.28);
-    }
-
-    .cell-btn.is-wfh:hover {
-      background-color: #0369a1;
-      color: #ffffff;
-    }
-
-    .cell-btn.is-off {
-      background-color: #f1f5f9;
-      color: #94a3b8;
-      border-color: #e2e8f0;
-    }
-
-    .cell-btn.is-off:hover {
-      background-color: #e2e8f0;
-      color: #475569;
-    }
-
-    .cell-btn.is-changed {
-      outline: 2.5px solid #f59e0b;
-      outline-offset: 2px;
-    }
-
-    .cell-badge {
-      font-family: var(--font-heading);
+    .brand-sub {
       font-size: 0.75rem;
-      line-height: 1.4;
-      padding: 0.28rem 0.55rem;
-      border-radius: 8px;
-      display: inline-block;
-      white-space: nowrap;
+      line-height: 1.3;
+      color: #b4c0e0;
     }
 
-    /* ===== Buttons, Inputs & Mobile Anti-Zoom ===== */
-    .btn {
-      border-radius: 11px;
-      padding: 0.55rem 0.95rem;
-      font-size: 0.9rem;
-      font-weight: 500;
+    .who {
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font: 500 0.82rem/1.35 var(--head);
+      color: #dfe6f9;
+      text-align: right;
+    }
+
+    .who > i { font-size: 1.2rem; flex: none; }
+    #who { overflow-wrap: anywhere; }
+
+    .side-nav-item {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      color: #c6d0ea;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-height: 46px;
+      padding: 0.5rem 0.85rem;
+      border-radius: 12px;
+      font: 500 0.95rem/1.35 var(--head);
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 0.15s, color 0.15s;
+    }
+
+    .side-nav-item i { font-size: 1.1rem; flex: none; }
+    .side-nav-item:hover { background: var(--navy-2); color: #fff; }
+    .side-nav-item.active { background: var(--brand); color: #fff; font-weight: 600; }
+
+    :is(.side-nav-item, .tab-row, .menu-card, .bottom-nav-item, .btn):focus-visible {
+      outline: 3px solid #8fb0ff;
+      outline-offset: 2px;
+    }
+
+    @media (min-width: 992px) {
+      body.with-side { padding-left: var(--side-w); }
+
+      body.with-side .app-head {
+        position: fixed;
+        inset: 0 auto 0 0;
+        width: var(--side-w);
+        display: flex;
+        flex-direction: column;
+        padding: 0;
+        overflow-y: auto;
+      }
+
+      body.with-side .head-row { display: contents; }
+      body.with-side .brand { order: 0; padding: 1.4rem 1.25rem 1.2rem; }
+      body.with-side .side-nav { order: 1; }
+
+      body.with-side .who {
+        order: 3;
+        margin-top: auto;
+        padding: 1rem 1.25rem 1.25rem;
+        border-top: 1px solid var(--navy-2);
+        text-align: left;
+      }
+
+      body.with-side .who > i { order: -1; }
+    }
+
+    /* ===== พื้นที่เนื้อหา ===== */
+    .page {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 1.15rem 1rem 2rem;
+    }
+
+    @media (min-width: 768px) { .page { padding: 1.75rem 1.75rem 3rem; } }
+    @media (min-width: 992px) { .page { padding: 2.25rem 2.25rem 3.5rem; } }
+
+    .pane { display: none; }
+    .pane.on { display: block; animation: paneIn 0.2s ease-out; }
+
+    @keyframes paneIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    #msg {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      margin-bottom: 1rem;
+      overflow-wrap: anywhere;
+    }
+
+    #msg > i, #msg > .spinner-border { margin-top: 0.25rem; flex: none; }
+
+    .alert {
+      border: 0;
+      border-radius: var(--r-m);
+      padding: 0.85rem 1rem;
+      font-size: 0.93rem;
+    }
+
+    .alert-primary, .alert-info { background: var(--info-tint); color: #0f4a68; }
+    .alert-warning { background: var(--wait-tint); color: #6d4006; }
+    .alert-danger { background: var(--no-tint); color: #8f2413; }
+
+    /* ===== ป้ายสถานะ ===== */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 99px;
+      font-size: 0.8rem;
+      font-weight: 600;
       line-height: 1.4;
+      white-space: nowrap;
+      background: #eceff4;
+      color: var(--ink-2);
+    }
+
+    .tag-ok { background: var(--ok-tint); color: #0c6446; }
+    .tag-wait { background: var(--wait-tint); color: #7a4706; }
+    .tag-no { background: var(--no-tint); color: #a52a17; }
+    .tag-info { background: var(--info-tint); color: #14597b; }
+    .tag-brand { background: var(--brand-tint); color: var(--brand-strong); }
+    .tag-wrap { white-space: normal; border-radius: var(--r-s); }
+
+    .badge { font-weight: 600; line-height: 1.4; }
+
+    /* ===== ปุ่มและช่องกรอก (ตัวอักษร 16px บนมือถือ กัน iOS/LINE ซูมจอเอง) ===== */
+    .btn {
+      --bs-btn-border-radius: 12px;
+      min-height: 46px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.38rem;
-      transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease, border-color 0.14s ease;
+      gap: 0.45rem;
+      padding: 0.55rem 1.1rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      line-height: 1.35;
+      transition: background-color 0.15s, border-color 0.15s, color 0.15s, transform 0.1s;
     }
 
-    .btn:active:not(:disabled) {
-      transform: scale(0.985);
-    }
+    .btn:active:not(:disabled) { transform: scale(0.98); }
 
     .btn-sm {
-      border-radius: 10px;
-      padding: 0.45rem 0.82rem;
-      font-size: 0.85rem;
+      --bs-btn-border-radius: 10px;
       min-height: 40px;
+      padding: 0.42rem 0.85rem;
+      font-size: 0.88rem;
     }
 
-    .form-label {
-      line-height: 1.45;
-    }
-
-    .form-control,
-    .form-select {
-      border-radius: 11px;
-      padding: 0.56rem 0.85rem;
-      font-size: 0.95rem;
-      line-height: 1.45;
-      border: 1.5px solid var(--border-color);
-      color: var(--ink-main);
-      background-color: #ffffff;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .form-select {
-      padding-right: 2.25rem;
-    }
-
-    .form-control-sm,
-    .form-select-sm {
-      border-radius: 10px;
-      padding: 0.46rem 0.78rem;
-      font-size: 0.9rem;
-      min-height: 40px;
-    }
-
-    .form-select-sm {
-      padding-right: 2.15rem;
-    }
-
-    /* ป้องกัน iOS Safari / LINE LIFF ซูมหน้าจออัตโนมัติบนจอมือถือ และเพิ่มพื้นที่กดให้ใช้งานถนัดมือ */
-    @media (max-width: 767.98px) {
-      .form-control,
-      .form-select,
-      .form-control-sm,
-      .form-select-sm {
-        font-size: 16px !important;
-        min-height: 44px;
-      }
-      .btn-sm {
-        min-height: 44px;
-        padding: 0.5rem 0.88rem;
-      }
-    }
-
-    .form-control:focus,
-    .form-select:focus {
-      border-color: var(--brand-primary);
-      box-shadow: 0 0 0 3.5px rgba(29, 78, 216, 0.14);
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--brand-dark) 0%, var(--brand-bright) 100%);
-      border: 1px solid transparent;
-      color: #ffffff;
-      font-weight: 600;
-      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.22);
-    }
-
-    .btn-primary:hover {
-      background: linear-gradient(135deg, var(--brand-navy) 0%, var(--brand-primary) 100%);
-      color: #ffffff;
+    .btn-primary, .btn-success {
+      --bs-btn-bg: var(--brand);
+      --bs-btn-border-color: var(--brand);
+      --bs-btn-hover-bg: var(--brand-strong);
+      --bs-btn-hover-border-color: var(--brand-strong);
+      --bs-btn-active-bg: var(--brand-strong);
+      --bs-btn-active-border-color: var(--brand-strong);
+      --bs-btn-disabled-bg: #8ea6e8;
+      --bs-btn-disabled-border-color: #8ea6e8;
     }
 
     .btn-success {
-      background: linear-gradient(135deg, #15803d 0%, #16a34a 100%);
-      border: 1px solid transparent;
-      color: #ffffff;
+      --bs-btn-bg: var(--ok);
+      --bs-btn-border-color: var(--ok);
+      --bs-btn-hover-bg: #0c6446;
+      --bs-btn-hover-border-color: #0c6446;
+      --bs-btn-active-bg: #0c6446;
+      --bs-btn-active-border-color: #0c6446;
+      --bs-btn-disabled-bg: #7fb8a3;
+      --bs-btn-disabled-border-color: #7fb8a3;
+    }
+
+    .btn-danger {
+      --bs-btn-bg: var(--no);
+      --bs-btn-border-color: var(--no);
+      --bs-btn-hover-bg: #a52a17;
+      --bs-btn-hover-border-color: #a52a17;
+    }
+
+    .btn-light, .btn-outline-secondary {
+      --bs-btn-bg: var(--surface);
+      --bs-btn-color: var(--ink-2);
+      --bs-btn-border-color: var(--line-strong);
+      --bs-btn-hover-bg: var(--sunken);
+      --bs-btn-hover-color: var(--ink);
+      --bs-btn-hover-border-color: #aab3c3;
+    }
+
+    .btn-outline-primary, .btn-outline-success, .btn-outline-warning, .btn-outline-danger {
+      --bs-btn-border-color: transparent;
+      --bs-btn-hover-border-color: transparent;
+      --bs-btn-active-border-color: transparent;
+      --bs-btn-disabled-border-color: transparent;
+    }
+
+    .btn-outline-primary { --bs-btn-bg: var(--brand-tint); --bs-btn-color: var(--brand-strong); --bs-btn-hover-bg: var(--brand); --bs-btn-active-bg: var(--brand); }
+    .btn-outline-success { --bs-btn-bg: var(--ok-tint); --bs-btn-color: #0c6446; --bs-btn-hover-bg: var(--ok); --bs-btn-active-bg: var(--ok); }
+    .btn-outline-warning { --bs-btn-bg: var(--wait-tint); --bs-btn-color: #7a4706; --bs-btn-hover-bg: #f7dfae; --bs-btn-hover-color: #5c3504; --bs-btn-active-bg: #f7dfae; --bs-btn-active-color: #5c3504; }
+    .btn-outline-danger { --bs-btn-bg: var(--no-tint); --bs-btn-color: #a52a17; --bs-btn-hover-bg: var(--no); --bs-btn-active-bg: var(--no); }
+
+    .form-label {
+      margin-bottom: 0.35rem;
+      font-size: 0.9rem;
       font-weight: 600;
-      box-shadow: 0 3px 10px rgba(21, 128, 61, 0.22);
+      color: var(--ink);
     }
 
-    .btn-success:hover {
-      background: linear-gradient(135deg, #166534 0%, #15803d 100%);
-      color: #ffffff;
+    .form-control, .form-select {
+      min-height: 48px;
+      padding: 0.6rem 0.9rem;
+      border: 1px solid var(--line-strong);
+      border-radius: 12px;
+      background-color: var(--surface);
+      color: var(--ink);
+      font-size: 16px;
+      line-height: 1.45;
     }
 
-    .btn-outline-warning {
-      color: #b45309;
-      border-color: #f59e0b;
-      background-color: #fffbeb;
+    .form-select { padding-right: 2.25rem; }
+    .form-control::placeholder { color: #7d879a; }
+    .form-control[readonly]:not(.flatpickr-input):not(.input) { background-color: var(--sunken); }
+
+    .form-control:focus, .form-select:focus {
+      border-color: var(--brand);
+      box-shadow: 0 0 0 4px rgba(43, 92, 230, 0.16);
     }
 
-    .btn-outline-warning:hover,
-    .btn-outline-warning:active {
-      color: #92400e !important;
-      border-color: #d97706 !important;
-      background-color: #fef3c7 !important;
+    textarea.form-control { min-height: 104px; }
+
+    .form-control[type="file"] {
+      min-height: 0;
+      padding: 0.85rem;
+      border-style: dashed;
+      background: var(--sunken);
+      font-size: 0.93rem;
     }
 
-    .badge {
-      line-height: 1.35;
-      font-weight: 600;
+    .form-control[type="file"]::file-selector-button {
+      margin: 0 0.85rem 0 0;
+      padding: 0.45rem 0.9rem;
+      border: 0;
+      border-radius: 9px;
+      background: var(--brand-tint);
+      color: var(--brand-strong);
+      font: 600 0.88rem/1.4 var(--head);
     }
 
-    /* ===== Search Input Wrapper ===== */
-    .search-input-wrap {
-      position: relative;
-      width: 100%;
-    }
-
-    .search-input-wrap .form-control {
-      padding-left: 2.4rem;
-    }
-
-    .search-input-icon {
-      position: absolute;
-      left: 0.88rem;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--ink-muted);
-      pointer-events: none;
-      font-size: 0.95rem;
-    }
-
-    /* ===== Inline Switch & Filter Controls ===== */
-    .unit-filter-select {
-      width: 100%;
-    }
-
-    @media (min-width: 576px) {
-      .unit-filter-select {
-        width: auto;
-        min-width: 175px;
-        max-width: 240px;
-      }
-    }
-
-    .form-check.form-switch.switch-inline {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.55rem;
-      padding: 0.42rem 0.85rem !important;
-      margin: 0 !important;
-      background: var(--surface-subtle);
-      border: 1px solid var(--border-subtle);
-      border-radius: 10px;
-      min-height: 40px;
-      white-space: nowrap;
-    }
-
-    @media (max-width: 767.98px) {
-      .form-check.form-switch.switch-inline {
-        min-height: 44px;
-      }
-    }
-
-    .form-check.form-switch.switch-inline .form-check-input {
-      margin: 0 !important;
-      float: none !important;
-      flex-shrink: 0;
-      cursor: pointer;
-      width: 2.25em;
-      height: 1.18em;
-    }
-
-    .form-check.form-switch.switch-inline .form-check-label {
-      margin: 0;
-      cursor: pointer;
-      user-select: none;
-      line-height: 1.35;
-    }
-
-    /* ===== Role Option Cards inside Modal ===== */
-    .role-option-grid {
-      display: grid;
-      grid-template-columns: repeat(1, minmax(0, 1fr));
-      gap: 0.5rem;
-    }
-
-    @media (min-width: 576px) {
-      .role-option-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    .role-option-card {
-      display: flex;
-      align-items: center;
-      gap: 0.55rem;
-      padding: 0.55rem 0.8rem;
-      border: 1px solid var(--border-subtle);
-      border-radius: 10px;
-      background: var(--surface-subtle);
-      margin: 0;
-      transition: border-color 0.15s ease, background-color 0.15s ease;
-    }
-
-    .role-option-card:has(.form-check-input:checked) {
-      background: var(--brand-light);
-      border-color: #93c5fd;
-    }
-
-    .role-option-card .form-check-input {
-      margin: 0;
-      float: none;
-      flex-shrink: 0;
-      cursor: pointer;
-    }
-
-    .role-option-card .form-check-label {
-      cursor: pointer;
-      line-height: 1.4;
-      width: 100%;
-    }
-
-    /* ===== Flatpickr Thai Date Input Enhancement ===== */
-    .flatpickr-input[readonly] {
-      background-color: #ffffff !important;
-      cursor: pointer;
-      width: 100%;
-      padding-right: 2.4rem !important;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%231d4ed8' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h1V.5a.5.5 0 0 1 .5-.5M1 4v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V4z'/%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: right 0.78rem center;
-      background-size: 15px 15px;
-    }
-
+    /* ===== ปฏิทิน ===== */
     .flatpickr-calendar {
       z-index: 1085 !important;
-      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.18) !important;
-      border-color: var(--border-subtle) !important;
-      border-radius: 14px !important;
-      font-family: var(--font-heading) !important;
+      border: 1px solid var(--line) !important;
+      border-radius: var(--r-m) !important;
+      box-shadow: var(--shadow-pop) !important;
+      font-family: var(--head) !important;
     }
+
+    .flatpickr-day.selected, .flatpickr-day.selected:hover {
+      background: var(--brand) !important;
+      border-color: var(--brand) !important;
+    }
+
+    .flatpickr-day.today { border-color: var(--brand) !important; }
 
     @media (max-width: 575.98px) {
       .flatpickr-calendar {
@@ -1210,370 +420,553 @@
         transform: translateX(-50%) !important;
         max-width: calc(100vw - 20px) !important;
       }
-      .flatpickr-calendar::before,
-      .flatpickr-calendar::after {
-        display: none !important;
-      }
+      .flatpickr-calendar::before, .flatpickr-calendar::after { display: none !important; }
     }
 
-    /* ===== Modal Mobile & Desktop Polish ===== */
-    .modal-content {
-      border-radius: var(--radius-xl);
-      overflow: hidden;
+    /* ===== กำลังโหลด และไม่มีข้อมูล ===== */
+    .loading {
+      padding: 2.75rem 1rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.93rem;
     }
 
-    .modal-header {
-      background: var(--surface-subtle);
+    .loading-dots { display: flex; justify-content: center; gap: 7px; margin-bottom: 0.8rem; }
+    .loading-dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--brand); animation: dot 1.1s infinite ease-in-out; }
+    .loading-dots i:nth-child(2) { animation-delay: 0.15s; }
+    .loading-dots i:nth-child(3) { animation-delay: 0.3s; }
+
+    @keyframes dot {
+      0%, 70%, 100% { opacity: 0.25; transform: none; }
+      35% { opacity: 1; transform: translateY(-5px); }
     }
 
-    .modal-dialog-scrollable .modal-content {
-      max-height: calc(100vh - 1rem);
-      max-height: calc(100dvh - 1rem);
-    }
-
-    @media (max-width: 575.98px) {
-      .modal-dialog {
-        margin: 0.5rem;
-      }
-      .modal-footer {
-        padding-bottom: calc(0.85rem + env(safe-area-inset-bottom, 0px)) !important;
-      }
-    }
-
-    /* ===== Form Section Divider ===== */
-    .form-section-title {
-      font-family: var(--font-heading);
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--brand-primary);
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
-      padding-bottom: 0.55rem;
-      margin-bottom: 0.9rem;
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    /* ===== Empty State ===== */
     .empty-state {
       padding: 3rem 1.25rem;
       text-align: center;
-      color: var(--ink-muted);
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r-l);
+      font-size: 0.93rem;
     }
 
     .empty-state-icon {
       width: 60px;
       height: 60px;
-      border-radius: 50%;
-      background: var(--brand-light);
-      color: var(--brand-primary);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.55rem;
-      margin-bottom: 0.85rem;
+      margin: 0 auto 0.9rem;
+      border-radius: 18px;
+      background: var(--brand-tint);
+      color: var(--brand);
+      display: grid;
+      place-items: center;
+      font-size: 1.6rem;
     }
-      /* รายละเอียดการลารายคนเปิดซ้อนบนตารางสรุปได้ */
+
+    .empty-title { font: 600 1.05rem/1.5 var(--head); color: var(--ink); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition: none !important; }
+    }
+
+    /* ===================== เฉพาะหน้าธุรการ / ผู้ดูแลระบบ ===================== */
+
+    /* มือถือ: เลื่อนหน้าลงแล้วแถบชื่อระบบเลื่อนพ้นจอ เหลือแถบเมนูไว้ */
+    .app-head { top: calc(-1 * var(--bar-h)); }
+
+    #myPageBtn {
+      --bs-btn-bg: var(--navy-2);
+      --bs-btn-color: #fff;
+      --bs-btn-border-color: transparent;
+      --bs-btn-hover-bg: var(--brand);
+      --bs-btn-hover-color: #fff;
+      --bs-btn-hover-border-color: transparent;
+      min-height: 40px;
+      white-space: nowrap;
+      flex: none;
+    }
+
+    .page { max-width: 1280px; }
+
+    .side-nav { display: none; }
+    body.with-side .side-nav { display: block; }
+
+    #tabs {
+      display: flex;
+      gap: 0.25rem;
+      margin: 0;
+      padding: 0 0.6rem 0.55rem;
+      list-style: none;
+      overflow-x: auto;
+      scrollbar-width: none;
+      flex-wrap: nowrap;
+    }
+
+    #tabs::-webkit-scrollbar { display: none; }
+    #tabs li { flex: 1 0 auto; }
+    .nav-group { display: none; }
+
+    @media (max-width: 991.98px) {
+      .brand-sub, .nav-long { display: none; }
+      .who > i { display: none; }
+      .who { flex: 1 1 0; justify-content: flex-end; }
+      #who { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+      #tabs .side-nav-item {
+        flex-direction: column;
+        justify-content: center;
+        gap: 0.15rem;
+        min-width: 74px;
+        min-height: 58px;
+        padding: 0.4rem 0.5rem;
+        font-size: 0.82rem;
+        text-align: center;
+        white-space: nowrap;
+      }
+
+      #tabs .side-nav-item i { font-size: 1.2rem; }
+    }
+
+    @media (min-width: 992px) {
+      .app-head { top: 0; }
+      .nav-short { display: none; }
+      #tabs { display: grid; padding: 0 0.85rem 1rem; overflow: visible; }
+
+      .nav-group {
+        display: block;
+        padding: 1.1rem 0.85rem 0.35rem;
+        font: 500 0.82rem/1.4 var(--head);
+        color: #95a4cc;
+      }
+
+      .nav-group:first-child { padding-top: 0; }
+      #myPageBtn { order: 2; margin: auto 0.85rem 0.85rem; }
+      body.with-side .who { margin-top: 0; }
+    }
+
+    /* ===== หัวข้อหน้า + ตัวกรอง ===== */
+    .page-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .page-title { margin: 0; font: 700 1.45rem/1.35 var(--head); }
+    .page-desc { margin: 0.15rem 0 0; color: var(--muted); font-size: 0.94rem; max-width: 62ch; }
+    .tools { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.6rem; }
+    .tools > label, .tool-field { display: block; }
+    .tool-field > span { display: block; margin-bottom: 0.3rem; font: 500 0.85rem/1.4 var(--head); color: var(--muted); }
+    .tool-field .form-control { min-width: 165px; }
+
+    @media (min-width: 992px) { .page-title { font-size: 1.75rem; } }
+
+    @media (min-width: 768px) {
+      .form-control-sm, .form-select-sm { min-height: 42px; font-size: 0.95rem; padding-block: 0.45rem; }
+      .page-head .btn { min-height: 42px; }
+    }
+
+    @media (max-width: 767.98px) {
+      .page-head, .page-head > * { width: 100%; }
+      .tools > * { flex: 1 1 auto; }
+      .tool-field { flex: 1 1 40%; min-width: 0; }
+      .tool-field .form-control { min-width: 0; }
+      .btn-sm { min-height: 44px; }
+    }
+
+    .surface-card {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r-l);
+      overflow: hidden;
+    }
+
+    .surface-card.empty-state { height: auto; }
+    .card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 1.1rem 1.25rem 0.85rem; }
+    .card-head h3 { margin: 0; font: 600 1.08rem/1.4 var(--head); }
+
+    /* ===== ยอดกำลังพล ===== */
+    .st-hero {
+      display: grid;
+      gap: 1.25rem;
+      padding: 1.35rem 1.25rem;
+      margin-bottom: 1.1rem;
+      border-radius: 24px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+    }
+
+    .st-date { font: 600 1.05rem/1.45 var(--head); margin-bottom: 0.4rem; }
+    .st-total { font: 700 3.6rem/1.05 var(--head); font-variant-numeric: tabular-nums; margin-top: 0.75rem; }
+    .st-total small { font-size: 1.05rem; font-weight: 500; color: var(--muted); }
+
+    .st-bar { display: flex; gap: 2px; height: 22px; margin-bottom: 1.1rem; border-radius: 6px; overflow: hidden; background: #eceff4; }
+    .st-bar i { display: block; min-width: 3px; }
+    .c-on { background: #12805c; }
+    .c-out { background: #2b5ce6; }
+    .c-abs { background: #d8452e; }
+
+    .st-groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; }
+    .st-key { display: flex; align-items: flex-start; gap: 0.45rem; font: 500 0.9rem/1.4 var(--head); color: var(--ink-2); }
+    .st-key::before { content: ''; width: 11px; height: 11px; margin-top: 0.26rem; border-radius: 3px; flex: none; background: var(--dot); }
+    .st-num { font: 700 1.9rem/1.25 var(--head); font-variant-numeric: tabular-nums; }
+    .st-num small { font-size: 0.88rem; font-weight: 500; color: var(--muted); }
+
+    @media (min-width: 768px) {
+      .st-hero { grid-template-columns: 270px minmax(0, 1fr); align-items: center; padding: 1.75rem; gap: 2rem; }
+      .st-num { font-size: 2.3rem; }
+    }
+
+    .st-cols { display: grid; gap: 1.1rem; align-items: start; }
+    @media (min-width: 1100px) { .st-cols { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }
+
+    .type-row { padding: 0.9rem 1.25rem; border-top: 1px solid var(--line); }
+    .type-row-top { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.45rem; font: 600 0.98rem/1.45 var(--head); }
+
+    .person-chip {
+      display: inline-block;
+      margin: 0.15rem 0.3rem 0.15rem 0;
+      padding: 0.22rem 0.7rem;
+      border-radius: 99px;
+      background: #eff1f5;
+      color: var(--ink-2);
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+
+    .unit-summary-table .st-bar { height: 8px; margin: 0.35rem 0 0; border-radius: 4px; max-width: 220px; }
+    .unit-summary-table td:not(:first-child) { font: 600 1rem/1.4 var(--head); font-variant-numeric: tabular-nums; }
+    #lsOut :is(th, td):first-child { min-width: 150px; }
+    .zero { color: #7d879a; font-weight: 400; }
+
+    /* ===== ตาราง (มือถือแปลงเป็นการ์ดเอง ไม่ต้องเลื่อนซ้ายขวา) ===== */
+    .table-custom { margin: 0; --bs-table-bg: transparent; }
+
+    .table-custom thead th {
+      padding: 0.8rem 0.85rem;
+      border-bottom: 1px solid var(--line);
+      background: var(--sunken);
+      color: var(--muted);
+      font: 600 0.86rem/1.45 var(--head);
+      white-space: nowrap;
+    }
+
+    .table-custom tbody td { padding: 0.8rem 0.85rem; border-bottom: 1px solid #eef0f4; vertical-align: middle; font-size: 0.95rem; }
+    .table-custom tbody tr:last-child td { border-bottom: 0; }
+
+    @media (min-width: 768px) {
+      .table-custom :is(th, td):first-child { padding-left: 1.25rem !important; }
+      .table-custom :is(th, td):last-child { padding-right: 1.25rem !important; }
+    }
+
+    @media (hover: hover) and (min-width: 768px) { .table-custom tbody tr:hover td { background: var(--sunken); } }
+
+    @media (max-width: 575.98px) {
+      .unit-summary-table :is(th, td) { padding-inline: 0.35rem !important; }
+      .unit-summary-table thead th { font-size: 0.8rem; white-space: normal; vertical-align: bottom; }
+      .unit-summary-table :is(th, td):first-child { padding-left: 1rem !important; }
+      .unit-summary-table :is(th, td):last-child { padding-right: 0.8rem !important; }
+    }
+
+    @media (max-width: 767.98px) {
+      .surface-card.mobile-card-list { background: transparent; border: 0; border-radius: 0; overflow: visible; }
+      .surface-card.mobile-card-list > .table-responsive { overflow: visible; }
+      .table-mobile-cards thead { display: none; }
+      .table-mobile-cards, .table-mobile-cards tbody { display: block; width: 100%; }
+
+      .table-mobile-cards tbody tr {
+        display: block;
+        margin-bottom: 0.75rem;
+        padding: 1rem;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+      }
+
+      .table-mobile-cards tbody td {
+        display: flex;
+        justify-content: space-between;
+        gap: 0.9rem;
+        padding: 0.3rem 0 !important;
+        border: 0 !important;
+        text-align: right !important;
+        white-space: normal !important;
+      }
+
+      .table-mobile-cards tbody td::before { content: attr(data-label); flex: none; max-width: 44%; color: var(--muted); font-size: 0.88rem; text-align: left; }
+      .table-mobile-cards tbody td.td-primary-row { display: block; padding-bottom: 0.5rem !important; text-align: left !important; font-size: 1.02rem; }
+      .table-mobile-cards tbody td.td-primary-row::before, .table-mobile-cards tbody td.td-actions-row::before { content: none; }
+      .table-mobile-cards tbody td.td-full-block { flex-direction: column; gap: 0.35rem; text-align: left !important; }
+      .table-mobile-cards tbody td.td-full-block::before { max-width: 100%; }
+      .table-mobile-cards tbody td.td-actions-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; padding-top: 0.75rem !important; }
+      .table-mobile-cards tbody td.td-actions-row .btn { width: 100%; margin: 0 !important; padding-inline: 0.5rem; white-space: nowrap; }
+      .table-mobile-cards tbody td.td-actions-row > .btn:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
+    }
+
+    /* ===== ตาราง WFH ===== */
+    .legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; margin-bottom: 0.75rem; font-size: 0.9rem; color: var(--ink-2); }
+    .legend span { display: inline-flex; align-items: center; gap: 0.45rem; }
+    .legend i { width: 24px; height: 24px; border-radius: 7px; display: grid; place-items: center; font-size: 0.8rem; }
+
+    .wfh-scroll-wrap { max-height: 72vh; overflow: auto; }
+    .wfh-table { width: 100%; margin: 0; border-collapse: separate; border-spacing: 0; }
+    .wfh-table :is(th, td) { padding: 0.5rem; border: 0; border-bottom: 1px solid #eef0f4; background: var(--surface); text-align: center; vertical-align: middle; font-size: 0.92rem; }
+    .wfh-table thead th { position: sticky; top: 0; z-index: 3; min-width: 84px; background: var(--sunken); font-family: var(--head); line-height: 1.4; }
+    .wfh-table .name-col { position: sticky; left: 0; z-index: 2; min-width: 200px; max-width: 260px; padding-left: 1.25rem; text-align: left; border-right: 1px solid var(--line); }
+    .wfh-table thead .name-col, .wfh-table tfoot .name-col { z-index: 4; background: var(--sunken); }
+    .wfh-table tfoot td { position: sticky; bottom: 0; z-index: 2; background: var(--sunken); border-top: 1px solid var(--line); font: 600 0.95rem/1.4 var(--head); }
+    @media (max-width: 575.98px) { .wfh-table .name-col { min-width: 142px; max-width: 158px; padding-left: 0.85rem; } }
+
+    .cell-btn { width: 100%; max-width: 72px; min-width: 44px; height: 44px; min-height: 44px; padding: 0; border: 0; font-size: 1.05rem; }
+    .is-wfh, .cell-btn.is-wfh:hover { background: var(--brand); color: #fff; }
+    .is-off { background: #eff1f5; color: #7d879a; }
+    .cell-btn.is-off:hover { background: #dfe4ec; color: var(--ink-2); }
+    .cell-btn.is-changed { box-shadow: 0 0 0 3px #f0a92e; }
+    .is-leave { background: var(--no-tint); color: #a52a17; }
+    .cell-badge { display: inline-block; padding: 0.3rem 0.6rem; border-radius: 8px; font: 600 0.84rem/1.4 var(--head); white-space: nowrap; }
+
+    /* ===== ค้นหา สวิตช์ และบทบาท ===== */
+    .search-input-wrap { position: relative; flex: 1 1 260px; }
+    .search-input-wrap .form-control { padding-left: 2.5rem; }
+    .search-input-wrap > i { position: absolute; left: 0.95rem; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+
+    .filter-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; margin-bottom: 1rem; }
+    .unit-filter-select { flex: 1 1 170px; max-width: 280px; }
+    @media (max-width: 575.98px) { .unit-filter-select { max-width: none; flex-basis: 100%; } }
+
+    .form-check.form-switch.switch-inline { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 44px; margin: 0; padding: 0; }
+    .switch-inline .form-check-input { width: 2.6em; height: 1.45em; margin: 0; float: none; flex: none; }
+    .form-check-input:checked { background-color: var(--brand); border-color: var(--brand); }
+
+    .role-option-grid { display: grid; gap: 0.5rem; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+    .role-option-card { display: flex; align-items: center; gap: 0.65rem; padding: 0 0.9rem; border: 1px solid var(--line); border-radius: 12px; }
+    .role-option-card:has(:checked) { background: var(--brand-tint); border-color: #9db5f5; }
+    .role-option-card .form-check-input { margin: 0; float: none; flex: none; }
+    .role-option-card .form-check-label { width: 100%; padding: 0.65rem 0; }
+
+    .form-section-title { margin: 0 0 0.9rem; font: 600 1.05rem/1.4 var(--head); }
+
+    .input-group-text { background: var(--sunken); border-color: var(--line-strong); border-radius: 12px; color: var(--ink-2); }
+    .flatpickr-input[readonly] { background: var(--surface) !important; cursor: pointer; }
+
+    /* ===== หน้าต่างย่อย ===== */
+    .modal { --bs-backdrop-bg: #0b1329; }
+    .modal-content { border: 0; border-radius: 24px; box-shadow: var(--shadow-pop); }
+    .modal-header, .modal-footer { border: 0; padding: 1.25rem 1.5rem 0.75rem; }
+    .modal-title { font-size: 1.25rem; font-weight: 700; }
+    .modal-body { padding: 0.5rem 1.5rem 1rem; }
+    .modal-footer { padding: 0.75rem 1.25rem calc(1.1rem + env(safe-area-inset-bottom, 0px)); }
+
+    @media (max-width: 575.98px) {
+      .modal-dialog { margin: 0.5rem; }
+      .modal-header { padding: 1.1rem 1.1rem 0.6rem; }
+      .modal-body { padding: 0.5rem 1.1rem 1rem; }
+      .modal-footer .btn { flex: 1; }
+    }
+
+    @media (max-width: 767.98px) {
+      .modal-fullscreen-md-down { margin: 0; }
+      .modal-fullscreen-md-down .modal-content { border-radius: 0; }
+    }
+
+    .dialog-icon { width: 60px; height: 60px; margin: 0 auto 1rem; border-radius: 18px; display: grid; place-items: center; font-size: 1.7rem; }
+
+    /* รายละเอียดการลารายคนเปิดซ้อนบนตารางสรุปได้ */
     #leaveDetailModal { z-index: 1065; }
     .modal-backdrop ~ .modal-backdrop { z-index: 1062; }
   </style>
 </head>
 
 <body>
-  <!-- Navbar ด้านบน -->
-  <nav class="navbar navbar-dark app-navbar sticky-top">
-    <div class="app-navbar-inner">
-      <div class="brand-block">
-        <span class="brand-icon-wrap" aria-hidden="true">
-          <i class="bi bi-shield-lock-fill"></i>
-        </span>
-        <div class="min-w-0">
-          <h1 class="brand-title text-truncate">ธุรการ กปส.</h1>
-          <span class="brand-subtitle text-truncate">ระบบจัดการกำลังพล กปส.</span>
+  <!-- ส่วนหัว: มือถือเป็นแถบบน + แถบเมนู / คอมพิวเตอร์เป็นเมนูด้านซ้าย -->
+  <header class="app-head">
+    <div class="head-row">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"><i class="bi bi-people-fill"></i></span>
+        <div>
+          <h1 class="brand-name">ธุรการ กปส.</h1>
+          <div class="brand-sub">ระบบกำลังพล</div>
         </div>
       </div>
-
-      <div class="header-actions">
-        <button type="button" id="myPageBtn" class="btn btn-light btn-sm rounded-pill d-none">
-          <i class="bi bi-house-door-fill"></i>
-          <span id="myPageLabel">หน้าของฉัน</span>
-        </button>
-        <div class="user-pill">
-          <i class="bi bi-person-circle flex-shrink-0"></i>
-          <div id="who">กำลังโหลด...</div>
-        </div>
+      <div class="who">
+        <span id="who">กำลังโหลด...</span>
+        <i class="bi bi-person-circle" aria-hidden="true"></i>
       </div>
+      <button type="button" id="myPageBtn" class="btn btn-sm d-none">
+        <i class="bi bi-house"></i>
+        <span id="myPageLabel">หน้าของฉัน</span>
+      </button>
     </div>
-  </nav>
 
-  <!-- เนื้อหาหลัก -->
-  <main class="app-container">
+    <!-- เมนู: แสดงเฉพาะรายการที่มีสิทธิ์ (data-perm) -->
+    <nav class="side-nav" id="tabs-container" aria-label="เมนูธุรการ">
+      <ul id="tabs">
+        <li class="nav-group" data-group="daily">งานประจำวัน</li>
+        <li class="nav-item" data-in="daily"><button type="button" class="side-nav-item nav-link active" data-tab="strength" data-perm="strength.view"><i class="bi bi-bar-chart-line"></i><span><span class="nav-long">ยอด</span>กำลังพล</span></button></li>
+        <li class="nav-item" data-in="daily"><button type="button" class="side-nav-item nav-link" data-tab="wfh" data-perm="duty.manage"><i class="bi bi-calendar-week"></i><span><span class="nav-long">ตาราง </span>WFH</span></button></li>
+        <li class="nav-item" data-in="daily"><button type="button" class="side-nav-item nav-link" data-tab="duty" data-perm="duty.manage"><i class="bi bi-briefcase"></i><span>ราชการ<span class="nav-long">นอกที่ตั้ง</span></span></button></li>
+        <li class="nav-item" data-in="daily"><button type="button" class="side-nav-item nav-link" data-tab="holiday" data-perm="holiday.manage"><i class="bi bi-calendar-event"></i><span>วันหยุด</span></button></li>
+        <li class="nav-group" data-group="people">บุคลากรและการตั้งค่า</li>
+        <li class="nav-item" data-in="people" id="tab-people-item"><button type="button" class="side-nav-item nav-link" data-tab="people" data-perm="people.manage"><i class="bi bi-people"></i><span>บุคลากร</span></button></li>
+        <li class="nav-item" data-in="people"><button type="button" class="side-nav-item nav-link" data-tab="deleg" data-perm="people.manage"><i class="bi bi-person-check"></i><span>รักษา<span class="nav-long">ราชการแทน</span><span class="nav-short">การ</span></span></button></li>
+        <li class="nav-item" data-in="people"><button type="button" class="side-nav-item nav-link" data-tab="unit" data-perm="unit.manage"><i class="bi bi-sliders"></i><span><span class="nav-long">เกณฑ์ขั้นต่ำของ</span>แผนก</span></button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="page">
     <!-- กล่องแจ้งสถานะ -->
-    <div id="msg" class="alert alert-primary border-0 shadow-sm rounded-4 d-flex align-items-center gap-2 py-3 px-3 mb-3" role="alert">
-      <div class="spinner-border spinner-border-sm flex-shrink-0" role="status"></div>
+    <div id="msg" class="alert alert-primary" role="alert">
+      <div class="spinner-border spinner-border-sm" role="status"></div>
       <div>กำลังเชื่อมต่อระบบ...</div>
     </div>
 
-    <!-- ส่วนเนื้อหาหลักหลังโหลดผ่าน -->
     <div id="app" class="d-none">
-      <!-- แถบเมนูแท็บ -->
-      <div class="nav-shell mb-3 mb-lg-4" id="tabs-container">
-        <ul class="nav" id="tabs" role="tablist">
-          <li class="nav-item">
-            <button type="button" class="nav-link active" data-tab="strength" data-perm="strength.view">
-              <span class="tab-icon-box"><i class="bi bi-pie-chart-fill"></i></span>
-              <span class="tab-label">กำลังพล</span>
-            </button>
-          </li>
-          <li class="nav-item">
-            <button type="button" class="nav-link" data-tab="wfh" data-perm="duty.manage">
-              <span class="tab-icon-box"><i class="bi bi-house-door-fill"></i></span>
-              <span class="tab-label">WFH</span>
-            </button>
-          </li>
-          <li class="nav-item">
-            <button type="button" class="nav-link" data-tab="duty" data-perm="duty.manage">
-              <span class="tab-icon-box"><i class="bi bi-journal-check"></i></span>
-              <span class="tab-label">ราชการ</span>
-            </button>
-          </li>
-          <li class="nav-item">
-            <button type="button" class="nav-link" data-tab="holiday" data-perm="holiday.manage">
-              <span class="tab-icon-box"><i class="bi bi-calendar-event-fill"></i></span>
-              <span class="tab-label">วันหยุด</span>
-            </button>
-          </li>
-          <li class="nav-item">
-            <button type="button" class="nav-link" data-tab="unit" data-perm="duty.manage">
-              <span class="tab-icon-box"><i class="bi bi-building-fill-gear"></i></span>
-              <span class="tab-label">แผนก</span>
-            </button>
-          </li>
-          <!-- แท็บที่ 6: บุคลากร (แสดงตามสิทธิ์ people.manage) -->
-          <li class="nav-item" id="tab-people-item" style="display: none;">
-            <button type="button" class="nav-link" data-tab="people" data-perm="people.manage">
-              <span class="tab-icon-box"><i class="bi bi-people-fill"></i></span>
-              <span class="tab-label">บุคลากร</span>
-            </button>
-          </li>
-          <!-- แท็บที่ 7: รักษาราชการแทน (C2) -->
-          <li class="nav-item">
-            <button type="button" class="nav-link" data-tab="deleg" data-perm="people.manage">
-              <span class="tab-icon-box"><i class="bi bi-person-check-fill"></i></span>
-              <span class="tab-label">รักษาการ</span>
-            </button>
-          </li>
-        </ul>
-      </div>
 
-      <!-- แท็บที่ 1: ยอดกำลังพล -->
+      <!-- ยอดกำลังพล -->
       <section id="pane-strength" class="pane">
-        <div class="control-bar mb-3 mb-lg-4">
-          <div class="row g-3 align-items-center justify-content-between">
-            <div class="col-12 col-lg-auto">
-              <div class="d-flex align-items-center gap-3">
-                <span class="section-icon-badge" aria-hidden="true">
-                  <i class="bi bi-calendar2-check"></i>
-                </span>
-                <div>
-                  <div class="fw-bold text-dark lh-sm">รายงานยอดกำลังพลประจำวัน</div>
-                  <div class="text-muted small mt-1">ตรวจสอบยอดปฏิบัติงาน ณ ที่ตั้ง นอกที่ตั้ง และรายการลาประจำวัน</div>
-                </div>
-              </div>
-            </div>
-            <div class="col-12 col-lg-auto">
-              <div class="d-flex flex-wrap flex-sm-nowrap align-items-center gap-2">
-                <div class="w-100 flex-sm-grow-1" style="min-width: 175px;">
-                  <input type="date" id="stDate" class="form-control form-control-sm" aria-label="เลือกวันที่">
-                </div>
-                <button type="button" id="stGo" class="btn btn-primary btn-sm flex-grow-1 flex-sm-grow-0 text-nowrap px-3">
-                  <i class="bi bi-search"></i> แสดงข้อมูล
-                </button>
-                <button type="button" id="stCopy" class="btn btn-outline-primary btn-sm flex-grow-1 flex-sm-grow-0 text-nowrap px-3" disabled>
-                  <i class="bi bi-copy"></i> คัดลอกสรุปยอด
-                </button>
-              </div>
-            </div>
+        <div class="page-head">
+          <div>
+            <h2 class="page-title">ยอดกำลังพลประจำวัน</h2>
+            <p class="page-desc">ใครอยู่ ณ ที่ตั้ง ใครอยู่นอกที่ตั้ง และใครลา</p>
+          </div>
+          <div class="tools">
+            <div class="tool-field"><input type="date" id="stDate" class="form-control form-control-sm" aria-label="เลือกวันที่"></div>
+            <button type="button" id="stGo" class="btn btn-primary btn-sm">แสดง</button>
+            <button type="button" id="stCopy" class="btn btn-outline-primary btn-sm" disabled><i class="bi bi-copy"></i> คัดลอกสรุปยอด</button>
           </div>
         </div>
         <div id="stOut"></div>
       </section>
 
-      <!-- แท็บที่ 2: ตาราง WFH -->
+      <!-- ตาราง WFH -->
       <section id="pane-wfh" class="pane">
-        <div class="control-bar mb-3 mb-lg-4">
-          <div class="row g-3 align-items-end justify-content-between">
-            <div class="col-12 col-md-auto">
-              <label for="wfhDate" class="form-label small text-muted fw-semibold mb-1 d-block">
-                <i class="bi bi-calendar-week text-primary me-1"></i>เลือกสัปดาห์ (วันจันทร์)
-              </label>
-              <div class="row g-2">
-                <div class="col-12 col-sm-7 col-md-auto" style="min-width: 185px;">
-                  <input type="date" id="wfhDate" class="form-control form-control-sm">
-                </div>
-                <div class="col-12 col-sm-5 col-md-auto">
-                  <button type="button" id="wfhGo" class="btn btn-primary btn-sm w-100 text-nowrap px-3">
-                    <i class="bi bi-calendar-week"></i> โหลดตาราง
-                  </button>
-                </div>
-              </div>
-            </div>
-            <div class="col-12 col-md-auto text-md-end">
-              <button type="button" id="wfhSave" class="btn btn-success btn-sm w-100 w-md-auto px-3">
-                <i class="bi bi-save"></i> บันทึกการเปลี่ยนแปลง
-              </button>
-            </div>
+        <div class="page-head">
+          <div>
+            <h2 class="page-title">ตาราง WFH</h2>
+            <p class="page-desc">แตะช่องเพื่อสลับวัน แล้วกดบันทึก</p>
+          </div>
+          <div class="tools">
+            <label class="tool-field"><span>สัปดาห์ของวันที่</span><input type="date" id="wfhDate" class="form-control form-control-sm"></label>
+            <button type="button" id="wfhGo" class="btn btn-outline-primary btn-sm">โหลดตาราง</button>
+            <button type="button" id="wfhSave" class="btn btn-primary btn-sm">บันทึกการเปลี่ยนแปลง</button>
           </div>
         </div>
         <div id="wfhOut"></div>
       </section>
 
-      <!-- แท็บที่ 3: สถานะพิเศษ -->
+      <!-- ราชการนอกที่ตั้ง -->
       <section id="pane-duty" class="pane">
-        <div class="control-bar mb-3 mb-lg-4">
-          <div class="row g-2 align-items-end">
-            <div class="col-12 col-sm-6 col-md-3">
-              <label for="dutyFrom" class="form-label small text-muted fw-semibold mb-1 d-block">ตั้งแต่วันที่</label>
-              <input type="date" id="dutyFrom" class="form-control form-control-sm">
-            </div>
-            <div class="col-12 col-sm-6 col-md-3">
-              <label for="dutyTo" class="form-label small text-muted fw-semibold mb-1 d-block">ถึงวันที่</label>
-              <input type="date" id="dutyTo" class="form-control form-control-sm">
-            </div>
-            <div class="col-12 col-md-6 d-flex flex-wrap align-items-end justify-content-md-end gap-2 mt-2 mt-md-0">
-              <button type="button" id="dutyGo" class="btn btn-primary btn-sm flex-grow-1 flex-md-grow-0 px-3">
-                <i class="bi bi-search"></i> ค้นหา
-              </button>
-              <button type="button" id="dutyAddBtn" class="btn btn-success btn-sm flex-grow-1 flex-md-grow-0 px-3">
-                <i class="bi bi-plus-lg"></i> เพิ่มรายการ
-              </button>
-            </div>
+        <div class="page-head">
+          <div>
+            <h2 class="page-title">ราชการนอกที่ตั้ง</h2>
+            <p class="page-desc">ปฏิบัติงานนอกที่ตั้ง ศึกษา อบรม และช่วยราชการ</p>
+          </div>
+          <div class="tools">
+            <label class="tool-field"><span>ตั้งแต่วันที่</span><input type="date" id="dutyFrom" class="form-control form-control-sm"></label>
+            <label class="tool-field"><span>ถึงวันที่</span><input type="date" id="dutyTo" class="form-control form-control-sm"></label>
+            <button type="button" id="dutyGo" class="btn btn-outline-primary btn-sm">ค้นหา</button>
+            <button type="button" id="dutyAddBtn" class="btn btn-primary btn-sm"><i class="bi bi-plus-lg"></i> เพิ่มรายการ</button>
           </div>
         </div>
         <div id="dutyOut"></div>
       </section>
 
-      <!-- แท็บที่ 4: วันหยุด -->
+      <!-- วันหยุด -->
       <section id="pane-holiday" class="pane">
-        <div class="control-bar mb-3 mb-lg-4">
-          <div class="row g-3 align-items-end justify-content-between">
-            <div class="col-12 col-md-auto">
-              <label for="holYear" class="form-label small text-muted fw-semibold mb-1 d-block">ปี พ.ศ.</label>
-              <div class="row g-2">
-                <div class="col-7 col-sm-auto" style="min-width: 150px;">
-                  <select id="holYear" class="form-select form-select-sm"></select>
-                </div>
-                <div class="col-5 col-sm-auto">
-                  <button type="button" id="holGo" class="btn btn-primary btn-sm w-100 text-nowrap px-3">
-                    <i class="bi bi-search"></i> แสดง
-                  </button>
-                </div>
-              </div>
-            </div>
-            <div class="col-12 col-md-auto d-flex flex-wrap align-items-end gap-2">
-              <button type="button" id="holSyncBtn" class="btn btn-outline-primary btn-sm flex-grow-1 flex-md-grow-0 px-3">
-                <i class="bi bi-cloud-download"></i> ซิงค์ปฏิทิน
-              </button>
-              <button type="button" id="holAddBtn" class="btn btn-success btn-sm flex-grow-1 flex-md-grow-0 px-3">
-                <i class="bi bi-plus-lg"></i> เพิ่มวันหยุด
-              </button>
-            </div>
+        <div class="page-head">
+          <div>
+            <h2 class="page-title">วันหยุดราชการ</h2>
+            <p class="page-desc">ระบบใช้รายการนี้นับวันลาและวันทำงาน</p>
+          </div>
+          <div class="tools">
+            <label class="tool-field"><span>ปี พ.ศ.</span><select id="holYear" class="form-select form-select-sm" style="min-width: 140px;"></select></label>
+            <button type="button" id="holGo" class="btn btn-outline-primary btn-sm">แสดง</button>
+            <button type="button" id="holSyncBtn" class="btn btn-outline-primary btn-sm"><i class="bi bi-arrow-repeat"></i> ซิงค์ปฏิทิน</button>
+            <button type="button" id="holAddBtn" class="btn btn-primary btn-sm"><i class="bi bi-plus-lg"></i> เพิ่มวันหยุด</button>
           </div>
         </div>
         <div id="holOut"></div>
       </section>
 
-      <!-- แท็บที่ 5: ตั้งค่าแผนก -->
+      <!-- เกณฑ์ขั้นต่ำของแผนก (สิทธิ์ unit.manage) -->
       <section id="pane-unit" class="pane">
-        <div class="control-bar mb-3 mb-lg-4">
-          <div class="d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center gap-3">
-            <div class="d-flex align-items-center gap-3">
-              <span class="section-icon-badge" aria-hidden="true">
-                <i class="bi bi-building-gear"></i>
-              </span>
-              <div>
-                <h6 class="fw-bold mb-1 text-dark">เกณฑ์ขั้นต่ำ ณ ที่ตั้งของแต่ละแผนก</h6>
-                <div class="small text-muted">กำหนดเงื่อนไขเพื่อแจ้งเตือนเมื่อจำนวนคนปฏิบัติงาน ณ ที่ตั้งต่ำกว่าเกณฑ์</div>
-              </div>
-            </div>
-            <button type="button" id="unitSaveBtn" class="btn btn-success btn-sm px-3 w-100 w-sm-auto text-nowrap">
-              <i class="bi bi-save"></i> บันทึกเกณฑ์
-            </button>
+        <div class="page-head">
+          <div>
+            <h2 class="page-title">เกณฑ์ขั้นต่ำของแผนก</h2>
+            <p class="page-desc">ระบบจะเตือนเมื่อจำนวนคน ณ ที่ตั้งของแผนกต่ำกว่าเกณฑ์นี้</p>
+          </div>
+          <div class="tools">
+            <button type="button" id="unitSaveBtn" class="btn btn-primary btn-sm px-4">บันทึกเกณฑ์</button>
           </div>
         </div>
         <div id="unitOut"></div>
       </section>
 
-      <!-- แท็บที่ 6: จัดการบุคลากร -->
+      <!-- บุคลากร -->
       <section id="pane-people" class="pane">
-        <div class="control-bar mb-3 mb-lg-4">
-          <div class="row g-2 align-items-center justify-content-between">
-            <div class="col-12 col-lg-4">
-              <div class="search-input-wrap">
-                <i class="bi bi-search search-input-icon" aria-hidden="true"></i>
-                <input type="text" id="personSearch" class="form-control form-control-sm" placeholder="ค้นหาชื่อ, เลขประจำตัว, ตำแหน่ง...">
-              </div>
-            </div>
-            <div class="col-12 col-lg-8 d-flex flex-wrap align-items-center justify-content-lg-end gap-2 mt-2 mt-lg-0">
-              <select id="personUnitFilter" class="form-select form-select-sm unit-filter-select">
-                <option value="">ทุกแผนก</option>
-              </select>
-              <div class="form-check form-switch switch-inline flex-grow-1 flex-sm-grow-0 justify-content-center">
-                <input class="form-check-input" type="checkbox" id="personShowInactive">
-                <label class="form-check-label small fw-medium text-secondary" for="personShowInactive">แสดงผู้ที่ปิดใช้งาน</label>
-              </div>
-              <button type="button" id="leaveSumBtn" class="btn btn-outline-primary btn-sm px-3 flex-grow-1 flex-sm-grow-0 text-nowrap" title="ดูว่าใครลาอะไรไปแล้วเท่าไหร่">
-                <i class="bi bi-bar-chart-line"></i> สรุปการลา
-              </button>
-              <button type="button" id="personAddBtn" class="btn btn-success btn-sm px-3 flex-grow-1 flex-sm-grow-0 text-nowrap">
-                <i class="bi bi-person-plus-fill"></i> เพิ่มบุคลากร
-              </button>
-            </div>
+        <div class="page-head">
+          <div>
+            <h2 class="page-title">บุคลากร</h2>
+            <p class="page-desc">ข้อมูลกำลังพล สถานะ LINE และวันลาสะสม</p>
+          </div>
+          <div class="tools">
+            <button type="button" id="leaveSumBtn" class="btn btn-outline-primary btn-sm" title="ดูว่าใครลาอะไรไปแล้วเท่าไหร่"><i class="bi bi-table"></i> สรุปการลา</button>
+            <button type="button" id="personAddBtn" class="btn btn-primary btn-sm"><i class="bi bi-plus-lg"></i> เพิ่มบุคลากร</button>
+          </div>
+        </div>
+        <div class="filter-row">
+          <div class="search-input-wrap">
+            <i class="bi bi-search" aria-hidden="true"></i>
+            <input type="text" id="personSearch" class="form-control form-control-sm" placeholder="ค้นหาชื่อ เลขประจำตัว หรือตำแหน่ง" aria-label="ค้นหาบุคลากร">
+          </div>
+          <select id="personUnitFilter" class="form-select form-select-sm unit-filter-select" aria-label="กรองตามแผนก">
+            <option value="">ทุกแผนก</option>
+          </select>
+          <div class="form-check form-switch switch-inline">
+            <input class="form-check-input" type="checkbox" id="personShowInactive">
+            <label class="form-check-label" for="personShowInactive">แสดงผู้ที่ปิดใช้งาน</label>
           </div>
         </div>
         <div id="peopleOut"></div>
       </section>
 
-      <!-- แท็บที่ 7: รักษาราชการแทน -->
+      <!-- รักษาราชการแทน -->
       <section id="pane-deleg" class="pane">
-        <div class="surface-card p-3 p-md-4 mb-3 mb-lg-4">
-          <div class="d-flex align-items-start gap-3 mb-3">
-            <span class="section-icon-badge" aria-hidden="true">
-              <i class="bi bi-person-check-fill"></i>
-            </span>
-            <div>
-              <h6 class="fw-bold mb-1 text-dark">ตั้งผู้รักษาราชการแทน</h6>
-              <div class="small text-muted">ใช้เมื่อผู้อนุมัติ (หัวหน้าแผนก รอง ผอ. หรือ ผอ.กอง) ไม่อยู่ ผู้รักษาการจะพิจารณาใบลาแทนได้ตามช่วงวันที่ตั้ง และระบบจะแจ้ง ผอ.กอง ทุกครั้ง</div>
-            </div>
+        <div class="page-head">
+          <div>
+            <h2 class="page-title">รักษาราชการแทน</h2>
+            <p class="page-desc">ใช้เมื่อหัวหน้าแผนก รอง ผอ. หรือ ผอ.กอง ไม่อยู่ ผู้รักษาการจะพิจารณาใบลาแทนได้ตามช่วงวันที่ตั้ง และระบบแจ้ง ผอ.กอง ทุกครั้ง</p>
           </div>
-
+        </div>
+        <div class="surface-card p-3 p-md-4 mb-4">
           <div class="row g-3">
             <div class="col-12 col-md-6">
-              <label for="dgFrom" class="form-label small fw-bold text-secondary">ผู้ถูกแทน (ผู้อนุมัติที่ไม่อยู่)</label>
+              <label for="dgFrom" class="form-label">ผู้ถูกแทน (ผู้อนุมัติที่ไม่อยู่)</label>
               <select id="dgFrom" class="form-select form-select-sm"></select>
             </div>
             <div class="col-12 col-md-6">
-              <label for="dgTo" class="form-label small fw-bold text-secondary">ผู้รักษาการ</label>
+              <label for="dgTo" class="form-label">ผู้รักษาการ</label>
               <select id="dgTo" class="form-select form-select-sm"></select>
             </div>
-            <div class="col-12 col-sm-6 col-md-3">
-              <label for="dgStart" class="form-label small fw-bold text-secondary">ตั้งแต่วันที่</label>
+            <div class="col-6 col-md-3">
+              <label for="dgStart" class="form-label">ตั้งแต่วันที่</label>
               <input type="date" id="dgStart" class="form-control form-control-sm">
             </div>
-            <div class="col-12 col-sm-6 col-md-3">
-              <label for="dgEnd" class="form-label small fw-bold text-secondary">ถึงวันที่</label>
+            <div class="col-6 col-md-3">
+              <label for="dgEnd" class="form-label">ถึงวันที่</label>
               <input type="date" id="dgEnd" class="form-control form-control-sm">
             </div>
             <div class="col-12 col-md-6">
-              <label for="dgNote" class="form-label small fw-bold text-secondary">หมายเหตุ / เลขที่คำสั่ง</label>
+              <label for="dgNote" class="form-label">หมายเหตุ / เลขที่คำสั่ง</label>
               <input type="text" id="dgNote" class="form-control form-control-sm" maxlength="200" placeholder="เช่น คำสั่ง กปส. ที่ ...">
             </div>
           </div>
-
-          <div class="text-end mt-3 pt-1">
-            <button type="button" id="dgSaveBtn" class="btn btn-primary btn-sm px-4 w-100 w-sm-auto">
-              <i class="bi bi-check2-circle"></i> บันทึก
-            </button>
+          <div class="text-end mt-3">
+            <button type="button" id="dgSaveBtn" class="btn btn-primary px-4">ตั้งผู้รักษาการ</button>
           </div>
         </div>
         <div id="delegOut"></div>
@@ -1584,48 +977,44 @@
   <!-- Modal จัดการข้อมูลบุคลากร -->
   <div class="modal fade" id="personModal" tabindex="-1" data-bs-focus="false" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
-      <div class="modal-content border-0 shadow-lg">
-        <div class="modal-header border-bottom px-4 py-3">
-          <h5 class="modal-title fw-bold d-flex align-items-center gap-2">
-            <i class="bi bi-person-vcard text-primary"></i>
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">
             <span id="personModalTitle">ข้อมูลบุคลากร</span>
           </h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="ปิด"></button>
         </div>
 
-        <div class="modal-body px-3 px-sm-4 py-3">
+        <div class="modal-body">
           <input type="hidden" id="pFormPid">
-          <div class="form-section-title">
-            <i class="bi bi-person-lines-fill"></i>
-            <span>1. ข้อมูลส่วนบุคคล</span>
-          </div>
+          <h6 class="form-section-title">ข้อมูลส่วนบุคคล</h6>
 
           <div class="row g-2 mb-3">
             <div class="col-12 col-sm-3">
-              <label for="pFormTitle" class="form-label small fw-bold text-secondary">คำนำหน้า/ยศ</label>
+              <label for="pFormTitle" class="form-label">คำนำหน้า/ยศ</label>
               <input type="text" id="pFormTitle" class="form-control form-control-sm" placeholder="เช่น ร.ท., นาย">
             </div>
             <div class="col-12 col-sm-4">
-              <label for="pFormFirstName" class="form-label small fw-bold text-secondary">ชื่อ</label>
+              <label for="pFormFirstName" class="form-label">ชื่อ</label>
               <input type="text" id="pFormFirstName" class="form-control form-control-sm" required>
             </div>
             <div class="col-12 col-sm-5">
-              <label for="pFormLastName" class="form-label small fw-bold text-secondary">นามสกุล</label>
+              <label for="pFormLastName" class="form-label">นามสกุล</label>
               <input type="text" id="pFormLastName" class="form-control form-control-sm" required>
             </div>
           </div>
 
           <div class="row g-2 mb-3">
             <div class="col-12 col-sm-4">
-              <label for="pFormCode" class="form-label small fw-bold text-secondary">เลขประจำตัว (10 หลัก)</label>
+              <label for="pFormCode" class="form-label">เลขประจำตัว (10 หลัก)</label>
               <input type="text" id="pFormCode" class="form-control form-control-sm" placeholder="สำหรับผูก LINE" required>
             </div>
             <div class="col-12 col-sm-4">
-              <label for="pFormPhone" class="form-label small fw-bold text-secondary">เบอร์โทรศัพท์</label>
+              <label for="pFormPhone" class="form-label">เบอร์โทรศัพท์</label>
               <input type="tel" id="pFormPhone" class="form-control form-control-sm" inputmode="tel" placeholder="เช่น 0812345678">
             </div>
             <div class="col-12 col-sm-4">
-              <label for="pFormGender" class="form-label small fw-bold text-secondary">เพศ</label>
+              <label for="pFormGender" class="form-label">เพศ</label>
               <select id="pFormGender" class="form-select form-select-sm">
                 <option value="ชาย">ชาย</option>
                 <option value="หญิง">หญิง</option>
@@ -1633,82 +1022,76 @@
             </div>
           </div>
 
-          <div class="form-section-title mt-4">
-            <i class="bi bi-building"></i>
-            <span>2. การทำงานและสังกัด</span>
-          </div>
+          <h6 class="form-section-title mt-4">การทำงานและสังกัด</h6>
 
           <div class="row g-2 mb-3">
             <div class="col-12 col-sm-4">
-              <label for="pFormUnit" class="form-label small fw-bold text-secondary">แผนก/สังกัด</label>
+              <label for="pFormUnit" class="form-label">แผนก/สังกัด</label>
               <select id="pFormUnit" class="form-select form-select-sm" required></select>
             </div>
             <div class="col-12 col-sm-4">
-              <label for="pFormPt" class="form-label small fw-bold text-secondary">ประเภทกำลังพล</label>
+              <label for="pFormPt" class="form-label">ประเภทกำลังพล</label>
               <select id="pFormPt" class="form-select form-select-sm" required></select>
             </div>
             <div class="col-12 col-sm-4">
-              <label for="pFormPosition" class="form-label small fw-bold text-secondary">ตำแหน่ง</label>
+              <label for="pFormPosition" class="form-label">ตำแหน่ง</label>
               <input type="text" id="pFormPosition" class="form-control form-control-sm">
             </div>
           </div>
 
           <div class="row g-2 mb-3 align-items-end">
             <div class="col-12 col-sm-4">
-              <label for="pFormStart" class="form-label small fw-bold text-secondary">วันบรรจุรับราชการ</label>
+              <label for="pFormStart" class="form-label">วันบรรจุรับราชการ</label>
               <input type="date" id="pFormStart" class="form-control form-control-sm">
             </div>
             <div class="col-12 col-sm-4">
-              <label for="pFormWfhGroup" class="form-label small fw-bold text-secondary">กลุ่ม WFH</label>
+              <label for="pFormWfhGroup" class="form-label">กลุ่ม WFH</label>
               <input type="text" id="pFormWfhGroup" class="form-control form-control-sm" placeholder="เช่น A หรือ B" maxlength="5">
             </div>
             <div class="col-12 col-sm-4">
               <div class="form-check form-switch switch-inline w-100">
                 <input class="form-check-input" type="checkbox" id="pFormActive" checked>
-                <label class="form-check-label small fw-bold text-dark" for="pFormActive">เปิดใช้งานในระบบ</label>
+                <label class="form-check-label" for="pFormActive">เปิดใช้งานในระบบ</label>
               </div>
             </div>
           </div>
 
-          <div class="form-section-title mt-4">
-            <i class="bi bi-shield-lock"></i>
-            <span>3. บทบาทและวันลาสะสม</span>
-          </div>
+          <h6 class="form-section-title mt-4">บทบาทและวันลาสะสม</h6>
 
           <div class="mb-3">
-            <label class="form-label small fw-bold text-secondary d-block mb-1">บทบาทและสิทธิ์พิเศษ</label>
+            <label class="form-label d-block mb-1">บทบาทและสิทธิ์พิเศษ</label>
             <div id="pFormRoleNote" class="small text-muted mb-2">หัวหน้าแผนกกำหนดที่ช่อง head_pid ในชีต Units (สายอนุมัติอ่านจากช่องนั้น) · ถอดหรือปิดใช้งานผู้ดูแลระบบคนสุดท้ายไม่ได้</div>
-            <div id="pFormRoleLocked" class="small text-warning-emphasis bg-warning-subtle border border-warning-subtle rounded-3 px-3 py-2 mb-2 d-none">บทบาทกำหนดได้เฉพาะผู้ดูแลระบบ (ADMIN)</div>
+            <div id="pFormRoleLocked" class="small alert alert-warning py-2 mb-2 d-none">บทบาทกำหนดได้เฉพาะผู้ดูแลระบบ (ADMIN)</div>
             <div class="role-option-grid pt-1">
               <div class="role-option-card">
                 <input class="form-check-input role-check" type="checkbox" value="DEPUTY" id="roleDeputy">
-                <label class="form-check-label small fw-medium" for="roleDeputy">รอง ผอ.กอง (DEPUTY)</label>
+                <label class="form-check-label" for="roleDeputy">รอง ผอ.กอง (DEPUTY)</label>
               </div>
               <div class="role-option-card">
                 <input class="form-check-input role-check" type="checkbox" value="DIRECTOR" id="roleDirector">
-                <label class="form-check-label small fw-medium" for="roleDirector">ผอ.กอง (DIRECTOR)</label>
+                <label class="form-check-label" for="roleDirector">ผอ.กอง (DIRECTOR)</label>
               </div>
               <div class="role-option-card">
                 <input class="form-check-input role-check" type="checkbox" value="HR" id="roleHr">
-                <label class="form-check-label small fw-medium" for="roleHr">ธุรการ (HR)</label>
+                <label class="form-check-label" for="roleHr">ธุรการ (HR)</label>
               </div>
               <div class="role-option-card">
                 <input class="form-check-input role-check" type="checkbox" value="ADMIN" id="roleAdmin">
-                <label class="form-check-label small fw-medium" for="roleAdmin">ผู้ดูแลระบบ (ADMIN)</label>
+                <label class="form-check-label" for="roleAdmin">ผู้ดูแลระบบ (ADMIN)</label>
               </div>
             </div>
           </div>
 
           <div class="row g-2 mb-1">
             <div class="col-12 col-sm-6">
-              <label for="pFormCarried" class="form-label small fw-bold text-secondary">วันลาพักผ่อนสะสมยกมา (ปีนี้)</label>
+              <label for="pFormCarried" class="form-label">วันลาพักผ่อนสะสมยกมา (ปีนี้)</label>
               <div class="input-group input-group-sm">
                 <input type="number" step="0.5" min="0" id="pFormCarried" class="form-control" value="0">
                 <span class="input-group-text">วัน</span>
               </div>
             </div>
             <div class="col-12 col-sm-6">
-              <label for="pFormAdjust" class="form-label small fw-bold text-secondary">ปรับปรุงยอดวันลา (+/-)</label>
+              <label for="pFormAdjust" class="form-label">ปรับปรุงยอดวันลา (+/-)</label>
               <div class="input-group input-group-sm">
                 <input type="number" step="0.5" id="pFormAdjust" class="form-control" value="0">
                 <span class="input-group-text">วัน</span>
@@ -1717,10 +1100,10 @@
           </div>
         </div>
 
-        <div class="modal-footer border-top px-4 py-3">
-          <button type="button" class="btn btn-light btn-sm px-3 flex-grow-1 flex-sm-grow-0" data-bs-dismiss="modal">ยกเลิก</button>
-          <button type="button" class="btn btn-primary btn-sm px-4 flex-grow-1 flex-sm-grow-0" id="personSaveBtn">
-            <i class="bi bi-check2-circle"></i> บันทึกข้อมูล
+        <div class="modal-footer">
+          <button type="button" class="btn btn-light btn-sm px-3" data-bs-dismiss="modal">ยกเลิก</button>
+          <button type="button" class="btn btn-primary btn-sm px-4" id="personSaveBtn">
+            บันทึกข้อมูล
           </button>
         </div>
       </div>
@@ -1730,12 +1113,12 @@
   <!-- Modal สรุปการลาทุกคน (แท็บบุคลากร) -->
   <div class="modal fade" id="leaveSumModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-xl modal-dialog-scrollable modal-fullscreen-md-down">
-      <div class="modal-content border-0 shadow-lg rounded-4">
-        <div class="modal-header border-bottom-0 pb-0 px-4 pt-4">
-          <h5 class="modal-title fw-bold"><i class="bi bi-bar-chart-line text-primary me-1"></i>สรุปการลาของกำลังพล</h5>
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">สรุปการลาของกำลังพล</h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="ปิด"></button>
         </div>
-        <div class="modal-body px-4 py-3">
+        <div class="modal-body">
           <div class="d-flex flex-wrap gap-2 align-items-center mb-2">
             <select id="lsYear" class="form-select form-select-sm" style="max-width:230px"></select>
             <select id="lsUnit" class="form-select form-select-sm" style="max-width:200px"><option value="">ทุกแผนก</option></select>
@@ -1752,12 +1135,12 @@
   <!-- Modal ข้อมูลการลารายคน 2 ปี -->
   <div class="modal fade" id="leaveDetailModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-xl modal-dialog-scrollable modal-fullscreen-md-down">
-      <div class="modal-content border-0 shadow-lg rounded-4">
-        <div class="modal-header border-bottom-0 pb-0 px-4 pt-4">
-          <h5 class="modal-title fw-bold" id="ldTitle">ข้อมูลการลา</h5>
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="ldTitle">ข้อมูลการลา</h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="ปิด"></button>
         </div>
-        <div class="modal-body px-4 py-3"><div id="ldOut"></div></div>
+        <div class="modal-body"><div id="ldOut"></div></div>
       </div>
     </div>
   </div>
@@ -1765,32 +1148,31 @@
   <!-- Modal สถานะพิเศษ -->
   <div class="modal fade" id="dutyModal" tabindex="-1" data-bs-focus="false" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
-      <div class="modal-content border-0 shadow-lg">
-        <div class="modal-header border-bottom px-4 py-3">
-          <h5 class="modal-title fw-bold d-flex align-items-center gap-2">
-            <i class="bi bi-journal-plus text-primary"></i>
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">
             <span>บันทึกการไปราชการนอกที่ตั้ง</span>
           </h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="ปิด"></button>
         </div>
 
-        <div class="modal-body px-3 px-sm-4 py-3">
+        <div class="modal-body">
           <input type="hidden" id="dDutyId">
           <div class="mb-3">
-            <label for="dPid" class="form-label small fw-bold text-secondary">กำลังพล</label>
+            <label for="dPid" class="form-label">กำลังพล</label>
             <select id="dPid" class="form-select"></select>
           </div>
           <div class="mb-3">
-            <label for="dType" class="form-label small fw-bold text-secondary">ราชการนอกที่ตั้ง</label>
+            <label for="dType" class="form-label">ราชการนอกที่ตั้ง</label>
             <select id="dType" class="form-select"></select>
           </div>
           <div class="row g-2 mb-2">
             <div class="col-12 col-sm-6">
-              <label for="dStart" class="form-label small fw-bold text-secondary">ตั้งแต่วันที่ (วันเริ่มต้น)</label>
+              <label for="dStart" class="form-label">ตั้งแต่วันที่ (วันเริ่มต้น)</label>
               <input type="date" id="dStart" class="form-control">
             </div>
             <div class="col-12 col-sm-6">
-              <label for="dEnd" class="form-label small fw-bold text-secondary">ถึงวันที่ (วันสิ้นสุด)</label>
+              <label for="dEnd" class="form-label">ถึงวันที่ (วันสิ้นสุด)</label>
               <input type="date" id="dEnd" class="form-control">
             </div>
           </div>
@@ -1798,20 +1180,20 @@
             <i class="bi bi-info-circle me-1"></i>สามารถเลือกช่วงวันที่ต่อเนื่องกันยาวๆ ได้ในครั้งเดียว (เช่น ไปศึกษา/อบรม หรือสัมมนาหลายวัน)
           </div>
           <div class="mb-3">
-            <label for="dOrder" class="form-label small fw-bold text-secondary">เลขที่คำสั่ง / อ้างอิง</label>
+            <label for="dOrder" class="form-label">เลขที่คำสั่ง / อ้างอิง</label>
             <input type="text" id="dOrder" class="form-control" placeholder="เช่น ปก. 123/2569">
           </div>
           <div class="mb-2">
-            <label for="dNote" class="form-label small fw-bold text-secondary">หมายเหตุ / สถานที่</label>
+            <label for="dNote" class="form-label">หมายเหตุ / สถานที่</label>
             <textarea id="dNote" class="form-control" rows="2" placeholder="รายละเอียดเพิ่มเติม เช่น หลักสูตร หรือสถานที่ไปราชการ (ถ้ามี)"></textarea>
           </div>
           <div id="dModalAlert" class="d-none alert alert-warning small mt-3 mb-0"></div>
         </div>
 
-        <div class="modal-footer border-top px-4 py-3">
-          <button type="button" class="btn btn-light btn-sm px-3 flex-grow-1 flex-sm-grow-0" data-bs-dismiss="modal">ยกเลิก</button>
-          <button type="button" class="btn btn-primary btn-sm px-4 flex-grow-1 flex-sm-grow-0" id="dSaveBtn">
-            <i class="bi bi-check2-circle"></i> บันทึก
+        <div class="modal-footer">
+          <button type="button" class="btn btn-light btn-sm px-3" data-bs-dismiss="modal">ยกเลิก</button>
+          <button type="button" class="btn btn-primary btn-sm px-4" id="dSaveBtn">
+            บันทึก
           </button>
         </div>
       </div>
@@ -1821,35 +1203,34 @@
   <!-- Modal วันหยุด -->
   <div class="modal fade" id="holModal" tabindex="-1" data-bs-focus="false" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
-      <div class="modal-content border-0 shadow-lg">
-        <div class="modal-header border-bottom px-4 py-3">
-          <h5 class="modal-title fw-bold d-flex align-items-center gap-2">
-            <i class="bi bi-calendar-plus text-primary"></i>
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">
             <span id="holModalTitle">เพิ่มวันหยุด</span>
           </h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="ปิด"></button>
         </div>
 
-        <div class="modal-body px-3 px-sm-4 py-3">
+        <div class="modal-body">
           <input type="hidden" id="holOrigDate">
           <div class="mb-3">
-            <label for="holDate" class="form-label small fw-bold text-secondary">วันที่</label>
+            <label for="holDate" class="form-label">วันที่</label>
             <input type="date" id="holDate" class="form-control">
           </div>
           <div class="mb-3">
-            <label for="holName" class="form-label small fw-bold text-secondary">ชื่อวันหยุด</label>
+            <label for="holName" class="form-label">ชื่อวันหยุด</label>
             <input type="text" id="holName" class="form-control" placeholder="เช่น วันขึ้นปีใหม่">
           </div>
           <div class="mb-2">
-            <label for="holNote" class="form-label small fw-bold text-secondary">หมายเหตุ</label>
+            <label for="holNote" class="form-label">หมายเหตุ</label>
             <input type="text" id="holNote" class="form-control" placeholder="รายละเอียดเพิ่มเติม (ถ้ามี)">
           </div>
         </div>
 
-        <div class="modal-footer border-top px-4 py-3">
-          <button type="button" class="btn btn-light btn-sm px-3 flex-grow-1 flex-sm-grow-0" data-bs-dismiss="modal">ยกเลิก</button>
-          <button type="button" class="btn btn-primary btn-sm px-4 flex-grow-1 flex-sm-grow-0" id="holSaveBtn">
-            <i class="bi bi-check2-circle"></i> บันทึก
+        <div class="modal-footer">
+          <button type="button" class="btn btn-light btn-sm px-3" data-bs-dismiss="modal">ยกเลิก</button>
+          <button type="button" class="btn btn-primary btn-sm px-4" id="holSaveBtn">
+            บันทึก
           </button>
         </div>
       </div>
@@ -1858,16 +1239,14 @@
 
   <!-- Modal แจ้งเตือนและยืนยัน -->
   <div class="modal fade" id="sysDialogModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-sm">
-      <div class="modal-content border-0 shadow-lg">
+    <div class="modal-dialog modal-dialog-centered" style="max-width: 400px; margin-inline: auto; padding: 0 0.75rem;">
+      <div class="modal-content">
         <div class="modal-body p-4 text-center">
-          <div id="sysDialogIcon" class="mb-2 fs-2 text-primary">
-            <i class="bi bi-info-circle-fill"></i>
-          </div>
-          <div id="sysDialogMsg" class="fw-medium text-dark mb-3" style="white-space: pre-line; word-break: break-word;"></div>
+          <div id="sysDialogIcon" class="dialog-icon tag-brand"></div>
+          <div id="sysDialogMsg" class="mb-4" style="white-space: pre-line; word-break: break-word;"></div>
           <div class="d-flex justify-content-center gap-2">
-            <button type="button" id="sysDialogCancel" class="btn btn-light btn-sm px-3 flex-grow-1" data-bs-dismiss="modal">ยกเลิก</button>
-            <button type="button" id="sysDialogOk" class="btn btn-primary btn-sm px-4 flex-grow-1">ตกลง</button>
+            <button type="button" id="sysDialogCancel" class="btn btn-light flex-grow-1" data-bs-dismiss="modal">ยกเลิก</button>
+            <button type="button" id="sysDialogOk" class="btn btn-primary flex-grow-1">ตกลง</button>
           </div>
         </div>
       </div>
@@ -1897,9 +1276,12 @@
 
     const say = (type, text) => {
       const m = $('msg');
-      m.className = 'alert alert-' + type + ' border-0 shadow-sm rounded-4 d-flex align-items-center gap-2 py-3 px-3 mb-3';
+      m.className = 'alert alert-' + type;
       m.innerHTML = text;
     };
+
+    const loadingBox = text => `<div class="loading" role="status"><div class="loading-dots" aria-hidden="true"><i></i><i></i><i></i></div>${text || 'กำลังโหลด...'}</div>`;
+    const emptyBox = (icon, title, sub) => `<div class="empty-state"><div class="empty-state-icon"><i class="bi ${icon}"></i></div><div class="empty-title">${title}</div><div>${sub}</div></div>`;
 
     // รอให้แอนิเมชันปิด Modal เสร็จก่อน resolve เพื่อไม่ให้ showConfirm -> showAlert ซ้อนกันจนค้าง
     function hideModalAndResolve(modalEl, modal, resolve, value) {
@@ -1918,9 +1300,8 @@
       return new Promise(resolve => {
         const modalEl = $('sysDialogModal');
         const modal = bootstrap.Modal.getOrCreateInstance(modalEl);
-        $('sysDialogIcon').innerHTML = isError
-          ? '<i class="bi bi-exclamation-circle-fill text-danger"></i>'
-          : '<i class="bi bi-check-circle-fill text-primary"></i>';
+        $('sysDialogIcon').className = 'dialog-icon ' + (isError ? 'tag-no' : 'tag-brand');
+        $('sysDialogIcon').innerHTML = `<i class="bi ${isError ? 'bi-exclamation-circle-fill' : 'bi-check-circle-fill'}"></i>`;
         $('sysDialogMsg').textContent = message;
         $('sysDialogCancel').classList.add('d-none');
         const okBtn = $('sysDialogOk');
@@ -1934,7 +1315,8 @@
       return new Promise(resolve => {
         const modalEl = $('sysDialogModal');
         const modal = bootstrap.Modal.getOrCreateInstance(modalEl);
-        $('sysDialogIcon').innerHTML = '<i class="bi bi-question-circle-fill text-warning"></i>';
+        $('sysDialogIcon').className = 'dialog-icon tag-wait';
+        $('sysDialogIcon').innerHTML = '<i class="bi bi-question-lg"></i>';
         $('sysDialogMsg').textContent = message;
         const cancelBtn = $('sysDialogCancel');
         const okBtn = $('sysDialogOk');
@@ -2063,7 +1445,15 @@
     }
 
     function openTab(name) {
-      document.querySelectorAll('#tabs .nav-link').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+      document.querySelectorAll('#tabs .nav-link').forEach(b => {
+        const on = b.dataset.tab === name;
+        b.classList.toggle('active', on);
+        if (on) {
+          // มือถือ: เลื่อนแถบเมนูให้เห็นรายการที่เลือกอยู่กลางจอ
+          const bar = $('tabs');
+          bar.scrollLeft = b.offsetLeft - bar.offsetLeft - (bar.clientWidth - b.offsetWidth) / 2;
+        }
+      });
       document.querySelectorAll('.pane').forEach(p => p.classList.toggle('on', p.id === 'pane-' + name));
       if (name === 'strength' && !$('stOut').dataset.loaded) loadStrength();
       if (name === 'wfh' && !$('wfhOut').dataset.loaded) { $('wfhDate').value = today(); loadWfh(); }
@@ -2188,95 +1578,61 @@
       LAST_STRENGTH = null;
       resetStrengthCopyBtn();
       if ($('stCopy')) $('stCopy').disabled = true;
-      out.innerHTML = '<div class="surface-card text-center py-5"><div class="spinner-border text-primary" role="status"></div><div class="small text-muted mt-2">กำลังโหลด...</div></div>';
+      out.innerHTML = loadingBox('กำลังโหลด...');
       try {
         const s = await api('strength.get', { date: $('stDate').value });
         LAST_STRENGTH = s;
         if ($('stCopy')) $('stCopy').disabled = false;
         const w = esc(s.unit_word);
         const G = { ONSITE: 'ณ ที่ตั้ง', OUTSIDE: 'นอกที่ตั้ง', ABSENT: 'ไม่อยู่' };
-        const groupBadgeColor = {
-          ONSITE: 'bg-success-subtle text-success-emphasis border-success-subtle',
-          OUTSIDE: 'bg-primary-subtle text-primary-emphasis border-primary-subtle',
-          ABSENT: 'bg-danger-subtle text-danger-emphasis border-danger-subtle'
-        };
-        const card = (t, n, c, icon) => `
-          <div class="col-6 col-lg-3">
-            <div class="stat-card stat-${c}">
-              <div class="d-flex align-items-start justify-content-between gap-2 mb-2">
-                <div class="small text-muted fw-medium">${t}</div>
-                <div class="stat-icon-box"><i class="bi bi-${icon}"></i></div>
-              </div>
-              <div class="d-flex align-items-baseline gap-2">
-                <div class="big-num text-${c}">${esc(n)}</div>
-                <div class="text-secondary" style="font-size: 0.84rem;">${w}</div>
-              </div>
-            </div>
-          </div>`;
+        const TAG = { ONSITE: 'tag-ok', OUTSIDE: 'tag-brand', ABSENT: 'tag-no' };
+        const GROUPS = [['ONSITE', 'c-on', '#12805c'], ['OUTSIDE', 'c-out', '#2b5ce6'], ['ABSENT', 'c-abs', '#d8452e']];
+        // แถบสัดส่วน ณ ที่ตั้ง / นอกที่ตั้ง / ไม่อยู่ (ความกว้างตามจำนวนคน)
+        const bar = o => `<div class="st-bar" aria-hidden="true">${GROUPS.map(([k, c]) =>
+          Number(o[k]) > 0 ? `<i class="${c}" style="flex: ${Number(o[k])}" title="${G[k]} ${Number(o[k])} ${w}"></i>` : '').join('')}</div>`;
+        const num = n => `<td class="${Number(n) ? '' : 'zero'}">${esc(n)}</td>`;
 
         out.innerHTML = `
-          <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3 px-1">
-            <h6 class="fw-bold mb-0 text-dark"><i class="bi bi-calendar3 me-2 text-primary"></i>${esc(s.label)}</h6>
-            ${s.workday
-              ? '<span class="badge rounded-pill bg-success-subtle text-success-emphasis border border-success-subtle px-3 py-2"><i class="bi bi-briefcase-fill me-1"></i>วันทำงานปกติ</span>'
-              : '<span class="badge rounded-pill bg-secondary px-3 py-2">วันหยุดราชการ</span>'}
-          </div>
-          <div class="row g-2 g-md-3 mb-3 mb-lg-4">
-            ${card('ยอดกำลังพลรวม', s.total, 'dark', 'people')}
-            ${card('ปฏิบัติงาน ณ ที่ตั้ง', s.groups.ONSITE, 'success', 'building-check')}
-            ${card('ปฏิบัติงานนอกที่ตั้ง', s.groups.OUTSIDE, 'primary', 'geo-alt')}
-            ${card('ไม่อยู่ / ลา', s.groups.ABSENT, 'danger', 'person-dash')}
-          </div>
-          <div class="row g-3 g-lg-4 mb-4">
-            <div class="col-12 col-lg-5">
-              <div class="surface-card">
-                <div class="surface-card-header">
-                  <div class="fw-bold text-dark"><i class="bi bi-list-check me-2 text-primary"></i>รายละเอียดสถานะพิเศษประจำวัน</div>
-                  <span class="badge rounded-pill bg-light text-secondary border">${s.by_type.length} ประเภท</span>
-                </div>
-                <ul class="list-group list-group-flush small">
-                  ${s.by_type.length ? s.by_type.map(t => `
-                    <li class="list-group-item py-3 px-3">
-                      <div class="d-flex justify-content-between align-items-center flex-wrap gap-1 mb-2">
-                        <span class="fw-bold text-dark">${esc(t.name)}</span>
-                        <span class="badge rounded-pill border ${groupBadgeColor[t.group] || 'bg-light text-dark border'}">${t.people.length} ${w} (${G[t.group] || ''})</span>
-                      </div>
-                      <div class="d-flex flex-wrap">
-                        ${t.people.map(p => `<span class="person-chip"><i class="bi bi-person text-secondary"></i>${esc(p)}</span>`).join('')}
-                      </div>
-                    </li>`).join('')
-                    : '<li class="list-group-item text-muted text-center py-5"><i class="bi bi-check2-circle text-success fs-3 d-block mb-2"></i>ไม่มีผู้มีสถานะพิเศษในวันนี้</li>'}
-                </ul>
+          <div class="st-hero">
+            <div>
+              <div class="st-date">${esc(s.label)}</div>
+              ${s.workday ? '<span class="tag tag-ok">วันทำงานปกติ</span>' : '<span class="tag">วันหยุดราชการ</span>'}
+              <div class="st-total">${esc(s.total)} <small>${w} ทั้งหมด</small></div>
+            </div>
+            <div>
+              ${bar(s.groups)}
+              <div class="st-groups">${GROUPS.map(([k, , c]) => `
+                <div>
+                  <div class="st-key" style="--dot: ${c}">${G[k]}${k === 'ABSENT' ? ' / ลา' : ''}</div>
+                  <div class="st-num">${esc(s.groups[k])} <small>${w}</small></div>
+                </div>`).join('')}
               </div>
             </div>
-            <div class="col-12 col-lg-7">
-              <div class="surface-card">
-                <div class="surface-card-header">
-                  <div class="fw-bold text-dark"><i class="bi bi-buildings me-2 text-primary"></i>สรุปแยกตามแผนก</div>
-                  <span class="badge rounded-pill bg-light text-secondary border">${s.by_unit.length} แผนก</span>
-                </div>
-                ${s.by_unit.length ? `
-                  <div class="table-responsive">
-                    <table class="table table-custom unit-summary-table align-middle mb-0 small text-center">
-                      <thead><tr><th class="text-start ps-3">แผนก</th><th>ทั้งหมด</th><th>ณ ที่ตั้ง</th><th>นอกที่ตั้ง</th><th class="pe-3">ไม่อยู่</th></tr></thead>
-                      <tbody>
-                        ${s.by_unit.map(u => `
-                          <tr>
-                            <td class="text-start ps-3 fw-semibold text-dark">${esc(u.name)}</td>
-                            <td><span class="num-pill bg-secondary bg-opacity-10 text-secondary">${u.total}</span></td>
-                            <td><span class="num-pill bg-success bg-opacity-10 text-success">${u.ONSITE}</span></td>
-                            <td><span class="num-pill bg-primary bg-opacity-10 text-primary">${u.OUTSIDE}</span></td>
-                            <td class="pe-3"><span class="num-pill ${u.ABSENT > 0 ? 'bg-danger bg-opacity-10 text-danger' : 'text-muted'}">${u.ABSENT}</span></td>
-                          </tr>`).join('')}
-                      </tbody>
-                    </table>
-                  </div>`
-                : '<div class="empty-state py-5"><div class="empty-state-icon"><i class="bi bi-buildings"></i></div><div class="small">ไม่มีข้อมูลสรุปรายแผนก</div></div>'}
-              </div>
+          </div>
+          <div class="st-cols">
+            <div class="surface-card">
+              <div class="card-head"><h3>แยกตามแผนก</h3><span class="tag">${s.by_unit.length} แผนก</span></div>
+              ${s.by_unit.length ? `
+                <table class="table table-custom unit-summary-table text-center">
+                  <thead><tr><th class="text-start">แผนก</th><th>ทั้งหมด</th><th>ณ ที่ตั้ง</th><th>นอกที่ตั้ง</th><th>ไม่อยู่</th></tr></thead>
+                  <tbody>${s.by_unit.map(u => `
+                    <tr><td class="text-start"><div class="fw-semibold">${esc(u.name)}</div>${bar(u)}</td>${num(u.total)}${num(u.ONSITE)}${num(u.OUTSIDE)}${num(u.ABSENT)}</tr>`).join('')}
+                  </tbody>
+                </table>`
+              : '<div class="loading">ไม่มีข้อมูลสรุปรายแผนก</div>'}
+            </div>
+            <div class="surface-card">
+              <div class="card-head"><h3>ผู้มีสถานะพิเศษ</h3><span class="tag">${s.by_type.length} ประเภท</span></div>
+              ${s.by_type.length ? s.by_type.map(t => `
+                <div class="type-row">
+                  <div class="type-row-top"><span>${esc(t.name)}</span><span class="tag ${TAG[t.group] || ''}">${t.people.length} ${w}${G[t.group] ? ' · ' + G[t.group] : ''}</span></div>
+                  ${t.people.map(p => `<span class="person-chip">${esc(p)}</span>`).join('')}
+                </div>`).join('')
+              : '<div class="loading">ทุกคนปฏิบัติงานตามปกติ</div>'}
             </div>
           </div>`;
       } catch (e) {
-        out.innerHTML = `<div class="alert alert-danger border-0 shadow-sm rounded-4">${esc(e.message)}</div>`;
+        out.innerHTML = `<div class="alert alert-danger">${esc(e.message)}</div>`;
       }
     }
 
@@ -2288,22 +1644,22 @@
       const btn = $('wfhSave');
       if (!btn) return;
       if (WFH_CHANGES.size > 0) {
-        btn.innerHTML = `<i class="bi bi-save"></i> บันทึกการเปลี่ยนแปลง <span class="badge rounded-pill bg-white text-success ms-1">${WFH_CHANGES.size}</span>`;
+        btn.innerHTML = `บันทึกการเปลี่ยนแปลง <span class="badge rounded-pill bg-white text-primary ms-1">${WFH_CHANGES.size}</span>`;
       } else {
-        btn.innerHTML = '<i class="bi bi-save"></i> บันทึกการเปลี่ยนแปลง';
+        btn.innerHTML = 'บันทึกการเปลี่ยนแปลง';
       }
     }
 
     async function loadWfh() {
       const out = $('wfhOut');
-      out.innerHTML = '<div class="surface-card text-center py-5"><div class="spinner-border text-primary" role="status"></div><div class="small text-muted mt-2">กำลังโหลดตาราง WFH...</div></div>';
+      out.innerHTML = loadingBox('กำลังโหลดตาราง WFH...');
       WFH_CHANGES.clear();
       updateWfhSaveButtonState();
       try {
         WFH_DATA = await api('wfh.week', { start: $('wfhDate').value });
         renderWfhTable();
       } catch (e) {
-        out.innerHTML = `<div class="alert alert-danger border-0 shadow-sm rounded-4">${esc(e.message)}</div>`;
+        out.innerHTML = `<div class="alert alert-danger">${esc(e.message)}</div>`;
       }
     }
 
@@ -2314,58 +1670,51 @@
       updateWfhSaveButtonState();
       let html = '';
       if (d.warnings && d.warnings.length) {
-        html += `<div class="alert alert-warning border-0 shadow-sm rounded-4 small mb-3">
+        html += `<div class="alert alert-warning mb-3">
           <div class="fw-bold mb-1"><i class="bi bi-exclamation-triangle-fill me-1"></i> ข้อสังเกตและคำเตือนระบบ:</div>
           <ul class="mb-0 ps-3">${d.warnings.map(w => `<li>${esc(w)}</li>`).join('')}</ul>
         </div>`;
       }
       html += `
-        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2 px-1 small text-muted">
-          <div class="d-flex flex-wrap align-items-center gap-3">
-            <span class="d-inline-flex align-items-center gap-1"><span class="badge bg-info text-white"><i class="bi bi-house-fill"></i></span> WFH (นอกที่ตั้ง)</span>
-            <span class="d-inline-flex align-items-center gap-1"><span class="badge bg-secondary bg-opacity-25 text-secondary"><i class="bi bi-dash"></i></span> ปฏิบัติงาน ณ ที่ตั้ง</span>
-            <span class="d-inline-flex align-items-center gap-1"><span class="badge bg-danger bg-opacity-10 text-danger">สถานะพิเศษ</span> มีรายการลา/ราชการ</span>
-          </div>
-          <span class="d-md-none text-secondary" style="font-size: 0.78rem;"><i class="bi bi-arrows-move me-1"></i>เลื่อนตารางซ้าย-ขวาได้</span>
+        <div class="legend">
+          <span><i class="bi bi-house-fill is-wfh"></i> WFH</span>
+          <span><i class="bi bi-dash is-off"></i> ณ ที่ตั้ง</span>
+          <span><i class="bi bi-person-dash is-leave"></i> ลา / ราชการ</span>
         </div>`;
 
       if (!d.rows.length) {
-        html += `<div class="surface-card empty-state mb-4">
-          <div class="empty-state-icon"><i class="bi bi-table"></i></div>
-          <div class="fw-semibold text-dark mb-1">ไม่มีข้อมูลตาราง WFH</div>
-          <div class="small">เลือกวันจันทร์ของสัปดาห์ที่ต้องการตรวจสอบแล้วกด "โหลดตาราง"</div>
-        </div>`;
+        html += emptyBox('bi-table', `ไม่มีข้อมูลตาราง WFH`, 'เลือกวันจันทร์ของสัปดาห์ที่ต้องการตรวจสอบแล้วกด "โหลดตาราง"');
         out.innerHTML = html;
         return;
       }
 
       html += `<div class="surface-card mb-4"><div class="wfh-scroll-wrap">
         <table class="table wfh-table mb-0"><thead><tr>
-        <th class="name-col ps-3">กำลังพล / แผนก</th>
-        ${d.days.map(day => `<th><div class="fw-bold text-dark">${esc(day.label)}</div><span class="text-muted fw-normal" style="font-size:0.74rem;">${day.holiday ? '<span class="text-danger fw-medium">หยุด: ' + esc(day.holiday) + '</span>' : (day.workday ? 'วันทำงาน' : 'วันหยุด')}</span></th>`).join('')}
+        <th class="name-col">กำลังพล / แผนก</th>
+        ${d.days.map(day => `<th><div class="fw-bold text-dark">${esc(day.label)}</div><span class="text-muted fw-normal" style="font-size:0.8rem;">${day.holiday ? '<span class="text-danger fw-medium">หยุด: ' + esc(day.holiday) + '</span>' : (day.workday ? 'วันทำงาน' : 'วันหยุด')}</span></th>`).join('')}
         </tr></thead><tbody>`;
 
       d.rows.forEach(p => {
-        html += `<tr><td class="name-col ps-3"><div class="fw-bold text-dark">${esc(p.name)}</div><div class="text-muted" style="font-size:0.76rem;">${esc(p.unit)} ${p.group ? '• กลุ่ม ' + esc(p.group) : ''}</div></td>`;
+        html += `<tr><td class="name-col"><div class="fw-bold text-dark">${esc(p.name)}</div><div class="text-muted" style="font-size:0.86rem;">${esc(p.unit)} ${p.group ? '• กลุ่ม ' + esc(p.group) : ''}</div></td>`;
         p.cells.forEach((c, idx) => {
           const day = d.days[idx];
           const key = p.pid + '|' + day.date;
           const isChanged = WFH_CHANGES.has(key);
           const isWfhNow = isChanged ? WFH_CHANGES.get(key) : c.wfh;
           if (c.status) {
-            html += `<td><span class="cell-badge bg-danger bg-opacity-10 text-danger fw-bold" title="${esc(c.label)}">${esc(c.status)}</span></td>`;
+            html += `<td><span class="cell-badge is-leave" title="${esc(c.label)}">${esc(c.status)}</span></td>`;
           } else if (!day.workday) {
-            html += `<td><span class="text-muted" style="font-size:0.75rem;">-</span></td>`;
+            html += `<td><span class="text-muted" style="font-size:0.85rem;">-</span></td>`;
           } else {
-            html += `<td><button type="button" class="btn btn-sm cell-btn ${isWfhNow ? 'is-wfh' : 'is-off'} ${isChanged ? 'is-changed' : ''}" data-act="wfh-toggle" data-id="${esc(p.pid)}" data-date="${esc(day.date)}" title="คลิกเพื่อสลับ WFH" aria-label="สลับ WFH ${esc(p.name)} ${esc(day.label)}"><i class="bi ${isWfhNow ? 'bi-house-fill' : 'bi-dash'}"></i></button></td>`;
+            html += `<td><button type="button" class="btn cell-btn ${isWfhNow ? 'is-wfh' : 'is-off'} ${isChanged ? 'is-changed' : ''}" data-act="wfh-toggle" data-id="${esc(p.pid)}" data-date="${esc(day.date)}" title="คลิกเพื่อสลับ WFH" aria-label="สลับ WFH ${esc(p.name)} ${esc(day.label)}"><i class="bi ${isWfhNow ? 'bi-house-fill' : 'bi-dash'}"></i></button></td>`;
           }
         });
         html += `</tr>`;
       });
 
       html += `</tbody><tfoot class="text-center fw-bold"><tr>
-        <td class="name-col ps-3 text-start">ยอด WFH / ณ ที่ตั้ง</td>
-        ${d.summary.map(s => `<td><span class="text-info">${s.wfh}</span> / <span class="text-success">${s.onsite}</span></td>`).join('')}
+        <td class="name-col text-start">ยอด WFH / ณ ที่ตั้ง</td>
+        ${d.summary.map(s => `<td>${s.wfh} / ${s.onsite}</td>`).join('')}
       </tr></tfoot></table></div></div>`;
       out.innerHTML = html;
     }
@@ -2418,36 +1767,31 @@
     async function loadDuty() {
       const out = $('dutyOut');
       out.dataset.loaded = '1';
-      out.innerHTML = '<div class="surface-card text-center py-5"><div class="spinner-border text-primary" role="status"></div><div class="small text-muted mt-2">กำลังโหลดรายการ...</div></div>';
+      out.innerHTML = loadingBox('กำลังโหลดรายการ...');
       try {
         const list = await api('duty.list', { from: $('dutyFrom').value, to: $('dutyTo').value });
         window.DUTY_LIST = list;
         if (!list.length) {
-          out.innerHTML = `
-            <div class="surface-card empty-state">
-              <div class="empty-state-icon"><i class="bi bi-journal-x"></i></div>
-              <div class="fw-semibold text-dark mb-1">ไม่พบการไปราชการนอกที่ตั้งในช่วงวันที่เลือก</div>
-              <div class="small">คุณสามารถเปลี่ยนช่วงวันที่ค้นหา หรือกดปุ่ม "เพิ่มรายการ" ด้านบน</div>
-            </div>`;
+          out.innerHTML = emptyBox('bi-journal-x', `ไม่พบการไปราชการนอกที่ตั้งในช่วงวันที่เลือก`, 'คุณสามารถเปลี่ยนช่วงวันที่ค้นหา หรือกดปุ่ม "เพิ่มรายการ" ด้านบน');
           return;
         }
-        out.innerHTML = `<div class="surface-card mobile-card-list mb-4"><div class="table-responsive">
-          <table class="table table-custom table-mobile-cards align-middle mb-0 small">
+        out.innerHTML = `<div class="surface-card mobile-card-list"><div class="table-responsive">
+          <table class="table table-custom table-mobile-cards">
             <thead><tr><th class="ps-3">วันที่</th><th>กำลังพล</th><th>ราชการนอกที่ตั้ง</th><th>คำสั่ง / หมายเหตุ</th><th class="text-end pe-3">จัดการ</th></tr></thead>
             <tbody>
               ${list.map(d => `
                 <tr>
                   <td class="ps-3 fw-semibold text-dark td-primary-row">
                     <div class="d-flex flex-wrap align-items-center justify-content-between gap-1">
-                      <span><i class="bi bi-calendar-range text-primary me-1"></i>${esc(d.range)}</span>
-                      <span class="badge rounded-pill bg-primary bg-opacity-10 text-primary px-2 py-1 d-md-none">${esc(d.type)}</span>
+                      <span>${esc(d.range)}</span>
+                      <span class="tag tag-brand d-md-none">${esc(d.type)}</span>
                     </div>
                   </td>
                   <td data-label="กำลังพล" class="fw-semibold text-dark">${esc(d.name)}</td>
-                  <td data-label="ประเภท" class="d-none d-md-table-cell"><span class="badge rounded-pill bg-primary bg-opacity-10 text-primary px-2 py-1">${esc(d.type)}</span></td>
+                  <td data-label="ประเภท" class="d-none d-md-table-cell"><span class="tag tag-brand">${esc(d.type)}</span></td>
                   <td data-label="คำสั่ง / หมายเหตุ">
-                    <div>${d.order_no ? '<span class="text-dark fw-bold">คำสั่ง: ' + esc(d.order_no) + '</span>' : (d.note ? '' : '-')}</div>
-                    ${d.note ? `<div class="text-muted" style="font-size:0.82rem;">${esc(d.note)}</div>` : ''}
+                    <div><div>${d.order_no ? '<span class="text-dark fw-bold">คำสั่ง: ' + esc(d.order_no) + '</span>' : (d.note ? '' : '-')}</div>
+                    ${d.note ? `<div class="text-muted" style="font-size:0.88rem;">${esc(d.note)}</div>` : ''}</div>
                   </td>
                   <td class="text-end pe-3 text-nowrap td-actions-row">
                     <button type="button" class="btn btn-outline-primary btn-sm me-1" data-act="duty-edit" data-id="${esc(d.duty_id)}" title="แก้ไขรายการ"><i class="bi bi-pencil"></i> <span class="d-md-none">แก้ไข</span></button>
@@ -2458,7 +1802,7 @@
           </table>
         </div></div>`;
       } catch (e) {
-        out.innerHTML = `<div class="alert alert-danger border-0 shadow-sm rounded-4">${esc(e.message)}</div>`;
+        out.innerHTML = `<div class="alert alert-danger">${esc(e.message)}</div>`;
       }
     }
 
@@ -2519,33 +1863,28 @@
     async function loadHoliday() {
       const out = $('holOut');
       out.dataset.loaded = '1';
-      out.innerHTML = '<div class="surface-card text-center py-5"><div class="spinner-border text-primary" role="status"></div><div class="small text-muted mt-2">กำลังโหลดวันหยุด...</div></div>';
+      out.innerHTML = loadingBox('กำลังโหลดวันหยุด...');
       try {
         const year = $('holYear').value;
         const list = await api('holiday.list', { year });
         const DOW = ['อาทิตย์', 'จันทร์', 'อังคาร', 'พุธ', 'พฤหัสฯ', 'ศุกร์', 'เสาร์'];
         if (!list.length) {
-          out.innerHTML = `
-            <div class="surface-card empty-state">
-              <div class="empty-state-icon"><i class="bi bi-calendar-x"></i></div>
-              <div class="fw-semibold text-dark mb-1">ไม่พบข้อมูลวันหยุดในปี พ.ศ. ${Number(year) + 543}</div>
-              <div class="small">สามารถกดปุ่ม "ซิงค์ปฏิทิน" หรือ "เพิ่มวันหยุด" ด้านบนได้</div>
-            </div>`;
+          out.innerHTML = emptyBox('bi-calendar-x', `ไม่พบข้อมูลวันหยุดในปี พ.ศ. ${Number(year) + 543}`, 'สามารถกดปุ่ม "ซิงค์ปฏิทิน" หรือ "เพิ่มวันหยุด" ด้านบนได้');
           return;
         }
-        out.innerHTML = `<div class="surface-card mobile-card-list mb-4"><div class="table-responsive">
-          <table class="table table-custom table-mobile-cards align-middle mb-0 small">
+        out.innerHTML = `<div class="surface-card mobile-card-list"><div class="table-responsive">
+          <table class="table table-custom table-mobile-cards">
             <thead><tr><th class="ps-3">วันที่</th><th>วัน</th><th>ชื่อวันหยุด</th><th>หมายเหตุ</th><th class="text-end pe-3">จัดการ</th></tr></thead>
             <tbody>
               ${list.map(h => `
                 <tr>
                   <td class="ps-3 fw-medium text-nowrap td-primary-row">
                     <div class="d-flex align-items-center justify-content-between gap-2">
-                      <span class="fw-bold text-dark"><i class="bi bi-calendar-event text-primary me-1"></i>${esc(thDateBe(h.date))}</span>
-                      <span class="badge rounded-pill bg-light text-secondary border d-md-none">วัน${DOW[h.dow] || ''}</span>
+                      <span class="fw-bold text-dark">${esc(thDateBe(h.date))}</span>
+                      <span class="tag d-md-none">วัน${DOW[h.dow] || ''}</span>
                     </div>
                   </td>
-                  <td class="text-nowrap d-none d-md-table-cell"><span class="badge rounded-pill bg-light text-secondary border">วัน${DOW[h.dow] || ''}</span></td>
+                  <td class="text-nowrap d-none d-md-table-cell"><span class="tag">วัน${DOW[h.dow] || ''}</span></td>
                   <td data-label="ชื่อวันหยุด" class="fw-bold text-dark">${esc(h.name)}</td>
                   <td data-label="หมายเหตุ" class="text-muted">${esc(h.note || '-')}</td>
                   <td class="text-end pe-3 text-nowrap td-actions-row">
@@ -2557,7 +1896,7 @@
           </table>
         </div></div>`;
       } catch (e) {
-        out.innerHTML = `<div class="alert alert-danger border-0 shadow-sm rounded-4">${esc(e.message)}</div>`;
+        out.innerHTML = `<div class="alert alert-danger">${esc(e.message)}</div>`;
       }
     }
 
@@ -2585,20 +1924,15 @@
     async function loadUnitSettings() {
       const out = $('unitOut');
       out.dataset.loaded = '1';
-      out.innerHTML = '<div class="surface-card text-center py-5"><div class="spinner-border text-primary" role="status"></div><div class="small text-muted mt-2">กำลังโหลดตั้งค่าแผนก...</div></div>';
+      out.innerHTML = loadingBox('กำลังโหลดตั้งค่าแผนก...');
       try {
         const units = await api('unit.list');
         if (!units.length) {
-          out.innerHTML = `
-            <div class="surface-card empty-state">
-              <div class="empty-state-icon"><i class="bi bi-building"></i></div>
-              <div class="fw-semibold text-dark mb-1">ไม่พบข้อมูลแผนก</div>
-              <div class="small">เมื่อเชื่อมต่อฐานข้อมูล ระบบจะแสดงรายชื่อแผนกเพื่อกำหนดเกณฑ์ขั้นต่ำ ณ ที่ตั้ง</div>
-            </div>`;
+          out.innerHTML = emptyBox('bi-building', `ไม่พบข้อมูลแผนก`, 'เมื่อเชื่อมต่อฐานข้อมูล ระบบจะแสดงรายชื่อแผนกเพื่อกำหนดเกณฑ์ขั้นต่ำ ณ ที่ตั้ง');
           return;
         }
-        out.innerHTML = `<div class="surface-card mobile-card-list mb-4"><div class="table-responsive">
-          <table class="table table-custom table-mobile-cards align-middle mb-0 small">
+        out.innerHTML = `<div class="surface-card mobile-card-list"><div class="table-responsive">
+          <table class="table table-custom table-mobile-cards">
             <thead><tr><th class="ps-3" style="min-width: 170px;">แผนก</th><th class="text-center" style="min-width: 115px;">กำลังพลทั้งหมด</th><th class="text-center" style="min-width: 175px;">รูปแบบเกณฑ์</th><th class="pe-3" style="min-width: 220px;">ค่าขั้นต่ำ (คน หรือ %)</th></tr></thead>
             <tbody>
               ${units.map(u => `
@@ -2606,10 +1940,10 @@
                   <td class="ps-3 fw-bold text-dark td-primary-row">
                     <div class="d-flex align-items-center justify-content-between gap-2">
                       <span>${esc(u.name)}</span>
-                      <span class="badge rounded-pill bg-secondary bg-opacity-10 text-secondary px-3 py-1 d-md-none">${u.members} คน</span>
+                      <span class="tag d-md-none">${u.members} คน</span>
                     </div>
                   </td>
-                  <td class="text-center d-none d-md-table-cell"><span class="badge rounded-pill bg-secondary bg-opacity-10 text-secondary px-3 py-1">${u.members} คน</span></td>
+                  <td class="text-center d-none d-md-table-cell"><span class="tag">${u.members} คน</span></td>
                   <td data-label="รูปแบบเกณฑ์" class="td-full-block">
                     <select class="form-select form-select-sm unit-mode" onchange="toggleUnitMode(this)">
                       <option value="COUNT" ${u.mode === 'COUNT' ? 'selected' : ''}>ระบุจำนวนคน</option>
@@ -2621,7 +1955,7 @@
                       <input type="number" min="0" class="form-control unit-val" value="${u.mode === 'PCT' ? u.min_pct : u.min_onsite}">
                       <span class="input-group-text unit-unit-lbl">${u.mode === 'PCT' ? '%' : 'คน'}</span>
                     </div>
-                    <div class="text-muted mt-1" style="font-size:0.78rem;">เทียบเท่า ณ ที่ตั้งอย่างน้อย <span class="fw-bold text-success calc-onsite">${u.min_onsite}</span> คน</div>
+                    <div class="text-muted mt-1" style="font-size:0.86rem;">เทียบเท่า ณ ที่ตั้งอย่างน้อย <span class="fw-bold text-success calc-onsite">${u.min_onsite}</span> คน</div>
                   </td>
                 </tr>`).join('')}
             </tbody>
@@ -2643,7 +1977,7 @@
           };
         });
       } catch (e) {
-        out.innerHTML = `<div class="alert alert-danger border-0 shadow-sm rounded-4">${esc(e.message)}</div>`;
+        out.innerHTML = `<div class="alert alert-danger">${esc(e.message)}</div>`;
       }
     }
 
@@ -2684,7 +2018,7 @@
         await showAlert('บันทึกไม่สำเร็จ: ' + e.message, true);
       } finally {
         btn.disabled = false;
-        btn.innerHTML = '<i class="bi bi-save"></i> บันทึกเกณฑ์';
+        btn.innerHTML = 'บันทึกเกณฑ์';
       }
     }
 
@@ -2728,12 +2062,12 @@
     async function loadPeople() {
       const out = $('peopleOut');
       out.dataset.loaded = '1';
-      out.innerHTML = '<div class="surface-card text-center py-5"><div class="spinner-border text-primary" role="status"></div><div class="small text-muted mt-2">กำลังโหลดรายชื่อ...</div></div>';
+      out.innerHTML = loadingBox('กำลังโหลดรายชื่อ...');
       try {
         ALL_PEOPLE = await api('people.list', { include_inactive: $('personShowInactive').checked });
         renderPeopleTable();
       } catch (e) {
-        out.innerHTML = `<div class="alert alert-danger border-0 shadow-sm rounded-4">${esc(e.message)}</div>`;
+        out.innerHTML = `<div class="alert alert-danger">${esc(e.message)}</div>`;
       }
     }
 
@@ -2747,16 +2081,11 @@
         return matchQ && matchU;
       });
       if (!filtered.length) {
-        out.innerHTML = `
-          <div class="surface-card empty-state">
-            <div class="empty-state-icon"><i class="bi bi-people"></i></div>
-            <div class="fw-semibold text-dark mb-1">ไม่พบบุคลากรที่ค้นหา</div>
-            <div class="small">ลองเปลี่ยนคำค้นหา หรือกดปุ่ม "เพิ่มบุคลากร" ด้านบน</div>
-          </div>`;
+        out.innerHTML = emptyBox('bi-people', `ไม่พบบุคลากรที่ค้นหา`, 'ลองเปลี่ยนคำค้นหา หรือกดปุ่ม "เพิ่มบุคลากร" ด้านบน');
         return;
       }
-      out.innerHTML = `<div class="surface-card mobile-card-list mb-4"><div class="table-responsive">
-        <table class="table table-custom table-mobile-cards align-middle mb-0 small">
+      out.innerHTML = `<div class="surface-card mobile-card-list"><div class="table-responsive">
+        <table class="table table-custom table-mobile-cards">
           <thead>
             <tr>
               <th class="ps-3">ชื่อ-นามสกุล</th>
@@ -2771,21 +2100,21 @@
               <tr>
                 <td class="ps-3 td-primary-row">
                   <div class="fw-bold ${p.active === false ? 'text-muted text-decoration-line-through' : 'text-dark'}">${esc(p.name)}</div>
-                  <div class="text-muted" style="font-size:0.76rem;">PID: ${esc(p.pid)}${p.active === false ? ' · <span class="badge bg-secondary">ปิดใช้งาน</span> กดแก้ไขเพื่อเปิดใช้งานกลับ' : ''}</div>
+                  <div class="text-muted" style="font-size:0.86rem;">PID: ${esc(p.pid)}${p.active === false ? ' · <span class="badge bg-secondary">ปิดใช้งาน</span> กดแก้ไขเพื่อเปิดใช้งานกลับ' : ''}</div>
                 </td>
                 <td data-label="แผนก/ตำแหน่ง">
                   <div>
                     <div class="fw-medium text-dark">${esc(p.unit || '-')}</div>
-                    <div class="text-muted" style="font-size:0.76rem;">${esc(p.position || '-')}</div>
+                    <div class="text-muted" style="font-size:0.86rem;">${esc(p.position || '-')}</div>
                   </div>
                 </td>
                 <td data-label="กลุ่ม WFH" class="text-md-center">
-                  ${p.wfh_group ? `<span class="badge bg-info-subtle text-info-emphasis border border-info-subtle px-2 py-1">กลุ่ม ${esc(p.wfh_group)}</span>` : '<span class="text-muted">-</span>'}
+                  ${p.wfh_group ? `<span class="tag">กลุ่ม ${esc(p.wfh_group)}</span>` : '<span class="text-muted">-</span>'}
                 </td>
                 <td data-label="สถานะ LINE" class="text-md-center">
                   ${p.linked
-                    ? `<span class="badge bg-success-subtle text-success border border-success-subtle px-2 py-1"><i class="bi bi-check-circle-fill me-1"></i>ผูกแล้ว</span>`
-                    : `<span class="badge bg-secondary bg-opacity-10 text-secondary px-2 py-1">ยังไม่ผูก</span>`}
+                    ? `<span class="tag tag-ok">ผูกแล้ว</span>`
+                    : `<span class="tag">ยังไม่ผูก</span>`}
                 </td>
                 <td class="text-end pe-3 text-nowrap td-actions-row">
                   <button type="button" class="btn btn-outline-success btn-sm me-1" data-act="person-leave" data-id="${esc(p.pid)}" title="ข้อมูลการลา 2 ปี"><i class="bi bi-calendar2-week"></i> <span class="d-md-none">การลา</span></button>
@@ -2802,8 +2131,8 @@
     // ===== สรุปการลา (ธุรการ/ผู้ดูแลระบบ) =====
     let LEAVE_SUM = null;
     const fmtN = n => (n == null || n === '') ? '-' : Number(n).toLocaleString('en-US', { maximumFractionDigits: 1 });
-    const LV_ST = { PENDING: ['รออนุมัติ', 'bg-warning text-dark'], APPROVED: ['อนุมัติแล้ว', 'bg-success'], REJECTED: ['ไม่อนุมัติ', 'bg-danger'],
-      RETURNED: ['ส่งกลับแก้ไข', 'bg-info text-dark'], CANCELLED: ['ยกเลิกแล้ว', 'bg-secondary'], CANCEL_REQ: ['ขอยกเลิก', 'bg-warning text-dark'], WITHDRAWN: ['ถอนใบลา', 'bg-secondary'] };
+    const LV_ST = { PENDING: ['รออนุมัติ', 'tag-wait'], APPROVED: ['อนุมัติแล้ว', 'tag-ok'], REJECTED: ['ไม่อนุมัติ', 'tag-no'],
+      RETURNED: ['ส่งกลับแก้ไข', 'tag-info'], CANCELLED: ['ยกเลิกแล้ว', ''], CANCEL_REQ: ['ขอยกเลิก', 'tag-wait'], WITHDRAWN: ['ถอนใบลา', ''] };
     const curFy = () => { const d = new Date(); return d.getFullYear() + (d.getMonth() >= 9 ? 1 : 0) + 543; };
 
     function openLeaveSummary() {
@@ -2816,11 +2145,11 @@
     }
 
     async function loadLeaveSummary() {
-      $('lsOut').innerHTML = '<div class="text-center py-5"><div class="spinner-border text-primary"></div><div class="small text-muted mt-2">กำลังคำนวณยอดการลาทุกคน...</div></div>';
+      $('lsOut').innerHTML = loadingBox('กำลังคำนวณยอดการลาทุกคน...');
       try {
         LEAVE_SUM = await api('leave.summary', { fiscal_year: Number($('lsYear').value) });
         renderLeaveSummary();
-      } catch (e) { $('lsOut').innerHTML = `<div class="alert alert-danger border-0">${esc(e.message)}</div>`; }
+      } catch (e) { $('lsOut').innerHTML = `<div class="alert alert-danger">${esc(e.message)}</div>`; }
     }
 
     function lsRows() {
@@ -2832,7 +2161,7 @@
       if (!i.configured) return i.used_all ? `<b>${fmtN(i.used_all)}</b>` : '<span class="text-muted">-</span>';
       const left = i.unlimited ? '<span class="text-muted">ไม่จำกัด</span>'
         : `<span class="${i.left <= 0 ? 'text-danger fw-bold' : 'text-success'}">${fmtN(i.left)}</span>`;
-      return `<b>${fmtN(i.used_all)}</b> / ${left}${i.pending ? `<div class="text-warning-emphasis" style="font-size:.72rem">รอ ${fmtN(i.pending)}</div>` : ''}`;
+      return `<b>${fmtN(i.used_all)}</b> / ${left}${i.pending ? `<div class="text-warning-emphasis" style="font-size:.82rem">รอ ${fmtN(i.pending)}</div>` : ''}`;
     }
 
     function renderLeaveSummary() {
@@ -2840,10 +2169,10 @@
       const rows = lsRows(), T = LEAVE_SUM.types;
       if (!rows.length) { $('lsOut').innerHTML = '<div class="text-center text-muted py-4">ไม่พบบุคลากร</div>'; return; }
       $('lsOut').innerHTML = `<div class="table-responsive"><table class="table table-custom table-sm align-middle small mb-0">
-        <thead><tr><th class="ps-2">ชื่อ-นามสกุล</th>${T.map(t => `<th class="text-center text-nowrap">${esc(t.name)}<div class="fw-normal text-muted" style="font-size:.7rem">ใช้ไป / คงเหลือ</div></th>`).join('')}
-          <th class="text-center text-nowrap">ลาประเภทอื่น<div class="fw-normal text-muted" style="font-size:.7rem">วัน (ครั้ง)</div></th></tr></thead>
+        <thead><tr><th class="ps-2">ชื่อ-นามสกุล</th>${T.map(t => `<th class="text-center text-nowrap">${esc(t.name)}<div class="fw-normal text-muted" style="font-size:.8rem">ใช้ไป / คงเหลือ</div></th>`).join('')}
+          <th class="text-center text-nowrap">ลาประเภทอื่น<div class="fw-normal text-muted" style="font-size:.8rem">วัน (ครั้ง)</div></th></tr></thead>
         <tbody>${rows.map(r => `<tr>
-          <td class="ps-2"><a href="#" class="fw-semibold text-decoration-none" data-act="person-leave" data-id="${esc(r.pid)}">${esc(r.name)}</a><div class="text-muted" style="font-size:.72rem">${esc(r.unit || '-')}</div></td>
+          <td class="ps-2"><a href="#" class="fw-semibold text-decoration-none" data-act="person-leave" data-id="${esc(r.pid)}">${esc(r.name)}</a><div class="text-muted" style="font-size:.82rem">${esc(r.unit || '-')}</div></td>
           ${r.items.map(i => `<td class="text-center text-nowrap">${lsCell(i)}</td>`).join('')}
           <td class="text-center">${r.other.days ? `${fmtN(r.other.days)} (${r.other.times})` : '<span class="text-muted">-</span>'}</td></tr>`).join('')}
         </tbody></table></div>
@@ -2864,7 +2193,7 @@
 
     async function openPersonLeave(pid) {
       $('ldTitle').textContent = 'ข้อมูลการลา';
-      $('ldOut').innerHTML = '<div class="text-center py-5"><div class="spinner-border text-primary"></div></div>';
+      $('ldOut').innerHTML = loadingBox();
       bootstrap.Modal.getOrCreateInstance($('leaveDetailModal')).show();
       try {
         const d = await api('leave.person_summary', { pid });
@@ -2872,7 +2201,7 @@
         const yCard = y => `<div class="col-12 col-lg-6"><div class="border rounded-3 p-2 h-100">
           <div class="fw-bold mb-1">ปีงบประมาณ ${y.fiscal_year}${y === d.years[0] ? ' (ปีนี้)' : ' (ปีที่แล้ว)'}</div>
           <div class="table-responsive"><table class="table table-sm align-middle small mb-0">
-            <thead class="text-muted" style="font-size:.72rem"><tr><th>ประเภท</th><th class="text-end">สิทธิ์</th><th class="text-end">ยกมา</th><th class="text-end" title="ติดลบ = ลาก่อนเปิดระบบ">ปรับยอด</th><th class="text-end">ลาในระบบ</th><th class="text-end">รอ</th><th class="text-end">คงเหลือ</th></tr></thead>
+            <thead class="text-muted" style="font-size:.82rem"><tr><th>ประเภท</th><th class="text-end">สิทธิ์</th><th class="text-end">ยกมา</th><th class="text-end" title="ติดลบ = ลาก่อนเปิดระบบ">ปรับยอด</th><th class="text-end">ลาในระบบ</th><th class="text-end">รอ</th><th class="text-end">คงเหลือ</th></tr></thead>
             <tbody>${y.items.map(i => `<tr>
               <td class="text-nowrap">${esc(i.name)}</td>
               <td class="text-end">${i.configured ? (i.unlimited ? '∞' : fmtN(i.entitled)) : '-'}</td>
@@ -2884,10 +2213,10 @@
             </tbody></table></div></div></div>`;
         const reqList = y => y.requests.length ? `<div class="table-responsive"><table class="table table-sm align-middle small mb-0">
             <thead class="text-muted"><tr><th class="d-none d-sm-table-cell">เลขที่</th><th>ประเภท</th><th>วันที่</th><th class="text-end">วัน</th><th class="text-center">สถานะ</th></tr></thead>
-            <tbody>${y.requests.map(r => { const st = LV_ST[r.status] || [r.status, 'bg-secondary'];
+            <tbody>${y.requests.map(r => { const st = LV_ST[r.status] || [r.status, ''];
               return `<tr><td class="text-nowrap d-none d-sm-table-cell">${esc(r.req_id)}</td><td>${esc(r.type)}</td>
                 <td class="text-nowrap">${esc(thDateBe(r.start_date))}${r.end_date && r.end_date !== r.start_date ? ' – ' + esc(thDateBe(r.end_date)) : ''}${r.half && r.half !== 'FULL' ? ' (ครึ่งวัน)' : ''}</td>
-                <td class="text-end">${fmtN(r.days)}</td><td class="text-center"><span class="badge ${st[1]}">${esc(st[0])}</span></td></tr>`; }).join('')}
+                <td class="text-end">${fmtN(r.days)}</td><td class="text-center"><span class="tag ${st[1]}">${esc(st[0])}</span></td></tr>`; }).join('')}
             </tbody></table></div>` : '<div class="text-muted small py-2">ไม่มีใบลาในระบบสำหรับปีนี้</div>';
         $('ldOut').innerHTML = `<div class="small text-muted mb-2">${esc(d.unit || '-')} · ${esc(d.position || '-')}</div>
           <div class="row g-2 mb-3">${d.years.map(yCard).join('')}</div>
@@ -2899,7 +2228,7 @@
           $('ldOut').querySelectorAll('[data-ldy]').forEach(x => x.className = 'btn ' + (x === b ? 'btn-primary' : 'btn-outline-primary'));
           $('ldReq').innerHTML = reqList(d.years[Number(b.dataset.ldy)]);
         });
-      } catch (e) { $('ldOut').innerHTML = `<div class="alert alert-danger border-0">${esc(e.message)}</div>`; }
+      } catch (e) { $('ldOut').innerHTML = `<div class="alert alert-danger">${esc(e.message)}</div>`; }
     }
 
     async function initPersonFormMeta() {
@@ -2984,7 +2313,7 @@
     async function loadDeleg() {
       const out = $('delegOut');
       out.dataset.loaded = '1';
-      out.innerHTML = '<div class="surface-card text-center py-4"><div class="spinner-border text-primary" role="status"></div></div>';
+      out.innerHTML = loadingBox();
       try {
         if (!$('dgFrom').options.length) {
           const people = await api('people.list');
@@ -2996,26 +2325,21 @@
         }
         const list = await api('deleg.list');
         if (!list.length) {
-          out.innerHTML = `
-            <div class="surface-card empty-state">
-              <div class="empty-state-icon"><i class="bi bi-person-check"></i></div>
-              <div class="fw-semibold text-dark mb-1">ยังไม่มีการรักษาราชการแทนที่มีผลอยู่</div>
-              <div class="small">สามารถกำหนดผู้รักษาราชการแทนตามช่วงวันที่จากแบบฟอร์มด้านบน</div>
-            </div>`;
+          out.innerHTML = emptyBox('bi-person-check', `ยังไม่มีการรักษาราชการแทนที่มีผลอยู่`, 'สามารถกำหนดผู้รักษาราชการแทนตามช่วงวันที่จากแบบฟอร์มด้านบน');
           return;
         }
-        out.innerHTML = `<div class="surface-card mobile-card-list mb-4"><div class="table-responsive">
-          <table class="table table-custom table-mobile-cards align-middle mb-0 small">
+        out.innerHTML = `<div class="surface-card mobile-card-list"><div class="table-responsive">
+          <table class="table table-custom table-mobile-cards">
             <thead><tr><th class="ps-3">ผู้ถูกแทน</th><th>ผู้รักษาการ</th><th>ช่วงวันที่</th><th>หมายเหตุ</th><th class="text-end pe-3">จัดการ</th></tr></thead>
             <tbody>
               ${list.map(d => `
                 <tr>
                   <td class="ps-3 fw-bold text-dark td-primary-row">
                     <div class="d-flex align-items-center justify-content-between gap-2">
-                      <span><i class="bi bi-person-badge text-primary me-1"></i>${esc(d.from)}</span>
+                      <span>${esc(d.from)}</span>
                       ${d.now
-                        ? '<span class="badge bg-success-subtle text-success-emphasis d-md-none">มีผลอยู่</span>'
-                        : '<span class="badge bg-secondary-subtle text-secondary-emphasis d-md-none">รอเริ่ม</span>'}
+                        ? '<span class="tag tag-ok d-md-none">มีผลอยู่</span>'
+                        : '<span class="tag tag-wait d-md-none">รอเริ่ม</span>'}
                     </div>
                   </td>
                   <td data-label="ผู้รักษาการ" class="fw-medium text-dark">${esc(d.to)}</td>
@@ -3023,8 +2347,8 @@
                     ${esc(thd(d.start))} – ${esc(thd(d.end))}
                     <span class="d-none d-md-inline ms-1">
                       ${d.now
-                        ? '<span class="badge bg-success-subtle text-success-emphasis">มีผลอยู่</span>'
-                        : '<span class="badge bg-secondary-subtle text-secondary-emphasis">รอเริ่ม</span>'}
+                        ? '<span class="tag tag-ok">มีผลอยู่</span>'
+                        : '<span class="tag tag-wait">รอเริ่ม</span>'}
                     </span>
                   </td>
                   <td data-label="หมายเหตุ" class="text-muted">${esc(d.note || '-')}</td>
@@ -3038,7 +2362,7 @@
           </table>
         </div></div>`;
       } catch (e) {
-        out.innerHTML = `<div class="alert alert-danger border-0 shadow-sm rounded-4">${esc(e.message)}</div>`;
+        out.innerHTML = `<div class="alert alert-danger">${esc(e.message)}</div>`;
       }
     }
 
@@ -3211,6 +2535,13 @@
         }
       });
 
+      // ซ่อนชื่อหมวดที่ไม่มีเมนูให้ใช้ และเปิดแถบเมนู
+      document.querySelectorAll('#tabs .nav-group').forEach(g => {
+        const any = [...document.querySelectorAll(`#tabs [data-in="${g.dataset.group}"]`)].some(li => li.style.display !== 'none');
+        g.classList.toggle('d-none', !any);
+      });
+      document.body.classList.add('with-side');
+
       const reqTab = new URLSearchParams(location.search).get('p');
       if (reqTab && allowedTabs.includes(reqTab)) first = reqTab;
 
@@ -3371,7 +2702,7 @@
           say('warning', '<i class="bi bi-exclamation-triangle-fill flex-shrink-0"></i> <div>บัญชี LINE นี้ยังไม่ได้ลงทะเบียนในระบบ</div>');
           return;
         }
-        if (!can('strength.view') && !can('duty.manage') && !can('holiday.manage') && !can('people.manage') && !can('admin.only')) {
+        if (!can('strength.view') && !can('duty.manage') && !can('holiday.manage') && !can('people.manage') && !can('unit.manage') && !can('admin.only')) {
           say('danger', '<i class="bi bi-slash-circle-fill flex-shrink-0"></i> <div>บัญชีนี้ไม่มีสิทธิ์เข้าใช้งานหน้าธุรการ</div>');
           return;
         }
