@@ -94,6 +94,9 @@
       font-family: var(--head);
     }
 
+    /* ภาษาไทยไม่มีเว้นวรรค: ให้แต่ละบรรทัดยาวใกล้กัน ไม่เหลือคำสั้น ๆ ตกบรรทัดเดียว */
+    h2, h3, p, .btn, .alert, .page-desc { text-wrap: pretty; }
+
     .text-muted { color: var(--muted) !important; }
 
     /* ===== ส่วนหัว: มือถือเป็นแถบบน คอมพิวเตอร์เป็นเมนูด้านซ้าย ===== */
@@ -525,6 +528,10 @@
       }
 
       #tabs .side-nav-item i { font-size: 1.2rem; }
+      #tabs { padding-top: 0.4rem; }
+      .brand { flex: 0 1 auto; min-width: 0; }
+      .brand > div { min-width: 0; }
+      .brand-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     }
 
     @media (min-width: 992px) {
@@ -542,6 +549,12 @@
       .nav-group:first-child { padding-top: 0; }
       #myPageBtn { order: 2; margin: auto 0.85rem 0.85rem; }
       body.with-side .who { margin-top: 0; }
+    }
+
+    /* จอแคบ หรือเครื่องที่ตั้งตัวหนังสือใหญ่ */
+    @media (max-width: 379.98px) {
+      .who, #myPageBtn > i { display: none; }
+      .date-half { width: 100%; }
     }
 
     /* ===== หัวข้อหน้า + ตัวกรอง ===== */
@@ -609,14 +622,19 @@
     .c-out { background: #2b5ce6; }
     .c-abs { background: #d8452e; }
 
-    .st-groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; }
-    .st-key { display: flex; align-items: flex-start; gap: 0.45rem; font: 500 0.9rem/1.4 var(--head); color: var(--ink-2); }
-    .st-key::before { content: ''; width: 11px; height: 11px; margin-top: 0.26rem; border-radius: 3px; flex: none; background: var(--dot); }
+    .st-groups { display: grid; }
+    .st-groups > div { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.35rem 0; border-top: 1px solid var(--line); }
+    .st-groups > div:first-child { border-top: 0; }
+    .st-key { display: flex; align-items: center; gap: 0.6rem; white-space: nowrap; font: 500 0.9rem/1.4 var(--head); color: var(--ink-2); }
+    .st-key::before { content: ''; width: 11px; height: 11px; border-radius: 3px; flex: none; background: var(--dot); }
+    .st-num, .st-total { white-space: nowrap; }
     .st-num { font: 700 1.9rem/1.25 var(--head); font-variant-numeric: tabular-nums; }
     .st-num small { font-size: 0.88rem; font-weight: 500; color: var(--muted); }
 
     @media (min-width: 768px) {
       .st-hero { grid-template-columns: 270px minmax(0, 1fr); align-items: center; padding: 1.75rem; gap: 2rem; }
+      .st-groups { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; }
+      .st-groups > div { display: block; padding: 0; border: 0; }
       .st-num { font-size: 2.3rem; }
     }
 
@@ -664,12 +682,19 @@
 
     @media (hover: hover) and (min-width: 768px) { .table-custom tbody tr:hover td { background: var(--sunken); } }
 
-    @media (max-width: 575.98px) {
-      .unit-summary-table :is(th, td) { padding-inline: 0.35rem !important; }
-      .unit-summary-table thead th { font-size: 0.8rem; white-space: normal; vertical-align: bottom; }
-      .unit-summary-table :is(th, td):first-child { padding-left: 1rem !important; }
-      .unit-summary-table :is(th, td):last-child { padding-right: 0.8rem !important; }
+    /* สรุปแผนกบนมือถือ: ชื่อแผนก + ยอดรวม แล้วตามด้วย 3 ช่องเท่ากัน */
+    @media (max-width: 767.98px) {
+      .unit-summary-table, .unit-summary-table tbody { display: block; }
+      .unit-summary-table thead, .unit-summary-table tbody td:nth-child(2) { display: none; }
+      .unit-summary-table tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.45rem 0.5rem; padding: 0.9rem 1.25rem; border-top: 1px solid var(--line); }
+      .unit-summary-table tbody td { padding: 0; border: 0; text-align: left; white-space: nowrap; }
+      .unit-summary-table tbody td:not(:first-child)::before { content: attr(data-label); display: block; font: 400 0.85rem/1.4 var(--body); color: var(--muted); }
+      .unit-summary-table tbody td:first-child { grid-column: 1 / -1; white-space: normal; }
+      .unit-summary-table .st-bar { max-width: none; }
     }
+
+    .unit-line { display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem; }
+    .unit-line span { flex: none; }
 
     @media (max-width: 767.98px) {
       .surface-card.mobile-card-list { background: transparent; border: 0; border-radius: 0; overflow: visible; }
@@ -686,23 +711,27 @@
         border-radius: 18px;
       }
 
+      /* ป้ายชื่อกับค่าอยู่คอลัมน์ตรงกันทุกแถว ชิดซ้ายทั้งหมด */
       .table-mobile-cards tbody td {
-        display: flex;
-        justify-content: space-between;
-        gap: 0.9rem;
-        padding: 0.3rem 0 !important;
+        display: grid;
+        grid-template-columns: 6.2em minmax(0, 1fr);
+        gap: 0.5rem;
+        align-items: baseline;
+        padding: 0.25rem 0 !important;
         border: 0 !important;
-        text-align: right !important;
+        text-align: left !important;
         white-space: normal !important;
       }
 
-      .table-mobile-cards tbody td::before { content: attr(data-label); flex: none; max-width: 44%; color: var(--muted); font-size: 0.88rem; text-align: left; }
-      .table-mobile-cards tbody td.td-primary-row { display: block; padding-bottom: 0.5rem !important; text-align: left !important; font-size: 1.02rem; }
-      .table-mobile-cards tbody td.td-primary-row::before, .table-mobile-cards tbody td.td-actions-row::before { content: none; }
-      .table-mobile-cards tbody td.td-full-block { flex-direction: column; gap: 0.35rem; text-align: left !important; }
-      .table-mobile-cards tbody td.td-full-block::before { max-width: 100%; }
-      .table-mobile-cards tbody td.td-actions-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; padding-top: 0.75rem !important; }
-      .table-mobile-cards tbody td.td-actions-row .btn { width: 100%; margin: 0 !important; padding-inline: 0.5rem; white-space: nowrap; }
+      .table-mobile-cards tbody td::before { content: attr(data-label); color: var(--muted); }
+      .table-mobile-cards tbody td > .tag { justify-self: start; }
+      .table-mobile-cards tbody td.td-primary-row { display: block; padding: 0 0 0.35rem !important; font-size: 1.05rem; }
+      .table-mobile-cards tbody td.td-plain { display: block; padding: 0 0 0.5rem !important; }
+      .table-mobile-cards tbody td:is(.td-primary-row, .td-plain, .td-actions-row)::before { content: none; }
+      .table-mobile-cards tbody td.td-full-block { grid-template-columns: minmax(0, 1fr); gap: 0.35rem; }
+      .table-mobile-cards tbody td.td-actions-row { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; gap: 0.5rem; padding-top: 0.75rem !important; }
+      .table-mobile-cards tbody td.td-actions-row > :not(.btn) { grid-column: 1 / -1; }
+      .table-mobile-cards tbody td.td-actions-row .btn { width: 100%; margin: 0 !important; padding-inline: 0.3rem; }
       .table-mobile-cards tbody td.td-actions-row > .btn:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
     }
 
@@ -714,6 +743,7 @@
     .wfh-scroll-wrap { max-height: 72vh; overflow: auto; }
     .wfh-table { width: 100%; margin: 0; border-collapse: separate; border-spacing: 0; }
     .wfh-table :is(th, td) { padding: 0.5rem; border: 0; border-bottom: 1px solid #eef0f4; background: var(--surface); text-align: center; vertical-align: middle; font-size: 0.92rem; }
+    .wfh-table thead th > div { white-space: nowrap; }
     .wfh-table thead th { position: sticky; top: 0; z-index: 3; min-width: 84px; background: var(--sunken); font-family: var(--head); line-height: 1.4; }
     .wfh-table .name-col { position: sticky; left: 0; z-index: 2; min-width: 200px; max-width: 260px; padding-left: 1.25rem; text-align: left; border-right: 1px solid var(--line); }
     .wfh-table thead .name-col, .wfh-table tfoot .name-col { z-index: 4; background: var(--sunken); }
@@ -919,7 +949,7 @@
           <label for="adPid" class="form-label">เพิ่มผู้ดูแลสำรอง</label>
           <div class="d-flex flex-wrap gap-2">
             <select id="adPid" class="form-select form-select-sm" style="flex: 1 1 260px; width: auto; min-width: 0; max-width: 100%;"></select>
-            <button type="button" id="adAddBtn" class="btn btn-primary btn-sm px-4">ตั้งเป็นผู้ดูแล</button>
+            <button type="button" id="adAddBtn" class="btn btn-primary btn-sm px-4 flex-grow-1 flex-md-grow-0">ตั้งเป็นผู้ดูแล</button>
           </div>
         </div>
         <div id="adminsOut"></div>
@@ -971,11 +1001,11 @@
               <label for="dgTo" class="form-label">ผู้รักษาการ</label>
               <select id="dgTo" class="form-select form-select-sm"></select>
             </div>
-            <div class="col-6 col-md-3">
+            <div class="col-6 col-md-3 date-half">
               <label for="dgStart" class="form-label">ตั้งแต่วันที่</label>
               <input type="date" id="dgStart" class="form-control form-control-sm">
             </div>
-            <div class="col-6 col-md-3">
+            <div class="col-6 col-md-3 date-half">
               <label for="dgEnd" class="form-label">ถึงวันที่</label>
               <input type="date" id="dgEnd" class="form-control form-control-sm">
             </div>
@@ -1611,7 +1641,7 @@
         // แถบสัดส่วน ณ ที่ตั้ง / นอกที่ตั้ง / ไม่อยู่ (ความกว้างตามจำนวนคน)
         const bar = o => `<div class="st-bar" aria-hidden="true">${GROUPS.map(([k, c]) =>
           Number(o[k]) > 0 ? `<i class="${c}" style="flex: ${Number(o[k])}" title="${G[k]} ${Number(o[k])} ${w}"></i>` : '').join('')}</div>`;
-        const num = n => `<td class="${Number(n) ? '' : 'zero'}">${esc(n)}</td>`;
+        const num = (n, label) => `<td class="${Number(n) ? '' : 'zero'}" data-label="${label}">${esc(n)}</td>`;
 
         out.innerHTML = `
           <div class="st-hero">
@@ -1637,7 +1667,7 @@
                 <table class="table table-custom unit-summary-table text-center">
                   <thead><tr><th class="text-start">แผนก</th><th>ทั้งหมด</th><th>ณ ที่ตั้ง</th><th>นอกที่ตั้ง</th><th>ไม่อยู่</th></tr></thead>
                   <tbody>${s.by_unit.map(u => `
-                    <tr><td class="text-start"><div class="fw-semibold">${esc(u.name)}</div>${bar(u)}</td>${num(u.total)}${num(u.ONSITE)}${num(u.OUTSIDE)}${num(u.ABSENT)}</tr>`).join('')}
+                    <tr><td class="text-start"><div class="unit-line fw-semibold">${esc(u.name)}<span class="d-md-none">${esc(u.total)} ${w}</span></div>${bar(u)}</td>${num(u.total, 'ทั้งหมด')}${num(u.ONSITE, G.ONSITE)}${num(u.OUTSIDE, G.OUTSIDE)}${num(u.ABSENT, G.ABSENT)}</tr>`).join('')}
                   </tbody>
                 </table>`
               : '<div class="loading">ไม่มีข้อมูลสรุปรายแผนก</div>'}
@@ -1810,7 +1840,7 @@
                   </td>
                   <td data-label="กำลังพล" class="fw-semibold text-dark">${esc(d.name)}</td>
                   <td data-label="ประเภท" class="d-none d-md-table-cell"><span class="tag tag-brand">${esc(d.type)}</span></td>
-                  <td data-label="คำสั่ง / หมายเหตุ">
+                  <td data-label="หมายเหตุ">
                     <div><div>${d.order_no ? '<span class="text-dark fw-bold">คำสั่ง: ' + esc(d.order_no) + '</span>' : (d.note ? '' : '-')}</div>
                     ${d.note ? `<div class="text-muted" style="font-size:0.88rem;">${esc(d.note)}</div>` : ''}</div>
                   </td>
@@ -2124,7 +2154,7 @@
                   <div class="fw-bold ${p.active === false ? 'text-muted text-decoration-line-through' : 'text-dark'}">${esc(p.name)}</div>
                   <div class="text-muted" style="font-size:0.86rem;">PID: ${esc(p.pid)}${p.active === false ? ' · <span class="badge bg-secondary">ปิดใช้งาน</span> กดแก้ไขเพื่อเปิดใช้งานกลับ' : ''}</div>
                 </td>
-                <td data-label="แผนก/ตำแหน่ง">
+                <td class="td-plain">
                   <div>
                     <div class="fw-medium text-dark">${esc(p.unit || '-')}</div>
                     <div class="text-muted" style="font-size:0.86rem;">${esc(p.position || '-')}</div>
@@ -2443,8 +2473,8 @@
             <tbody>${list.map(a => `
               <tr>
                 <td class="td-primary-row fw-semibold">${esc(a.name)}${a.me ? ' <span class="tag tag-brand">ท่าน</span>' : ''}</td>
-                <td data-label="แผนก/ตำแหน่ง"><div><div>${esc(a.unit || '-')}</div><div class="text-muted small">${esc(a.position || '-')}</div></div></td>
-                <td data-label="สถานะ LINE">${a.linked ? '<span class="tag tag-ok">ผูกแล้ว</span>' : '<span class="tag tag-wait">ยังไม่ผูก เข้าใช้งานไม่ได้</span>'}</td>
+                <td class="td-plain"><div><div>${esc(a.unit || '-')}</div><div class="text-muted small">${esc(a.position || '-')}</div></div></td>
+                <td data-label="สถานะ LINE">${a.linked ? '<span class="tag tag-ok">ผูกแล้ว</span>' : '<span class="tag tag-wait">ยังไม่ผูก</span>'}</td>
                 <td class="text-end td-actions-row">${list.length > 1
                   ? `<button type="button" class="btn btn-outline-danger btn-sm" data-act="admin-off" data-id="${esc(a.pid)}" data-name="${esc(a.name)}">ถอดสิทธิ์</button>`
                   : '<span class="text-muted small">ต้องมีอย่างน้อย 1 คน</span>'}</td>
